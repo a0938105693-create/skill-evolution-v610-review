@@ -1,0 +1,231 @@
+{
+  "elapsed_sec": 1947.1,
+  "raw_9b_pass1": {
+    "n": 10,
+    "pass_at_1": 1,
+    "pass_at_1_rate": 10.0,
+    "avg_score": 36.9,
+    "avg_steps": 15.5,
+    "skill_hit_tasks": 0
+  },
+  "ours_controlled_pass1": {
+    "n": 10,
+    "pass_at_1": 4,
+    "pass_at_1_rate": 40.0,
+    "avg_score": 77.4,
+    "avg_steps": 20.0,
+    "skill_hit_tasks": 9
+  },
+  "raw_rows": [
+    {
+      "task_id": "scienceworld-task-10-use-thermometer-214",
+      "won": false,
+      "score": 76.0,
+      "steps": 30
+    },
+    {
+      "task_id": "scienceworld-task-10-use-thermometer-61",
+      "won": false,
+      "score": 79.0,
+      "steps": 25
+    },
+    {
+      "task_id": "scienceworld-task-10-use-thermometer-171",
+      "won": false,
+      "score": 25.0,
+      "steps": 20
+    },
+    {
+      "task_id": "scienceworld-task-10-use-thermometer-132",
+      "won": false,
+      "score": 79.0,
+      "steps": 28
+    },
+    {
+      "task_id": "scienceworld-task-2a-test-conductivity-417",
+      "won": false,
+      "score": 10.0,
+      "steps": 16
+    },
+    {
+      "task_id": "scienceworld-task-2a-test-conductivity-397",
+      "won": false,
+      "score": 0.0,
+      "steps": 20
+    },
+    {
+      "task_id": "scienceworld-task-2a-test-conductivity-677",
+      "won": false,
+      "score": 0.0,
+      "steps": 1
+    },
+    {
+      "task_id": "scienceworld-task-6-lifespan-(longest-lived-then-shortest-lived)-93",
+      "won": true,
+      "score": 100.0,
+      "steps": 4
+    },
+    {
+      "task_id": "scienceworld-task-6-lifespan-(longest-lived-then-shortest-lived)-94",
+      "won": false,
+      "score": 0.0,
+      "steps": 6
+    },
+    {
+      "task_id": "scienceworld-task-6-lifespan-(longest-lived-then-shortest-lived)-95",
+      "won": false,
+      "score": 0.0,
+      "steps": 5
+    }
+  ],
+  "ours_rows": [
+    {
+      "task_id": "scienceworld-task-10-use-thermometer-214",
+      "won": true,
+      "score": 100.0,
+      "steps": 30,
+      "plan": [
+        "focus_on_object(target_object:Object=thermometer)",
+        "measure_and_place_conditional(high_temp_container:Container=green box, low_temp_container:Container=blue box, target_object:Object=unknown substance B, threshold_temperature:Number=50.0)"
+      ],
+      "bound_skills": {
+        "0": "L1_focus-on-object-in-scienceworld_c37029"
+      },
+      "skill_hit": true
+    },
+    {
+      "task_id": "scienceworld-task-10-use-thermometer-61",
+      "won": false,
+      "score": 76.0,
+      "steps": 30,
+      "plan": [
+        "focus_on_object(target_object:Object=thermometer)",
+        "measure_and_place_conditional(high_temp_container:Container=green box, low_temp_container:Container=blue box, target_object:Object=unknown substance B, threshold_temperature:Number=50.0)"
+      ],
+      "bound_skills": {
+        "0": "L1_focus-on-object-in-scienceworld_c37029"
+      },
+      "skill_hit": true
+    },
+    {
+      "task_id": "scienceworld-task-10-use-thermometer-171",
+      "won": false,
+      "score": 89.0,
+      "steps": 30,
+      "plan": [
+        "focus_on_object(target_object:Object=thermometer)",
+        "focus_on_object(target_object:Object=unknown substance B)",
+        "measure_and_place_conditional(high_temp_container:Container=green box, low_temp_container:Container=blue box, target_object:Object=unknown substance B, threshold_temperature:Number=50.0)"
+      ],
+      "bound_skills": {
+        "1": "L1_focus-on-object-in-scienceworld_c37029"
+      },
+      "skill_hit": true
+    },
+    {
+      "task_id": "scienceworld-task-10-use-thermometer-132",
+      "won": false,
+      "score": 85.0,
+      "steps": 30,
+      "plan": [
+        "focus_on_object(target_object:Object=thermometer)",
+        "measure_and_place_conditional(high_temp_container:Container=green box, low_temp_container:Container=blue box, target_object:Object=unknown substance B, threshold_temperature:Number=100.0)"
+      ],
+      "bound_skills": {
+        "0": "L1_focus-on-object-in-scienceworld_c37029"
+      },
+      "skill_hit": true
+    },
+    {
+      "task_id": "scienceworld-task-2a-test-conductivity-417",
+      "won": true,
+      "score": 100.0,
+      "steps": 12,
+      "plan": [
+        "locate_and_focus_object(target_object:Object=metal pot)",
+        "test_conductivity_and_place(conductive_container:Container=blue box, nonconductive_container:Container=orange box, power_source:Device=stove, test_object:Object=metal pot)"
+      ],
+      "bound_skills": {
+        "0": "L1_locate-and-focus-variable-object_7f3267",
+        "1": "L0_test-conductivity-and-place_c712e0"
+      },
+      "skill_hit": true
+    },
+    {
+      "task_id": "scienceworld-task-2a-test-conductivity-397",
+      "won": false,
+      "score": 55.0,
+      "steps": 16,
+      "plan": [
+        "focus_on_object(target_object:Object=metal pot)",
+        "test_conductivity_and_place(conductive_container:Container=blue box, nonconductive_container:Container=orange box, power_source:Device=battery, test_object:Object=metal pot)"
+      ],
+      "bound_skills": {
+        "0": "L1_focus-on-object-in-scienceworld_c37029"
+      },
+      "skill_hit": true
+    },
+    {
+      "task_id": "scienceworld-task-2a-test-conductivity-677",
+      "won": false,
+      "score": 69.0,
+      "steps": 30,
+      "plan": [
+        "teleport_to_location(target_location:Location=workshop)",
+        "test_conductivity_and_place(conductive_container:Container=blue box, nonconductive_container:Container=orange box, power_source:Device=stove, test_object:Object=sodium chloride)"
+      ],
+      "bound_skills": {},
+      "skill_hit": false
+    },
+    {
+      "task_id": "scienceworld-task-6-lifespan-(longest-lived-then-shortest-lived)-93",
+      "won": true,
+      "score": 100.0,
+      "steps": 8,
+      "plan": [
+        "teleport_to_location(target_location:Location=outside)",
+        "focus_on_object()",
+        "focus_on_object()"
+      ],
+      "bound_skills": {
+        "0": "L0_teleport-to-outside_cd6720"
+      },
+      "skill_hit": true
+    },
+    {
+      "task_id": "scienceworld-task-6-lifespan-(longest-lived-then-shortest-lived)-94",
+      "won": true,
+      "score": 100.0,
+      "steps": 7,
+      "plan": [
+        "teleport_to_location(target_location:Location=outside)",
+        "focus_on_object(target_object:Object=animal_with_longest_lifespan)",
+        "focus_on_object(target_object:Object=animal_with_shortest_lifespan)"
+      ],
+      "bound_skills": {
+        "0": "L0_teleport-to-outside_cd6720",
+        "1": "L1_focus-on-object-in-scienceworld_c37029",
+        "2": "L1_focus-on-object-in-scienceworld_c37029"
+      },
+      "skill_hit": true
+    },
+    {
+      "task_id": "scienceworld-task-6-lifespan-(longest-lived-then-shortest-lived)-95",
+      "won": false,
+      "score": 0.0,
+      "steps": 7,
+      "plan": [
+        "teleport_to_location(target_location:Location=outside)",
+        "look_around(target_room:Location=outside)",
+        "focus_on_object(target_object:Object=longest_lifespan_animal_name)",
+        "focus_on_object(target_object:Object=shortest_lifespan_animal_name)"
+      ],
+      "bound_skills": {
+        "0": "L0_teleport-to-outside_cd6720",
+        "2": "L1_focus-on-object-in-scienceworld_c37029",
+        "3": "L1_focus-on-object-in-scienceworld_c37029"
+      },
+      "skill_hit": true
+    }
+  ]
+}

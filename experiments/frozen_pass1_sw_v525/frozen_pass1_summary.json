@@ -1,0 +1,221 @@
+{
+  "env": "sw",
+  "library": "v200_clean/runs/pilot10_sw_v525/skill_library.json",
+  "elapsed_sec": 1458.8,
+  "raw_9b_pass1": {
+    "n": 10,
+    "pass_at_1": 3,
+    "pass_at_1_rate": 30.0,
+    "avg_score": 57.2,
+    "avg_steps": 21.0,
+    "skill_hit_tasks": 0
+  },
+  "ours_frozen_pass1": {
+    "n": 10,
+    "pass_at_1": 4,
+    "pass_at_1_rate": 40.0,
+    "avg_score": 58.2,
+    "avg_steps": 16.1,
+    "skill_hit_tasks": 9
+  },
+  "raw_rows": [
+    {
+      "task_id": "scienceworld-task-2a-test-conductivity-675",
+      "won": false,
+      "score": 74.0,
+      "steps": 30,
+      "wall": 79.2
+    },
+    {
+      "task_id": "scienceworld-task-3-find-animal-225",
+      "won": false,
+      "score": 25.0,
+      "steps": 26,
+      "wall": 53.3
+    },
+    {
+      "task_id": "scienceworld-task-4-grow-fruit-93",
+      "won": false,
+      "score": 41.0,
+      "steps": 27,
+      "wall": 51.8
+    },
+    {
+      "task_id": "scienceworld-task-6-lifespan-(longest-lived-then-shortest-lived)-93",
+      "won": true,
+      "score": 100.0,
+      "steps": 4,
+      "wall": 7.3
+    },
+    {
+      "task_id": "scienceworld-task-2a-test-conductivity-of-unknown-substances-450",
+      "won": true,
+      "score": 100.0,
+      "steps": 16,
+      "wall": 33.2
+    },
+    {
+      "task_id": "scienceworld-task-10-use-thermometer-405",
+      "won": false,
+      "score": 82.0,
+      "steps": 30,
+      "wall": 117.5
+    },
+    {
+      "task_id": "scienceworld-task-10-measure-melting-point-(known-substance)-327",
+      "won": false,
+      "score": 0.0,
+      "steps": 4,
+      "wall": 8.1
+    },
+    {
+      "task_id": "scienceworld-task-3-find-plant-225",
+      "won": false,
+      "score": 25.0,
+      "steps": 27,
+      "wall": 58.4
+    },
+    {
+      "task_id": "scienceworld-task-2a-test-conductivity-676",
+      "won": true,
+      "score": 100.0,
+      "steps": 16,
+      "wall": 31.3
+    },
+    {
+      "task_id": "scienceworld-task-3-find-animal-226",
+      "won": false,
+      "score": 25.0,
+      "steps": 30,
+      "wall": 58.8
+    }
+  ],
+  "ours_rows": [
+    {
+      "task_id": "scienceworld-task-2a-test-conductivity-675",
+      "won": true,
+      "score": 100.0,
+      "steps": 24,
+      "wall": 103.7,
+      "num_subtasks": 2,
+      "bound_skills": {},
+      "skill_hit": false
+    },
+    {
+      "task_id": "scienceworld-task-3-find-animal-225",
+      "won": false,
+      "score": 75.0,
+      "steps": 30,
+      "wall": 149.3,
+      "num_subtasks": 2,
+      "bound_skills": {
+        "0": "L1_locate-and-focus-entity-in-room_7407d1",
+        "1": "L1_move-object-to-container_48d208"
+      },
+      "skill_hit": true
+    },
+    {
+      "task_id": "scienceworld-task-4-grow-fruit-93",
+      "won": false,
+      "score": 32.0,
+      "steps": 20,
+      "wall": 62.7,
+      "num_subtasks": 3,
+      "bound_skills": {
+        "0": "L1_locate-and-focus-entity-in-room_7407d1"
+      },
+      "skill_hit": true
+    },
+    {
+      "task_id": "scienceworld-task-6-lifespan-(longest-lived-then-shortest-lived)-93",
+      "won": true,
+      "score": 100.0,
+      "steps": 7,
+      "wall": 27.5,
+      "num_subtasks": 3,
+      "bound_skills": {
+        "0": "L0_teleport-to-outside_cd6720",
+        "1": "L1_locate-and-focus-entity-in-room_7407d1",
+        "2": "L1_locate-and-focus-entity-in-room_7407d1"
+      },
+      "skill_hit": true
+    },
+    {
+      "task_id": "scienceworld-task-2a-test-conductivity-of-unknown-substances-450",
+      "won": true,
+      "score": 100.0,
+      "steps": 25,
+      "wall": 70.2,
+      "num_subtasks": 2,
+      "bound_skills": {
+        "0": "L1_locate-and-focus-entity-in-room_7407d1"
+      },
+      "skill_hit": true
+    },
+    {
+      "task_id": "scienceworld-task-10-use-thermometer-405",
+      "won": false,
+      "score": 0.0,
+      "steps": 3,
+      "wall": 31.4,
+      "num_subtasks": 3,
+      "bound_skills": {
+        "0": "L1_locate-and-focus-entity-in-room_7407d1",
+        "1": "L1_locate-and-focus-entity-in-room_7407d1",
+        "2": "L1_measure-temperature-and-conditionally-place-l1_fa69a8"
+      },
+      "skill_hit": true
+    },
+    {
+      "task_id": "scienceworld-task-10-measure-melting-point-(known-substance)-327",
+      "won": false,
+      "score": 0.0,
+      "steps": 3,
+      "wall": 8.7,
+      "num_subtasks": 3,
+      "bound_skills": {
+        "0": "L1_locate-and-focus-entity-in-room_7407d1",
+        "1": "L1_locate-and-focus-entity-in-room_7407d1"
+      },
+      "skill_hit": true
+    },
+    {
+      "task_id": "scienceworld-task-3-find-plant-225",
+      "won": false,
+      "score": 0.0,
+      "steps": 9,
+      "wall": 31.5,
+      "num_subtasks": 2,
+      "bound_skills": {
+        "0": "L1_locate-and-focus-entity-in-room_7407d1",
+        "1": "L1_move-object-to-container_48d208"
+      },
+      "skill_hit": true
+    },
+    {
+      "task_id": "scienceworld-task-2a-test-conductivity-676",
+      "won": true,
+      "score": 100.0,
+      "steps": 20,
+      "wall": 77.8,
+      "num_subtasks": 2,
+      "bound_skills": {
+        "0": "L1_locate-and-focus-entity-in-room_7407d1"
+      },
+      "skill_hit": true
+    },
+    {
+      "task_id": "scienceworld-task-3-find-animal-226",
+      "won": false,
+      "score": 75.0,
+      "steps": 20,
+      "wall": 114.4,
+      "num_subtasks": 2,
+      "bound_skills": {
+        "0": "L1_locate-and-focus-entity-in-room_7407d1",
+        "1": "L1_move-object-to-container_48d208"
+      },
+      "skill_hit": true
+    }
+  ]
+}

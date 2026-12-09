@@ -1,0 +1,36 @@
+[frozen_pass@1] Loaded FROZEN library: L0=10, L1=4
+[frozen_pass@1] Strictly UNSEEN test tasks (10): ['scienceworld-task-2a-test-conductivity-675', 'scienceworld-task-3-find-animal-225', 'scienceworld-task-4-grow-fruit-93', 'scienceworld-task-6-lifespan-(longest-lived-then-shortest-lived)-93', 'scienceworld-task-2a-test-conductivity-of-unknown-substances-450', 'scienceworld-task-10-use-thermometer-405', 'scienceworld-task-10-measure-melting-point-(known-substance)-327', 'scienceworld-task-3-find-plant-225', 'scienceworld-task-2a-test-conductivity-676', 'scienceworld-task-3-find-animal-226']
+
+--- [UNSEEN TEST 1/10] scienceworld-task-2a-test-conductivity-675 ---
+  raw_9b_pass1 : won=True  score=100.0 steps=27 | ours_frozen_pass1: won=False score= 69.0 steps=30 bound={}
+
+--- [UNSEEN TEST 2/10] scienceworld-task-3-find-animal-225 ---
+  raw_9b_pass1 : won=False score= 25.0 steps=30 | ours_frozen_pass1: won=True  score=100.0 steps=17 bound={'1': 'L1_move-object-to-container_48d208'}
+
+--- [UNSEEN TEST 3/10] scienceworld-task-4-grow-fruit-93 ---
+  raw_9b_pass1 : won=False score= 32.0 steps=29 | ours_frozen_pass1: won=True  score=100.0 steps=14 bound={}
+
+--- [UNSEEN TEST 4/10] scienceworld-task-6-lifespan-(longest-lived-then-shortest-lived)-93 ---
+  raw_9b_pass1 : won=True  score=100.0 steps= 4 | ours_frozen_pass1: won=False score=  0.0 steps= 5 bound={}
+
+--- [UNSEEN TEST 5/10] scienceworld-task-2a-test-conductivity-of-unknown-substances-450 ---
+  raw_9b_pass1 : won=True  score=100.0 steps=25 | ours_frozen_pass1: won=False score= 69.0 steps=30 bound={}
+
+--- [UNSEEN TEST 6/10] scienceworld-task-10-use-thermometer-405 ---
+  raw_9b_pass1 : won=False score= 22.0 steps=24 | ours_frozen_pass1: won=False score=  0.0 steps=10 bound={}
+
+--- [UNSEEN TEST 7/10] scienceworld-task-10-measure-melting-point-(known-substance)-327 ---
+  raw_9b_pass1 : won=False score=  0.0 steps= 4 | ours_frozen_pass1: won=False score=  0.0 steps= 6 bound={}
+
+--- [UNSEEN TEST 8/10] scienceworld-task-3-find-plant-225 ---
+  raw_9b_pass1 : won=False score= 25.0 steps=14 | ours_frozen_pass1: won=False score=  0.0 steps=20 bound={'1': 'L1_move-object-to-container_48d208'}
+
+--- [UNSEEN TEST 9/10] scienceworld-task-2a-test-conductivity-676 ---
+  raw_9b_pass1 : won=False score= 60.0 steps=30 | ours_frozen_pass1: won=False score= 69.0 steps=18 bound={}
+
+--- [UNSEEN TEST 10/10] scienceworld-task-3-find-animal-226 ---
+  raw_9b_pass1 : won=False score= 25.0 steps=19 | ours_frozen_pass1: won=True  score=100.0 steps= 9 bound={'1': 'L1_move-object-to-container_48d208'}
+
+================ FROZEN SKILL LIBRARY pass@1 SUMMARY ================
+  raw_9b_pass1      : {'n': 10, 'pass_at_1': 3, 'pass_at_1_rate': 30.0, 'avg_score': 48.9, 'avg_steps': 20.6, 'skill_hit_tasks': 0}
+  ours_frozen_pass1 : {'n': 10, 'pass_at_1': 3, 'pass_at_1_rate': 30.0, 'avg_score': 50.7, 'avg_steps': 15.9, 'skill_hit_tasks': 3}

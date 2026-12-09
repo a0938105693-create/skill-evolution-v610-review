@@ -1,0 +1,2892 @@
+{
+  "methods": {
+    "raw_9b": {
+      "n": 10,
+      "pass_at_1": 2,
+      "pass_at_1_rate": 20.0,
+      "solved_at_4": 2,
+      "solve_rate_at_4": 20.0,
+      "solved": 2,
+      "solve_rate": 20.0,
+      "avg_attempts_on_solved": 1.0,
+      "avg_attempts_all": 1.0,
+      "avg_env_steps": 17.2,
+      "avg_best_score": 37.0
+    },
+    "pass_at_n": {
+      "n": 10,
+      "pass_at_1": 2,
+      "pass_at_1_rate": 20.0,
+      "solved_at_4": 5,
+      "solve_rate_at_4": 50.0,
+      "solved": 5,
+      "solve_rate": 50.0,
+      "avg_attempts_on_solved": 2.0,
+      "avg_attempts_all": 3.0,
+      "avg_env_steps": 56.0,
+      "avg_best_score": 67.2
+    },
+    "reflexion": {
+      "n": 10,
+      "pass_at_1": 2,
+      "pass_at_1_rate": 20.0,
+      "solved_at_4": 4,
+      "solve_rate_at_4": 40.0,
+      "solved": 4,
+      "solve_rate": 40.0,
+      "avg_attempts_on_solved": 2.25,
+      "avg_attempts_all": 3.3,
+      "avg_env_steps": 51.2,
+      "avg_best_score": 58.4
+    },
+    "error_pattern": {
+      "n": 10,
+      "pass_at_1": 2,
+      "pass_at_1_rate": 20.0,
+      "solved_at_4": 3,
+      "solve_rate_at_4": 30.0,
+      "solved": 3,
+      "solve_rate": 30.0,
+      "avg_attempts_on_solved": 1.33,
+      "avg_attempts_all": 3.2,
+      "avg_env_steps": 63.7,
+      "avg_best_score": 60.9
+    },
+    "ours_v200": {
+      "n": 7,
+      "pass_at_1": 0,
+      "pass_at_1_rate": 0.0,
+      "solved_at_4": 3,
+      "solve_rate_at_4": 42.9,
+      "solved": 6,
+      "solve_rate": 85.7,
+      "avg_attempts_on_solved": 8.83,
+      "avg_attempts_all": 12.29,
+      "avg_env_steps": 167.6,
+      "avg_best_score": 89.0,
+      "learning_curve": [
+        {
+          "task_idx": 0,
+          "pass_at_1": false,
+          "won": true,
+          "skill_hit_stages_attempt1": 0,
+          "num_subtasks": 2,
+          "executions": 3,
+          "env_steps": 64,
+          "lib_after": {
+            "total": 2,
+            "l0": 1,
+            "l1": 1,
+            "intents": 1
+          }
+        },
+        {
+          "task_idx": 1,
+          "pass_at_1": false,
+          "won": true,
+          "skill_hit_stages_attempt1": 0,
+          "num_subtasks": 2,
+          "executions": 5,
+          "env_steps": 105,
+          "lib_after": {
+            "total": 4,
+            "l0": 3,
+            "l1": 1,
+            "intents": 2
+          }
+        },
+        {
+          "task_idx": 2,
+          "pass_at_1": false,
+          "won": false,
+          "skill_hit_stages_attempt1": 0,
+          "num_subtasks": 5,
+          "executions": 32,
+          "env_steps": 365,
+          "lib_after": {
+            "total": 9,
+            "l0": 7,
+            "l1": 2,
+            "intents": 5
+          }
+        },
+        {
+          "task_idx": 3,
+          "pass_at_1": false,
+          "won": true,
+          "skill_hit_stages_attempt1": 0,
+          "num_subtasks": 3,
+          "executions": 11,
+          "env_steps": 83,
+          "lib_after": {
+            "total": 7,
+            "l0": 6,
+            "l1": 1,
+            "intents": 4
+          }
+        },
+        {
+          "task_idx": 4,
+          "pass_at_1": false,
+          "won": true,
+          "skill_hit_stages_attempt1": 1,
+          "num_subtasks": 2,
+          "executions": 26,
+          "env_steps": 452,
+          "lib_after": {
+            "total": 9,
+            "l0": 7,
+            "l1": 2,
+            "intents": 5
+          }
+        },
+        {
+          "task_idx": 5,
+          "pass_at_1": false,
+          "won": true,
+          "skill_hit_stages_attempt1": 1,
+          "num_subtasks": 4,
+          "executions": 5,
+          "env_steps": 56,
+          "lib_after": {
+            "total": 12,
+            "l0": 9,
+            "l1": 3,
+            "intents": 5
+          }
+        },
+        {
+          "task_idx": 6,
+          "pass_at_1": false,
+          "won": true,
+          "skill_hit_stages_attempt1": 1,
+          "num_subtasks": 3,
+          "executions": 4,
+          "env_steps": 48,
+          "lib_after": {
+            "total": 11,
+            "l0": 8,
+            "l1": 3,
+            "intents": 6
+          }
+        }
+      ],
+      "skill_hit_rate_attempt1": 14.3
+    }
+  },
+  "library": {
+    "count": 11,
+    "l0_count": 8,
+    "l1_count": 3,
+    "skills": [
+      {
+        "skill_id": "L0_locate-and-focus-pot_17c847",
+        "name": "locate-and-focus-pot",
+        "description": "Teleport to the specified room, locate the target entity within that room, and focus on it to prepare for testing.",
+        "level": 0,
+        "granularity": {
+          "action_intent": "locate_and_focus_object",
+          "env_domain": "scienceworld",
+          "variables": {
+            "target_location": {
+              "slot": "target_location",
+              "value": "kitchen",
+              "level": "concrete",
+              "domain_desc": "room where the target is located",
+              "verified_values": [
+                "kitchen"
+              ],
+              "var_type": "Location"
+            },
+            "target_entity": {
+              "slot": "target_entity",
+              "value": "metal pot",
+              "level": "concrete",
+              "domain_desc": "the item to be tested",
+              "verified_values": [
+                "metal pot"
+              ],
+              "var_type": "Object"
+            }
+          }
+        },
+        "outputs": {
+          "focused_object_id": "Object"
+        },
+        "precondition_I": "Agent is in a room and the kitchen exists.",
+        "postcondition_O": "The agent is in the kitchen and has successfully focused on the metal pot.",
+        "verification_criteria_J": "The agent's current location is 'kitchen' and the focused object is 'metal pot'.",
+        "workflow": [
+          {
+            "id": "S1",
+            "kind": "action",
+            "spec": "teleport to $var.target_location",
+            "reads": [
+              "target_location"
+            ],
+            "writes": [],
+            "next": "S2"
+          },
+          {
+            "id": "S2",
+            "kind": "action",
+            "spec": "look around",
+            "reads": [],
+            "writes": [],
+            "next": "S3"
+          },
+          {
+            "id": "S3",
+            "kind": "action",
+            "spec": "focus on $var.target_entity",
+            "reads": [
+              "target_entity"
+            ],
+            "writes": [
+              "focused_object_id"
+            ],
+            "next": "S4"
+          },
+          {
+            "id": "S4",
+            "kind": "check",
+            "spec": "Verify current location is $var.target_location and focused object is $var.target_entity",
+            "reads": [
+              "target_location",
+              "target_entity",
+              "focused_object_id"
+            ],
+            "writes": [],
+            "next": "S5"
+          },
+          {
+            "id": "S5",
+            "kind": "end_success",
+            "spec": "Postcondition O satisfied: Agent is in target location and focused on target entity.",
+            "reads": [
+              "target_location",
+              "target_entity",
+              "focused_object_id"
+            ],
+            "writes": [],
+            "next": null
+          }
+        ],
+        "procedure": [
+          {
+            "step_no": 1,
+            "action": "[ACTION] teleport to $var.target_location",
+            "when": "always",
+            "check_after": ""
+          },
+          {
+            "step_no": 2,
+            "action": "[ACTION] look around",
+            "when": "always",
+            "check_after": ""
+          },
+          {
+            "step_no": 3,
+            "action": "[ACTION] focus on $var.target_entity",
+            "when": "always",
+            "check_after": "focused_object_id"
+          },
+          {
+            "step_no": 4,
+            "action": "[CHECK] Verify current location is $var.target_location and focused object is $var.target_entity",
+            "when": "always",
+            "check_after": ""
+          }
+        ],
+        "gotchas": [
+          {
+            "trigger": "Attempting to test a passive object's property (like conductivity) by using an action designed for active electrical components (like 'connect') immediately after focusing.",
+            "why_it_fails": "The environment interprets 'connect' as a physical wiring action between two devices, not a measurement test. This can cause state drift (losing focus) or simply fail to satisfy the specific postcondition of 'focused object = X'.",
+            "rule": "Always use the specific 'test' or 'measure' action (e.g., implied by the task context or a specific 'test conductivity' command if available) rather than generic interaction verbs like 'connect' to verify intrinsic properties.",
+            "node_id": "S3"
+          }
+        ],
+        "verified_task_ids": [
+          "scienceworld-task-2a-test-conductivity-412"
+        ],
+        "replay_verified": true,
+        "parent_or_children_ids": [],
+        "source_task_id": "scienceworld-task-2a-test-conductivity-412",
+        "source_stage_idx": 0,
+        "quality_issues": [],
+        "evidence_slice": "Step 1 (subtask 0):\n  Action:\nteleport to kitchen\n  Observation:\nYou teleport to the kitchen.\n\nStep 2 (subtask 0):\n  Action:\nlook around\n  Observation:\nThis room is called the kitchen. In it, you see: \n\tthe agent\n\ta substance called air\n\ta chair. On the chair is: nothing.\n\ta counter. On the counter is: a bowl (containing a red apple, a banana, an orange, a potato), a drawer.\n\ta cupboard. The cupboard door is closed. \n\ta finger painting\n\ta freezer. The freezer door is closed. \n\ta fridge. The fridge door is closed. \n\ta glass jar (containing a substance called sodium chloride)\n\ta lighter\n\ta metal pot (containing nothing)\n\ta oven, which is turned off. The oven door is closed. \n\ta sink, which is turned off. In the sink is: nothing.\n\ta substance called soap\n\ta stopwatch, which is deactivated. \n\ta stove, which is turned off. On the stove is: nothing.\n\ta table. On the table is: a glass cup (containing nothing).\n\ta thermometer, currently reading a temperature of 10 degrees celsius\nYou also see:\n\tA door to the bathroom (that is open)\n\tA door to the hallway (that is open)\n\tA door to the outside (that is open)\n\nStep 3 (subtask 0):\n  Action:\nfocus on metal pot\n  Observation:\nYou focus on the metal pot.\n\nStep 4 (subtask 0):\n  Action:\ntest conductivity of metal pot\n  Observation:\nNo known action matches that input.\n\nStep 5 (subtask 0):\n  Action:\nactivate stopwatch\n  Observation:\nThe stopwatch is now activated.",
+        "replay_context": {
+          "plan": {
+            "task_id": "scienceworld-task-2a-test-conductivity-412",
+            "task_instruction": "Your task is to determine if metal pot is electrically conductive. The metal pot is located around the kitchen. First, focus on the metal pot. If it is electrically conductive, place it in the blue box. If it is electrically nonconductive, place it in the orange box.",
+            "env_domain": "scienceworld",
+            "subtasks": [
+              {
+                "subtask_idx": 0,
+                "name": "locate-and-focus-pot",
+                "goal": "Teleport to the kitchen, locate the metal pot, and focus on it to prepare for testing.",
+                "granularity": {
+                  "action_intent": "locate_and_focus_object",
+                  "env_domain": "scienceworld",
+                  "variables": {
+                    "target_location": {
+                      "slot": "target_location",
+                      "value": "kitchen",
+                      "level": "concrete",
+                      "domain_desc": "room where the target is located",
+                      "verified_values": [
+                        "kitchen"
+                      ],
+                      "var_type": "Location"
+                    },
+                    "target_entity": {
+                      "slot": "target_entity",
+                      "value": "metal pot",
+                      "level": "concrete",
+                      "domain_desc": "the item to be tested",
+                      "verified_values": [
+                        "metal pot"
+                      ],
+                      "var_type": "Object"
+                    }
+                  }
+                },
+                "outputs": {
+                  "focused_object_id": "Object"
+                },
+                "precondition_I": "Agent is in a room and the kitchen exists.",
+                "postcondition_O": "The agent is in the kitchen and has successfully focused on the metal pot.",
+                "verification_criteria_J": "The agent's current location is 'kitchen' and the focused object is 'metal pot'.",
+                "is_final": false
+              },
+              {
+                "subtask_idx": 1,
+                "name": "test-conductivity-and-place",
+                "goal": "Test the electrical conductivity of the focused metal pot and place it in the correct container (blue box if conductive, orange box if nonconductive).",
+                "granularity": {
+                  "action_intent": "test_property_and_conditionally_place",
+                  "env_domain": "scienceworld",
+                  "variables": {
+                    "target_entity": {
+                      "slot": "target_entity",
+                      "value": "metal pot",
+                      "level": "concrete",
+                      "domain_desc": "the item being tested",
+                      "verified_values": [
+                        "metal pot"
+                      ],
+                      "var_type": "Object"
+                    },
+                    "conductivity_threshold": {
+                      "slot": "conductivity_threshold",
+                      "value": "conductive",
+                      "level": "concrete",
+                      "domain_desc": "the condition to check",
+                      "verified_values": [
+                        "conductive"
+                      ],
+                      "var_type": "Boolean"
+                    },
+                    "conductive_container": {
+                      "slot": "conductive_container",
+                      "value": "blue box",
+                      "level": "concrete",
+                      "domain_desc": "destination if conductive",
+                      "verified_values": [
+                        "blue box"
+                      ],
+                      "var_type": "Object"
+                    },
+                    "nonconductive_container": {
+                      "slot": "nonconductive_container",
+                      "value": "orange box",
+                      "level": "concrete",
+                      "domain_desc": "destination if nonconductive",
+                      "verified_values": [
+                        "orange box"
+                      ],
+                      "var_type": "Object"
+                    }
+                  }
+                },
+                "outputs": {
+                  "final_location": "Location"
+                },
+                "precondition_I": "The agent has focused on the metal pot.",
+                "postcondition_O": "The metal pot is placed inside the blue box if conductive, or inside the orange box if nonconductive.",
+                "verification_criteria_J": "The metal pot is physically inside the correct container based on the conductivity test result.",
+                "is_final": true
+              }
+            ],
+            "verified_chaining": true,
+            "verification_notes": "Verified full requirement coverage and chaining.",
+            "revision_rounds": 0
+          },
+          "subtask_idx": 0,
+          "prefix_actions": {},
+          "prefix_evidence": {}
+        }
+      },
+      {
+        "skill_id": "L1_locate-and-focus-object-in-scienceworld_877752",
+        "name": "locate-and-focus-object-in-scienceworld",
+        "description": "Teleport to a specified room within ScienceWorld, locate the specified entity within that room, and focus on it to prepare for testing.",
+        "level": 1,
+        "granularity": {
+          "action_intent": "locate_and_focus_object",
+          "env_domain": "scienceworld",
+          "variables": {
+            "target_location": {
+              "slot": "target_location",
+              "value": "$var.target_location",
+              "level": "range",
+              "domain_desc": "room where the target is located",
+              "verified_values": [
+                "kitchen",
+                "living room"
+              ],
+              "var_type": "Location"
+            },
+            "target_entity": {
+              "slot": "target_entity",
+              "value": "$var.target_entity",
+              "level": "range",
+              "domain_desc": "the item to be tested",
+              "verified_values": [
+                "metal pot",
+                "aluminum foil"
+              ],
+              "var_type": "Object"
+            }
+          }
+        },
+        "outputs": {
+          "focused_object_id": "Object"
+        },
+        "precondition_I": "Agent is in a valid starting room (e.g., workshop) and the target location exists.",
+        "postcondition_O": "The agent is in the specified target location and has successfully focused on the specified target entity.",
+        "verification_criteria_J": "The agent's current location matches the $var.target_location value and the focused object ID matches the $var.target_entity value.",
+        "workflow": [
+          {
+            "id": "S1",
+            "kind": "action",
+            "spec": "teleport to $var.target_location",
+            "reads": [
+              "target_location"
+            ],
+            "writes": [],
+            "next": "S2"
+          },
+          {
+            "id": "S2",
+            "kind": "action",
+            "spec": "look around",
+            "reads": [],
+            "writes": [],
+            "next": "S3"
+          },
+          {
+            "id": "S3",
+            "kind": "action",
+            "spec": "focus on $var.target_entity",
+            "reads": [
+              "target_entity"
+            ],
+            "writes": [
+              "focused_object_id"
+            ],
+            "next": "S4"
+          },
+          {
+            "id": "S4",
+            "kind": "check",
+            "spec": "Verify current location is $var.target_location and focused object is $var.target_entity",
+            "reads": [
+              "target_location",
+              "target_entity",
+              "focused_object_id"
+            ],
+            "writes": [],
+            "next": "S5"
+          },
+          {
+            "id": "S5",
+            "kind": "end_success",
+            "spec": "Postcondition O satisfied: Agent is in target location and focused on target entity.",
+            "reads": [
+              "target_location",
+              "target_entity",
+              "focused_object_id"
+            ],
+            "writes": [],
+            "next": null
+          }
+        ],
+        "procedure": [
+          {
+            "step_no": 1,
+            "action": "[ACTION] teleport to $var.target_location",
+            "when": "always",
+            "check_after": ""
+          },
+          {
+            "step_no": 2,
+            "action": "[ACTION] look around",
+            "when": "always",
+            "check_after": ""
+          },
+          {
+            "step_no": 3,
+            "action": "[ACTION] focus on $var.target_entity",
+            "when": "always",
+            "check_after": "focused_object_id"
+          },
+          {
+            "step_no": 4,
+            "action": "[CHECK] Verify current location is $var.target_location and focused object is $var.target_entity",
+            "when": "always",
+            "check_after": ""
+          }
+        ],
+        "gotchas": [
+          {
+            "trigger": "Attempting to test a passive object's property (like conductivity) by using an action designed for active electrical components (like 'connect') immediately after focusing.",
+            "why_it_fails": "The environment interprets 'connect' as a physical wiring action between two devices, not a measurement test. This can cause state drift (losing focus) or simply fail to satisfy the specific postcondition of 'focused object = X'.",
+            "rule": "Always use the specific 'test' or 'measure' action (e.g., implied by the task context or a specific 'test conductivity' command if available) rather than generic interaction verbs like 'connect' to verify intrinsic properties.",
+            "node_id": "S3"
+          }
+        ],
+        "verified_task_ids": [
+          "scienceworld-task-2a-test-conductivity-412",
+          "scienceworld-task-2a-test-conductivity-59"
+        ],
+        "replay_verified": true,
+        "parent_or_children_ids": [
+          "L0_locate-and-focus-pot_17c847"
+        ],
+        "source_task_id": "",
+        "source_stage_idx": -1,
+        "quality_issues": [],
+        "evidence_slice": "",
+        "replay_context": {}
+      },
+      {
+        "skill_id": "L0_locate-and-focus-animal_1791f0",
+        "name": "locate-and-focus-animal",
+        "description": "Teleport to a room containing the target animal, inspect the container holding it, and focus on the specific entity using its full descriptive context to avoid ambiguity.",
+        "level": 0,
+        "granularity": {
+          "action_intent": "locate_and_focus_object",
+          "env_domain": "scienceworld",
+          "variables": {
+            "target_entity": {
+              "slot": "target_entity",
+              "value": "animal",
+              "level": "concrete",
+              "domain_desc": "the animal to be found",
+              "verified_values": [
+                "animal"
+              ],
+              "var_type": "Object"
+            }
+          }
+        },
+        "outputs": {
+          "animal_location": "Location",
+          "focused_animal": "Object"
+        },
+        "precondition_I": "Agent is in the hallway.",
+        "postcondition_O": "The agent has successfully focused on the animal.",
+        "verification_criteria_J": "The agent's focus is on the animal.",
+        "workflow": [
+          {
+            "id": "S1",
+            "kind": "action",
+            "spec": "teleport to greenhouse",
+            "reads": [],
+            "writes": [
+              "animal_location"
+            ],
+            "next": "S2"
+          },
+          {
+            "id": "S2",
+            "kind": "action",
+            "spec": "open bee hive",
+            "reads": [],
+            "writes": [],
+            "next": "S3"
+          },
+          {
+            "id": "S3",
+            "kind": "action",
+            "spec": "look at bee hive",
+            "reads": [],
+            "writes": [],
+            "next": "S4"
+          },
+          {
+            "id": "S4",
+            "kind": "branch",
+            "spec": "Check if multiple entities with the name of $var.target_entity exist in the current view.",
+            "reads": [],
+            "writes": [],
+            "next": {
+              "yes": "S5",
+              "no": "S6"
+            }
+          },
+          {
+            "id": "S5",
+            "kind": "action",
+            "spec": "focus on $var.target_entity (in bee hive, in greenhouse)",
+            "reads": [],
+            "writes": [
+              "focused_animal"
+            ],
+            "next": "S7"
+          },
+          {
+            "id": "S6",
+            "kind": "action",
+            "spec": "focus on $var.target_entity",
+            "reads": [],
+            "writes": [
+              "focused_animal"
+            ],
+            "next": "S7"
+          },
+          {
+            "id": "S7",
+            "kind": "check",
+            "spec": "Verify that the agent's focus is on the $var.target_entity.",
+            "reads": [
+              "focused_animal"
+            ],
+            "writes": [
+              "animal_location"
+            ],
+            "next": "S8"
+          },
+          {
+            "id": "S8",
+            "kind": "end_success",
+            "spec": "Postcondition O satisfied: Agent has successfully focused on the $var.target_entity.",
+            "reads": [
+              "animal_location",
+              "focused_animal"
+            ],
+            "writes": [],
+            "next": null
+          }
+        ],
+        "procedure": [
+          {
+            "step_no": 1,
+            "action": "[ACTION] teleport to greenhouse",
+            "when": "always",
+            "check_after": "animal_location"
+          },
+          {
+            "step_no": 2,
+            "action": "[ACTION] open bee hive",
+            "when": "always",
+            "check_after": ""
+          },
+          {
+            "step_no": 3,
+            "action": "[ACTION] look at bee hive",
+            "when": "always",
+            "check_after": ""
+          },
+          {
+            "step_no": 4,
+            "action": "[BRANCH] Check if multiple entities with the name of $var.target_entity exist in the current view.",
+            "when": "always",
+            "check_after": ""
+          },
+          {
+            "step_no": 5,
+            "action": "[ACTION] focus on $var.target_entity (in bee hive, in greenhouse)",
+            "when": "always",
+            "check_after": "focused_animal"
+          },
+          {
+            "step_no": 6,
+            "action": "[ACTION] focus on $var.target_entity",
+            "when": "always",
+            "check_after": "focused_animal"
+          },
+          {
+            "step_no": 7,
+            "action": "[CHECK] Verify that the agent's focus is on the $var.target_entity.",
+            "when": "always",
+            "check_after": "animal_location"
+          }
+        ],
+        "gotchas": [
+          {
+            "trigger": "Using 'focus on [Name]' when multiple entities share that exact name in the current view.",
+            "why_it_fails": "The environment returns an 'Ambiguous request' asking for a number or specific qualifier, and selecting a number (like '0') may not correctly resolve the intent if the parser expects the full descriptive string or if the index mapping is non-intuitive.",
+            "rule": "Always use the full, specific description of the target (including location context like 'in bee hive, in greenhouse') when the name is ambiguous, rather than selecting an index from an ambiguous list.",
+            "node_id": "S4"
+          }
+        ],
+        "verified_task_ids": [
+          "scienceworld-task-3-find-animal-0"
+        ],
+        "replay_verified": true,
+        "parent_or_children_ids": [],
+        "source_task_id": "scienceworld-task-3-find-animal-0",
+        "source_stage_idx": 0,
+        "quality_issues": [],
+        "evidence_slice": "Step 1 (subtask 0):\n  Action:\nteleport to greenhouse\n  Observation:\nYou teleport to the greenhouse.\n\nStep 2 (subtask 0):\n  Action:\nopen bee hive\n  Observation:\nThe bee hive is now open.\n\nStep 3 (subtask 0):\n  Action:\nlook at bee hive\n  Observation:\na bee hive. The bee hive door is open. In the bee hive is: \n\ta adult bee\n\ta adult bee\n\ta adult bee\n\nStep 4 (subtask 0):\n  Action:\nfocus on adult bee (in bee hive, in greenhouse)\n  Observation:\nNo known action matches that input.\n\nStep 5 (subtask 0):\n  Action:\nfocus on adult bee\n  Observation:\nAmbiguous request: Please enter the number for the action you intended (or blank to cancel):\n0:\tfocus on adult bee (in greenhouse)\n1:\tfocus on adult bee (in bee hive, in greenhouse)\n2:\tfocus on adult bee (in greenhouse)\n3:\tfocus on adult bee (in greenhouse)\n4:\tfocus on adult bee (in greenhouse)\n\nStep 6 (subtask 0):\n  Action:\n1\n  Observation:\nYou focus on the adult bee.",
+        "replay_context": {
+          "plan": {
+            "task_id": "scienceworld-task-3-find-animal-0",
+            "task_instruction": "Your task is to find a(n) animal. First, focus on the thing. Then, move it to the red box in the kitchen.",
+            "env_domain": "scienceworld",
+            "subtasks": [
+              {
+                "subtask_idx": 0,
+                "name": "locate-and-focus-animal",
+                "goal": "Search the environment to find an animal and signal intent on it.",
+                "granularity": {
+                  "action_intent": "locate_and_focus_object",
+                  "env_domain": "scienceworld",
+                  "variables": {
+                    "target_entity": {
+                      "slot": "target_entity",
+                      "value": "animal",
+                      "level": "concrete",
+                      "domain_desc": "the animal to be found",
+                      "verified_values": [
+                        "animal"
+                      ],
+                      "var_type": "Object"
+                    }
+                  }
+                },
+                "outputs": {
+                  "animal_location": "Location",
+                  "focused_animal": "Object"
+                },
+                "precondition_I": "Agent is in the hallway.",
+                "postcondition_O": "The agent has successfully focused on the animal.",
+                "verification_criteria_J": "The agent's focus is on the animal.",
+                "is_final": false
+              },
+              {
+                "subtask_idx": 1,
+                "name": "move-animal-to-red-box",
+                "goal": "Move the focused animal to the red box located in the kitchen.",
+                "granularity": {
+                  "action_intent": "move_object_to_container",
+                  "env_domain": "scienceworld",
+                  "variables": {
+                    "source_entity": {
+                      "slot": "source_entity",
+                      "value": "animal",
+                      "level": "concrete",
+                      "domain_desc": "the animal to be moved",
+                      "verified_values": [
+                        "animal"
+                      ],
+                      "var_type": "Object"
+                    },
+                    "destination_container": {
+                      "slot": "destination_container",
+                      "value": "red box",
+                      "level": "concrete",
+                      "domain_desc": "the red box in the kitchen",
+                      "verified_values": [
+                        "red box"
+                      ],
+                      "var_type": "Object"
+                    }
+                  }
+                },
+                "outputs": {},
+                "precondition_I": "The agent has focused on the animal and the red box is accessible.",
+                "postcondition_O": "The animal is inside the red box in the kitchen.",
+                "verification_criteria_J": "The animal is inside the red box.",
+                "is_final": true
+              }
+            ],
+            "verified_chaining": false,
+            "verification_notes": "stage 0 uses catalog intent 'locate_and_focus_object' expecting slots ['target_entity', 'target_location'], but got ['target_entity']; if a required slot is unknown in this task, declare a distinct action_intent without that slot",
+            "revision_rounds": 2
+          },
+          "subtask_idx": 0,
+          "prefix_actions": {},
+          "prefix_evidence": {}
+        }
+      },
+      {
+        "skill_id": "L0_move-animal-to-red-box_006d9c",
+        "name": "move-animal-to-red-box",
+        "description": "Move the focused animal to the specified destination container in the kitchen.",
+        "level": 0,
+        "granularity": {
+          "action_intent": "move_object_to_container",
+          "env_domain": "scienceworld",
+          "variables": {
+            "source_entity": {
+              "slot": "source_entity",
+              "value": "animal",
+              "level": "concrete",
+              "domain_desc": "the animal to be moved",
+              "verified_values": [
+                "animal"
+              ],
+              "var_type": "Object"
+            },
+            "destination_container": {
+              "slot": "destination_container",
+              "value": "red box",
+              "level": "concrete",
+              "domain_desc": "the red box in the kitchen",
+              "verified_values": [
+                "red box"
+              ],
+              "var_type": "Object"
+            }
+          }
+        },
+        "outputs": {
+          "result_var": "success_flag"
+        },
+        "precondition_I": "The agent has focused on the animal and the red box is accessible.",
+        "postcondition_O": "The animal is inside the red box in the kitchen.",
+        "verification_criteria_J": "The animal is inside the red box.",
+        "workflow": [
+          {
+            "id": "S1",
+            "kind": "action",
+            "spec": "pick up $var.source_entity",
+            "reads": [
+              "source_entity"
+            ],
+            "writes": [
+              "inventory_item"
+            ],
+            "next": "S2"
+          },
+          {
+            "id": "S2",
+            "kind": "check",
+            "spec": "Verify inventory_item is in inventory",
+            "reads": [
+              "inventory_item"
+            ],
+            "writes": [
+              "has_item"
+            ],
+            "next": "S3"
+          },
+          {
+            "id": "S3",
+            "kind": "branch",
+            "spec": "Check if agent is in the same room as $var.destination_container",
+            "reads": [
+              "agent_location",
+              "destination_container"
+            ],
+            "writes": [
+              "location_match"
+            ],
+            "next": {
+              "yes": "S4",
+              "no": "S5"
+            }
+          },
+          {
+            "id": "S4",
+            "kind": "action",
+            "spec": "move inventory_item to $var.destination_container",
+            "reads": [
+              "inventory_item",
+              "destination_container"
+            ],
+            "writes": [],
+            "next": "S6"
+          },
+          {
+            "id": "S5",
+            "kind": "action",
+            "spec": "teleport to room containing $var.destination_container",
+            "reads": [
+              "destination_container"
+            ],
+            "writes": [
+              "agent_location"
+            ],
+            "next": "S3"
+          },
+          {
+            "id": "S6",
+            "kind": "check",
+            "spec": "Verify $var.destination_container contains $var.source_entity",
+            "reads": [
+              "destination_container",
+              "source_entity"
+            ],
+            "writes": [
+              "result_var"
+            ],
+            "next": "S7"
+          },
+          {
+            "id": "S7",
+            "kind": "end_success",
+            "spec": "Postcondition O satisfied: $var.source_entity is inside $var.destination_container",
+            "reads": [
+              "result_var"
+            ],
+            "writes": [],
+            "next": null
+          }
+        ],
+        "procedure": [
+          {
+            "step_no": 1,
+            "action": "[ACTION] pick up $var.source_entity",
+            "when": "always",
+            "check_after": "inventory_item"
+          },
+          {
+            "step_no": 2,
+            "action": "[CHECK] Verify inventory_item is in inventory",
+            "when": "always",
+            "check_after": "has_item"
+          },
+          {
+            "step_no": 3,
+            "action": "[BRANCH] Check if agent is in the same room as $var.destination_container",
+            "when": "always",
+            "check_after": "location_match"
+          },
+          {
+            "step_no": 4,
+            "action": "[ACTION] move inventory_item to $var.destination_container",
+            "when": "always",
+            "check_after": ""
+          },
+          {
+            "step_no": 5,
+            "action": "[ACTION] teleport to room containing $var.destination_container",
+            "when": "always",
+            "check_after": "agent_location"
+          },
+          {
+            "step_no": 6,
+            "action": "[CHECK] Verify $var.destination_container contains $var.source_entity",
+            "when": "always",
+            "check_after": "result_var"
+          }
+        ],
+        "gotchas": [
+          {
+            "trigger": "Ambiguous entity name in current view",
+            "why_it_fails": "Environment rejects generic 'pick up [name]' if multiple entities share that name, requiring specific location context.",
+            "rule": "Always use full specific description (e.g., 'in bee hive, in greenhouse') for 'focus on' or 'pick up' if ambiguity exists.",
+            "node_id": "S1"
+          },
+          {
+            "trigger": "Teleporting to a new room after focusing on a distant object",
+            "why_it_fails": "The 'focus' state is local to the current context. Teleporting breaks the link to the previously focused object, causing subsequent 'pick up' or 'move' commands to fail or require re-focusing.",
+            "rule": "Always re-examine or re-focus on the target object immediately after teleporting to a new room before attempting to interact with it.",
+            "node_id": "S5"
+          },
+          {
+            "trigger": "Using 'focus on [Name]' when multiple entities share that exact name in the current view.",
+            "why_it_fails": "The environment returns an 'Ambiguous request' asking for a number or specific qualifier, and selecting a number (like '0') may not correctly resolve the intent if the parser expects the full descriptive string or if the index mapping is non-intuitive.",
+            "rule": "Always use the full, specific description of the target (including location context like 'in bee hive, in greenhouse') when the name is ambiguous, rather than selecting an index from an ambiguous list.",
+            "node_id": ""
+          }
+        ],
+        "verified_task_ids": [
+          "scienceworld-task-3-find-animal-0"
+        ],
+        "replay_verified": true,
+        "parent_or_children_ids": [],
+        "source_task_id": "scienceworld-task-3-find-animal-0",
+        "source_stage_idx": 1,
+        "quality_issues": [],
+        "evidence_slice": "Step 6 (subtask 1):\n  Action:\npick up adult bee\n  Observation:\nAmbiguous request: Please enter the number for the action you intended (or blank to cancel):\n0:\tpick up adult bee (in greenhouse)\n1:\tpick up adult bee (in greenhouse)\n2:\tpick up adult bee (in bee hive, in greenhouse)\n\nStep 7 (subtask 1):\n  Action:\n1\n  Observation:\nYou move the bee 0 to the inventory.\n\nStep 8 (subtask 1):\n  Action:\nteleport to kitchen\n  Observation:\nYou teleport to the kitchen.\n\nStep 9 (subtask 1):\n  Action:\nmove adult bee to red box\n  Observation:\nYou move the bee 0 to the red box.",
+        "replay_context": {
+          "plan": {
+            "task_id": "scienceworld-task-3-find-animal-0",
+            "task_instruction": "Your task is to find a(n) animal. First, focus on the thing. Then, move it to the red box in the kitchen.",
+            "env_domain": "scienceworld",
+            "subtasks": [
+              {
+                "subtask_idx": 0,
+                "name": "locate-and-focus-animal",
+                "goal": "Search the environment to find an animal and signal intent on it.",
+                "granularity": {
+                  "action_intent": "locate_and_focus_object",
+                  "env_domain": "scienceworld",
+                  "variables": {
+                    "target_entity": {
+                      "slot": "target_entity",
+                      "value": "animal",
+                      "level": "concrete",
+                      "domain_desc": "the animal to be found",
+                      "verified_values": [
+                        "animal"
+                      ],
+                      "var_type": "Object"
+                    }
+                  }
+                },
+                "outputs": {
+                  "animal_location": "Location",
+                  "focused_animal": "Object"
+                },
+                "precondition_I": "Agent is in the hallway.",
+                "postcondition_O": "The agent has successfully focused on the animal.",
+                "verification_criteria_J": "The agent's focus is on the animal.",
+                "is_final": false
+              },
+              {
+                "subtask_idx": 1,
+                "name": "move-animal-to-red-box",
+                "goal": "Move the focused animal to the red box located in the kitchen.",
+                "granularity": {
+                  "action_intent": "move_object_to_container",
+                  "env_domain": "scienceworld",
+                  "variables": {
+                    "source_entity": {
+                      "slot": "source_entity",
+                      "value": "animal",
+                      "level": "concrete",
+                      "domain_desc": "the animal to be moved",
+                      "verified_values": [
+                        "animal"
+                      ],
+                      "var_type": "Object"
+                    },
+                    "destination_container": {
+                      "slot": "destination_container",
+                      "value": "red box",
+                      "level": "concrete",
+                      "domain_desc": "the red box in the kitchen",
+                      "verified_values": [
+                        "red box"
+                      ],
+                      "var_type": "Object"
+                    }
+                  }
+                },
+                "outputs": {},
+                "precondition_I": "The agent has focused on the animal and the red box is accessible.",
+                "postcondition_O": "The animal is inside the red box in the kitchen.",
+                "verification_criteria_J": "The animal is inside the red box.",
+                "is_final": true
+              }
+            ],
+            "verified_chaining": false,
+            "verification_notes": "stage 0 uses catalog intent 'locate_and_focus_object' expecting slots ['target_entity', 'target_location'], but got ['target_entity']; if a required slot is unknown in this task, declare a distinct action_intent without that slot",
+            "revision_rounds": 2
+          },
+          "subtask_idx": 1,
+          "prefix_actions": {
+            "0": [
+              "teleport to greenhouse",
+              "open bee hive",
+              "look at bee hive",
+              "focus on adult bee",
+              "1"
+            ]
+          },
+          "prefix_evidence": {
+            "0": "Step 6 observation confirms the agent focused on the adult bee."
+          }
+        }
+      },
+      {
+        "skill_id": "L0_teleport-to-outside_a301ec",
+        "name": "teleport-to-outside",
+        "description": "Teleport the agent from the current room to the 'outside' location.",
+        "level": 0,
+        "granularity": {
+          "action_intent": "teleport_to_location",
+          "env_domain": "scienceworld",
+          "variables": {
+            "target_location": {
+              "slot": "target_location",
+              "value": "outside",
+              "level": "concrete",
+              "domain_desc": "The room where the animals are located",
+              "verified_values": [
+                "outside"
+              ],
+              "var_type": "Location"
+            }
+          }
+        },
+        "outputs": {
+          "current_room": "Location"
+        },
+        "precondition_I": "Agent is in a room different from 'outside'.",
+        "postcondition_O": "Agent is currently located in the 'outside' room.",
+        "verification_criteria_J": "The environment confirms the agent's location is 'outside'.",
+        "workflow": [
+          {
+            "id": "S1",
+            "kind": "action",
+            "spec": "teleport to $var.target_location",
+            "reads": [
+              "target_location"
+            ],
+            "writes": [
+              "current_room"
+            ],
+            "next": "S2"
+          },
+          {
+            "id": "S2",
+            "kind": "check",
+            "spec": "verify current location is $var.target_location",
+            "reads": [
+              "current_room",
+              "target_location"
+            ],
+            "writes": [
+              "current_room"
+            ],
+            "next": "S3"
+          },
+          {
+            "id": "S3",
+            "kind": "end_success",
+            "spec": "postcondition_O verified: agent is in $var.target_location",
+            "reads": [
+              "current_room",
+              "target_location"
+            ],
+            "writes": [],
+            "next": null
+          }
+        ],
+        "procedure": [
+          {
+            "step_no": 1,
+            "action": "[ACTION] teleport to $var.target_location",
+            "when": "always",
+            "check_after": "current_room"
+          },
+          {
+            "step_no": 2,
+            "action": "[CHECK] verify current location is $var.target_location",
+            "when": "always",
+            "check_after": "current_room"
+          }
+        ],
+        "gotchas": [],
+        "verified_task_ids": [
+          "scienceworld-task-6-lifespan-(longest-lived-then-shortest-lived)-52"
+        ],
+        "replay_verified": true,
+        "parent_or_children_ids": [],
+        "source_task_id": "scienceworld-task-6-lifespan-(longest-lived-then-shortest-lived)-52",
+        "source_stage_idx": 0,
+        "quality_issues": [],
+        "evidence_slice": "Step 1 (subtask 0):\n  Action:\nteleport to outside\n  Observation:\nYou teleport to the outside.\n\nStep 2 (subtask 0):\n  Action:\nlook around\n  Observation:\nThis outside location is called the outside. Here you see: \n\tthe agent\n\ta substance called air\n\tan axe\n\ta baby dragonfly\n\ta fire pit (containing nothing)\n\ta fountain (containing a substance called water)\n\tthe ground\n\ta parrot egg\n\ta baby wolf\n\ta substance called wood\nYou also see:\n\tA door to the foundry (that is open)\n\tA door to the greenhouse (that is open)\n\tA door to the kitchen (that is open)",
+        "replay_context": {
+          "plan": {
+            "task_id": "scienceworld-task-6-lifespan-(longest-lived-then-shortest-lived)-52",
+            "task_instruction": "Your task is to find the animal with the longest life span, then the shortest life span. First, focus on the animal with the longest life span. Then, focus on the animal with the shortest life span. The animals are in the 'outside' location.",
+            "env_domain": "scienceworld",
+            "subtasks": [
+              {
+                "subtask_idx": 0,
+                "name": "teleport-to-outside",
+                "goal": "Teleport the agent from the current room to the 'outside' location.",
+                "granularity": {
+                  "action_intent": "teleport_to_location",
+                  "env_domain": "scienceworld",
+                  "variables": {
+                    "target_location": {
+                      "slot": "target_location",
+                      "value": "outside",
+                      "level": "concrete",
+                      "domain_desc": "The room where the animals are located",
+                      "verified_values": [
+                        "outside"
+                      ],
+                      "var_type": "Location"
+                    }
+                  }
+                },
+                "outputs": {
+                  "current_room": "Location"
+                },
+                "precondition_I": "Agent is in a room different from 'outside'.",
+                "postcondition_O": "Agent is currently located in the 'outside' room.",
+                "verification_criteria_J": "The environment confirms the agent's location is 'outside'.",
+                "is_final": false
+              },
+              {
+                "subtask_idx": 1,
+                "name": "identify-and-focus-longest-lifespan-animal",
+                "goal": "Look around the 'outside' room to identify all animals, examine them to determine lifespans, and focus on the one with the longest lifespan.",
+                "granularity": {
+                  "action_intent": "find_and_focus_extremal_entity",
+                  "env_domain": "scienceworld",
+                  "variables": {
+                    "target_location": {
+                      "slot": "target_location",
+                      "value": "outside",
+                      "level": "concrete",
+                      "domain_desc": "The room where animals are located",
+                      "verified_values": [
+                        "outside"
+                      ],
+                      "var_type": "Location"
+                    }
+                  }
+                },
+                "outputs": {
+                  "longest_lifespan_animal": "Object"
+                },
+                "precondition_I": "Agent is located in 'outside'.",
+                "postcondition_O": "The agent has successfully focused on the specific animal object that has the longest lifespan among all animals found in 'outside'.",
+                "verification_criteria_J": "The agent's internal state shows 'focused on' set to the specific animal object with the maximum lifespan value.",
+                "is_final": false
+              },
+              {
+                "subtask_idx": 2,
+                "name": "identify-and-focus-shortest-lifespan-animal",
+                "goal": "Focus on the animal with the shortest lifespan from the same set of animals identified in the previous step.",
+                "granularity": {
+                  "action_intent": "focus_on_object",
+                  "env_domain": "scienceworld",
+                  "variables": {
+                    "target_entity": {
+                      "slot": "target_entity",
+                      "value": "shortest_lifespan_animal",
+                      "level": "concrete",
+                      "domain_desc": "The specific animal object with the minimum lifespan value",
+                      "verified_values": [
+                        "shortest_lifespan_animal"
+                      ],
+                      "var_type": "Object"
+                    }
+                  }
+                },
+                "outputs": {
+                  "shortest_lifespan_animal": "Object"
+                },
+                "precondition_I": "Agent has identified all animals and their lifespans, and the shortest lifespan animal is known.",
+                "postcondition_O": "The agent has successfully focused on the specific animal object that has the shortest lifespan.",
+                "verification_criteria_J": "The agent's internal state shows 'focused on' set to the specific animal object with the minimum lifespan value.",
+                "is_final": true
+              }
+            ],
+            "verified_chaining": false,
+            "verification_notes": "Stage 1 and 2 use non-existent action_intents.; Stage 2 uses a concrete value ('shortest_lifespan_animal') for a variable slot, which is forbidden.; The task requires comparing lifespans, but the environment actions do not support retrieving lifespan data.; Stage 2 variable 'target_entity' is not a valid slot for 'focus_on_object' (which is not in catalog) and 'locate_and_focus_object' requires 'target_location'.; Uncovered TASK requirements: ['Identify animal with longest lifespan', 'Identify animal with shortest lifespan']; Adjacent subtask postcondition->precondition chaining failed.; Per-stage check failures: stage 1: milestone_ok, grounded_ok, intent_generic_ok, reuse_ok, checkable_ok (The action_intent 'find_and_focus_extremal_entity' is not in the Skill Library. The task requires identifying animals and their lifespans, but the environment a) | stage 2: milestone_ok, grounded_ok, intent_generic_ok, reuse_ok, checkable_ok (The action_intent 'focus_on_object' is not in the Skill Library (the library has 'locate_and_focus_object' which requires a location slot, not just an entity). ); Ungrounded assumptions in plan: [\"Assumes animals exist in 'outside' and have a 'lifespan' attribute accessible via 'look around' or 'examine'.\", \"Assumes a skill 'find_and_focus_extremal_entity' exists to find max/min values.\", \"Assumes 'shortest_lifespan_animal' is a valid concrete value for a variable slot.\"]",
+            "revision_rounds": 1
+          },
+          "subtask_idx": 0,
+          "prefix_actions": {},
+          "prefix_evidence": {}
+        }
+      },
+      {
+        "skill_id": "L0_retrieve-banana-seeds_4f7ce1",
+        "name": "retrieve-banana-seeds",
+        "description": "Retrieve banana seeds from the source container into the agent's inventory.",
+        "level": 0,
+        "granularity": {
+          "action_intent": "pick_up_object",
+          "env_domain": "scienceworld",
+          "variables": {
+            "source_entity": {
+              "slot": "source_entity",
+              "value": "seed jar",
+              "level": "concrete",
+              "domain_desc": "container holding seeds",
+              "verified_values": [
+                "seed jar"
+              ],
+              "var_type": "Object"
+            },
+            "target_entity": {
+              "slot": "target_entity",
+              "value": "banana seed",
+              "level": "concrete",
+              "domain_desc": "seed to be collected",
+              "verified_values": [
+                "banana seed"
+              ],
+              "var_type": "Object"
+            }
+          }
+        },
+        "outputs": {
+          "inventory_items": "List[Object]"
+        },
+        "precondition_I": "Agent is in the greenhouse and the seed jar is accessible.",
+        "postcondition_O": "The agent holds the banana seeds in their inventory.",
+        "verification_criteria_J": "The agent's inventory contains 'banana seed'.",
+        "workflow": [
+          {
+            "id": "S1",
+            "kind": "action",
+            "spec": "pick up $var.source_entity",
+            "reads": [
+              "source_entity"
+            ],
+            "writes": [
+              "inventory_items"
+            ],
+            "next": "S2"
+          },
+          {
+            "id": "S2",
+            "kind": "action",
+            "spec": "look at $var.source_entity",
+            "reads": [
+              "source_entity"
+            ],
+            "writes": [],
+            "next": "S3"
+          },
+          {
+            "id": "S3",
+            "kind": "branch",
+            "spec": "Check if $var.target_entity is present in $var.source_entity contents",
+            "reads": [
+              "source_entity",
+              "target_entity"
+            ],
+            "writes": [],
+            "next": {
+              "yes": "S4",
+              "no": "S5"
+            }
+          },
+          {
+            "id": "S4",
+            "kind": "action",
+            "spec": "move $var.target_entity to inventory",
+            "reads": [
+              "target_entity"
+            ],
+            "writes": [
+              "inventory_items"
+            ],
+            "next": "S6"
+          },
+          {
+            "id": "S5",
+            "kind": "end_failure",
+            "spec": "Target entity not found in source container",
+            "reads": [
+              "target_entity"
+            ],
+            "writes": [],
+            "next": null
+          },
+          {
+            "id": "S6",
+            "kind": "end_success",
+            "spec": "Agent holds $var.target_entity in inventory",
+            "reads": [
+              "inventory_items",
+              "target_entity"
+            ],
+            "writes": [],
+            "next": null
+          }
+        ],
+        "procedure": [
+          {
+            "step_no": 1,
+            "action": "[ACTION] pick up $var.source_entity",
+            "when": "always",
+            "check_after": "inventory_items"
+          },
+          {
+            "step_no": 2,
+            "action": "[ACTION] look at $var.source_entity",
+            "when": "always",
+            "check_after": ""
+          },
+          {
+            "step_no": 3,
+            "action": "[BRANCH] Check if $var.target_entity is present in $var.source_entity contents",
+            "when": "always",
+            "check_after": ""
+          },
+          {
+            "step_no": 4,
+            "action": "[ACTION] move $var.target_entity to inventory",
+            "when": "always",
+            "check_after": "inventory_items"
+          }
+        ],
+        "gotchas": [
+          {
+            "trigger": "Source container contains items other than the target seed",
+            "why_it_fails": "The branch condition fails if the specific $var.target_entity is not listed in the container's contents, causing an immediate failure.",
+            "rule": "Verify container contents explicitly before attempting to move the specific target entity.",
+            "node_id": "S3"
+          }
+        ],
+        "verified_task_ids": [
+          "scienceworld-task-4-grow-fruit-53"
+        ],
+        "replay_verified": true,
+        "parent_or_children_ids": [],
+        "source_task_id": "scienceworld-task-4-grow-fruit-53",
+        "source_stage_idx": 0,
+        "quality_issues": [],
+        "evidence_slice": "Step 1 (subtask 0):\n  Action:\npick up seed jar\n  Observation:\nYou move the seed jar to the inventory.\n\nStep 2 (subtask 0):\n  Action:\nlook at seed jar\n  Observation:\na seed jar (containing a banana seed, a banana seed, a banana seed, a banana seed, a banana seed)",
+        "replay_context": {
+          "plan": {
+            "task_id": "scienceworld-task-4-grow-fruit-53",
+            "task_instruction": "Your task is to grow a banana. This will require growing several plants, and them being crosspollinated to produce fruit. Seeds can be found in the greenhouse. To complete the task, focus on the grown banana.",
+            "env_domain": "scienceworld",
+            "subtasks": [
+              {
+                "subtask_idx": 0,
+                "name": "retrieve-banana-seeds",
+                "goal": "Move the banana seeds from the seed jar into the agent's inventory.",
+                "granularity": {
+                  "action_intent": "pick_up_object",
+                  "env_domain": "scienceworld",
+                  "variables": {
+                    "source_entity": {
+                      "slot": "source_entity",
+                      "value": "seed jar",
+                      "level": "concrete",
+                      "domain_desc": "container holding seeds",
+                      "verified_values": [
+                        "seed jar"
+                      ],
+                      "var_type": "Object"
+                    },
+                    "target_entity": {
+                      "slot": "target_entity",
+                      "value": "banana seed",
+                      "level": "concrete",
+                      "domain_desc": "seed to be collected",
+                      "verified_values": [
+                        "banana seed"
+                      ],
+                      "var_type": "Object"
+                    }
+                  }
+                },
+                "outputs": {
+                  "inventory_items": "List[Object]"
+                },
+                "precondition_I": "Agent is in the greenhouse and the seed jar is accessible.",
+                "postcondition_O": "The agent holds the banana seeds in their inventory.",
+                "verification_criteria_J": "The agent's inventory contains 'banana seed'.",
+                "is_final": false
+              },
+              {
+                "subtask_idx": 1,
+                "name": "plant-seeds-in-pots",
+                "goal": "Move the banana seeds from the inventory into the available flower pots.",
+                "granularity": {
+                  "action_intent": "move_object_to_container",
+                  "env_domain": "scienceworld",
+                  "variables": {
+                    "source_entity": {
+                      "slot": "source_entity",
+                      "value": "banana seed",
+                      "level": "concrete",
+                      "domain_desc": "seed currently in inventory",
+                      "verified_values": [
+                        "banana seed"
+                      ],
+                      "var_type": "Object"
+                    },
+                    "destination_container": {
+                      "slot": "destination_container",
+                      "value": "flower pot 1",
+                      "level": "concrete",
+                      "domain_desc": "container for planting",
+                      "verified_values": [
+                        "flower pot 1"
+                      ],
+                      "var_type": "Object"
+                    }
+                  }
+                },
+                "outputs": {
+                  "planted_pots": "List[Object]"
+                },
+                "precondition_I": "Agent has banana seeds in inventory and is in the greenhouse.",
+                "postcondition_O": "The banana seeds are inside flower pot 1.",
+                "verification_criteria_J": "Flower pot 1 contains 'banana seed'.",
+                "is_final": false
+              },
+              {
+                "subtask_idx": 2,
+                "name": "activate-bee-hive",
+                "goal": "Activate the bee hive to allow pollination of the plants.",
+                "granularity": {
+                  "action_intent": "activate_obj",
+                  "env_domain": "scienceworld",
+                  "variables": {
+                    "target_entity": {
+                      "slot": "target_entity",
+                      "value": "bee hive",
+                      "level": "concrete",
+                      "domain_desc": "device to be activated",
+                      "verified_values": [
+                        "bee hive"
+                      ],
+                      "var_type": "Object"
+                    }
+                  }
+                },
+                "outputs": {},
+                "precondition_I": "Agent is in the greenhouse and the bee hive is present.",
+                "postcondition_O": "The bee hive is turned on (active).",
+                "verification_criteria_J": "The bee hive status is 'active' or 'on'.",
+                "is_final": false
+              },
+              {
+                "subtask_idx": 3,
+                "name": "wait-for-growth",
+                "goal": "Wait for the planted seeds to grow into banana plants.",
+                "granularity": {
+                  "action_intent": "wait",
+                  "env_domain": "scienceworld",
+                  "variables": {}
+                },
+                "outputs": {},
+                "precondition_I": "Seeds are planted in flower pots and bee hive is active.",
+                "postcondition_O": "Time has advanced by 10 steps.",
+                "verification_criteria_J": "The agent has performed the wait action.",
+                "is_final": false
+              },
+              {
+                "subtask_idx": 4,
+                "name": "verify-banana-plant",
+                "goal": "Examine the flower pots to confirm the presence of a grown banana plant.",
+                "granularity": {
+                  "action_intent": "examine_obj",
+                  "env_domain": "scienceworld",
+                  "variables": {
+                    "target_entity": {
+                      "slot": "target_entity",
+                      "value": "flower pot 1",
+                      "level": "concrete",
+                      "domain_desc": "container to check for growth",
+                      "verified_values": [
+                        "flower pot 1"
+                      ],
+                      "var_type": "Object"
+                    }
+                  }
+                },
+                "outputs": {},
+                "precondition_I": "Agent is in the greenhouse and has waited for growth.",
+                "postcondition_O": "The agent has examined flower pot 1 and observed the contents.",
+                "verification_criteria_J": "The examination output confirms the presence of a banana plant.",
+                "is_final": true
+              }
+            ],
+            "verified_chaining": false,
+            "verification_notes": "stage 3 ('wait()') has empty granularity.variables; extract the concrete target entity/app/parameter into variables and keep action_intent generic",
+            "revision_rounds": 1
+          },
+          "subtask_idx": 0,
+          "prefix_actions": {},
+          "prefix_evidence": {}
+        }
+      },
+      {
+        "skill_id": "L0_plant-banana-seeds-in-pots_73a46c",
+        "name": "plant-banana-seeds-in-pots",
+        "description": "Move banana seeds from inventory into a specified flower pot to initiate growth.",
+        "level": 0,
+        "granularity": {
+          "action_intent": "move_object_to_container",
+          "env_domain": "scienceworld",
+          "variables": {
+            "source_entity": {
+              "slot": "source_entity",
+              "value": "banana seed",
+              "level": "concrete",
+              "domain_desc": "seed currently in inventory",
+              "verified_values": [
+                "banana seed"
+              ],
+              "var_type": "Object"
+            },
+            "destination_container": {
+              "slot": "destination_container",
+              "value": "flower pot 1",
+              "level": "concrete",
+              "domain_desc": "container for planting",
+              "verified_values": [
+                "flower pot 1"
+              ],
+              "var_type": "Object"
+            }
+          }
+        },
+        "outputs": {
+          "planted_pots": "List[Object]"
+        },
+        "precondition_I": "Agent has banana seeds in inventory and is in the greenhouse.",
+        "postcondition_O": "The banana seeds are inside flower pot 1.",
+        "verification_criteria_J": "Flower pot 1 contains 'banana seed'.",
+        "workflow": [
+          {
+            "id": "S1",
+            "kind": "action",
+            "spec": "move $var.source_entity to $var.destination_container",
+            "reads": [
+              "source_entity",
+              "destination_container"
+            ],
+            "writes": [
+              "planted_pots"
+            ],
+            "next": "S2"
+          },
+          {
+            "id": "S2",
+            "kind": "check",
+            "spec": "verify $var.destination_container contains $var.source_entity",
+            "reads": [
+              "destination_container",
+              "source_entity"
+            ],
+            "writes": [
+              "planted_pots"
+            ],
+            "next": "S3"
+          },
+          {
+            "id": "S3",
+            "kind": "end_success",
+            "spec": "postcondition verified: seeds planted",
+            "reads": [
+              "planted_pots"
+            ],
+            "writes": [],
+            "next": null
+          }
+        ],
+        "procedure": [
+          {
+            "step_no": 1,
+            "action": "[ACTION] move $var.source_entity to $var.destination_container",
+            "when": "always",
+            "check_after": "planted_pots"
+          },
+          {
+            "step_no": 2,
+            "action": "[CHECK] verify $var.destination_container contains $var.source_entity",
+            "when": "always",
+            "check_after": "planted_pots"
+          }
+        ],
+        "gotchas": [],
+        "verified_task_ids": [
+          "scienceworld-task-4-grow-fruit-53"
+        ],
+        "replay_verified": true,
+        "parent_or_children_ids": [],
+        "source_task_id": "scienceworld-task-4-grow-fruit-53",
+        "source_stage_idx": 1,
+        "quality_issues": [],
+        "evidence_slice": "Step 3 (subtask 1):\n  Action:\nmove banana seed to flower pot 1\n  Observation:\nAmbiguous request: Please enter the number for the action you intended (or blank to cancel):\n0:\tmove banana seed (in seed jar, in inventory, in agent, in greenhouse) to flower pot 1 (in greenhouse)\n1:\tmove banana seed (in seed jar, in inventory, in agent, in greenhouse) to flower pot 1 (in greenhouse)\n2:\tmove banana seed (in seed jar, in inventory, in agent, in greenhouse) to flower pot 1 (in greenhouse)\n3:\tmove banana seed (in seed jar, in inventory, in agent, in greenhouse) to flower pot 1 (in greenhouse)\n4:\tmove banana seed (in seed jar, in inventory, in agent, in greenhouse) to flower pot 1 (in greenhouse)\n\nStep 4 (subtask 1):\n  Action:\n0\n  Observation:\nYou move the banana seed to the flower pot 1.\n\nStep 5 (subtask 1):\n  Action:\nactivate bee hive door\n  Observation:\nNo known action matches that input.\n\nStep 6 (subtask 1):\n  Action:\nopen bee hive door\n  Observation:\nNo known action matches that input.\n\nStep 7 (subtask 1):\n  Action:\nopen bee hive\n  Observation:\nThe bee hive is now open.",
+        "replay_context": {
+          "plan": {
+            "task_id": "scienceworld-task-4-grow-fruit-53",
+            "task_instruction": "Your task is to grow a banana. This will require growing several plants, and them being crosspollinated to produce fruit. Seeds can be found in the greenhouse. To complete the task, focus on the grown banana.",
+            "env_domain": "scienceworld",
+            "subtasks": [
+              {
+                "subtask_idx": 0,
+                "name": "retrieve-banana-seeds",
+                "goal": "Move the banana seeds from the seed jar into the agent's inventory.",
+                "granularity": {
+                  "action_intent": "pick_up_object",
+                  "env_domain": "scienceworld",
+                  "variables": {
+                    "source_entity": {
+                      "slot": "source_entity",
+                      "value": "seed jar",
+                      "level": "concrete",
+                      "domain_desc": "container holding seeds",
+                      "verified_values": [
+                        "seed jar"
+                      ],
+                      "var_type": "Object"
+                    },
+                    "target_entity": {
+                      "slot": "target_entity",
+                      "value": "banana seed",
+                      "level": "concrete",
+                      "domain_desc": "seed to be collected",
+                      "verified_values": [
+                        "banana seed"
+                      ],
+                      "var_type": "Object"
+                    }
+                  }
+                },
+                "outputs": {
+                  "inventory_items": "List[Object]"
+                },
+                "precondition_I": "Agent is in the greenhouse and the seed jar is accessible.",
+                "postcondition_O": "The agent holds the banana seeds in their inventory.",
+                "verification_criteria_J": "The agent's inventory contains 'banana seed'.",
+                "is_final": false
+              },
+              {
+                "subtask_idx": 1,
+                "name": "plant-seeds-in-pots",
+                "goal": "Move the banana seeds from the inventory into the available flower pots.",
+                "granularity": {
+                  "action_intent": "move_object_to_container",
+                  "env_domain": "scienceworld",
+                  "variables": {
+                    "source_entity": {
+                      "slot": "source_entity",
+                      "value": "banana seed",
+                      "level": "concrete",
+                      "domain_desc": "seed currently in inventory",
+                      "verified_values": [
+                        "banana seed"
+                      ],
+                      "var_type": "Object"
+                    },
+                    "destination_container": {
+                      "slot": "destination_container",
+                      "value": "flower pot 1",
+                      "level": "concrete",
+                      "domain_desc": "container for planting",
+                      "verified_values": [
+                        "flower pot 1"
+                      ],
+                      "var_type": "Object"
+                    }
+                  }
+                },
+                "outputs": {
+                  "planted_pots": "List[Object]"
+                },
+                "precondition_I": "Agent has banana seeds in inventory and is in the greenhouse.",
+                "postcondition_O": "The banana seeds are inside flower pot 1.",
+                "verification_criteria_J": "Flower pot 1 contains 'banana seed'.",
+                "is_final": false
+              },
+              {
+                "subtask_idx": 2,
+                "name": "activate-bee-hive",
+                "goal": "Activate the bee hive to allow pollination of the plants.",
+                "granularity": {
+                  "action_intent": "activate_obj",
+                  "env_domain": "scienceworld",
+                  "variables": {
+                    "target_entity": {
+                      "slot": "target_entity",
+                      "value": "bee hive",
+                      "level": "concrete",
+                      "domain_desc": "device to be activated",
+                      "verified_values": [
+                        "bee hive"
+                      ],
+                      "var_type": "Object"
+                    }
+                  }
+                },
+                "outputs": {},
+                "precondition_I": "Agent is in the greenhouse and the bee hive is present.",
+                "postcondition_O": "The bee hive is turned on (active).",
+                "verification_criteria_J": "The bee hive status is 'active' or 'on'.",
+                "is_final": false
+              },
+              {
+                "subtask_idx": 3,
+                "name": "wait-for-growth",
+                "goal": "Wait for the planted seeds to grow into banana plants.",
+                "granularity": {
+                  "action_intent": "wait",
+                  "env_domain": "scienceworld",
+                  "variables": {}
+                },
+                "outputs": {},
+                "precondition_I": "Seeds are planted in flower pots and bee hive is active.",
+                "postcondition_O": "Time has advanced by 10 steps.",
+                "verification_criteria_J": "The agent has performed the wait action.",
+                "is_final": false
+              },
+              {
+                "subtask_idx": 4,
+                "name": "verify-banana-plant",
+                "goal": "Examine the flower pots to confirm the presence of a grown banana plant.",
+                "granularity": {
+                  "action_intent": "examine_obj",
+                  "env_domain": "scienceworld",
+                  "variables": {
+                    "target_entity": {
+                      "slot": "target_entity",
+                      "value": "flower pot 1",
+                      "level": "concrete",
+                      "domain_desc": "container to check for growth",
+                      "verified_values": [
+                        "flower pot 1"
+                      ],
+                      "var_type": "Object"
+                    }
+                  }
+                },
+                "outputs": {},
+                "precondition_I": "Agent is in the greenhouse and has waited for growth.",
+                "postcondition_O": "The agent has examined flower pot 1 and observed the contents.",
+                "verification_criteria_J": "The examination output confirms the presence of a banana plant.",
+                "is_final": true
+              }
+            ],
+            "verified_chaining": false,
+            "verification_notes": "stage 3 ('wait()') has empty granularity.variables; extract the concrete target entity/app/parameter into variables and keep action_intent generic",
+            "revision_rounds": 1
+          },
+          "subtask_idx": 1,
+          "prefix_actions": {
+            "0": [
+              "pick up seed jar",
+              "look at seed jar"
+            ]
+          },
+          "prefix_evidence": {
+            "0": "The agent picked up the seed jar containing banana seeds and moved it to their inventory, satisfying the postcondition."
+          }
+        }
+      },
+      {
+        "skill_id": "L1_plant-object-in-container_8252c3",
+        "name": "plant-object-in-container",
+        "description": "Move any specified seed or animal entity from the agent's inventory into a specified container, handling location mismatches via teleportation if necessary.",
+        "level": 1,
+        "granularity": {
+          "action_intent": "move_object_to_container",
+          "env_domain": "scienceworld",
+          "variables": {
+            "source_entity": {
+              "slot": "source_entity",
+              "value": "$var.source_entity",
+              "level": "range",
+              "domain_desc": "any seed entity (e.g., banana seed, apple seed)",
+              "verified_values": [
+                "banana seed",
+                "animal"
+              ],
+              "var_type": "Object"
+            },
+            "destination_container": {
+              "slot": "destination_container",
+              "value": "$var.destination_container",
+              "level": "range",
+              "domain_desc": "any container entity (e.g., flower pot, red box, orange box)",
+              "verified_values": [
+                "flower pot 1",
+                "red box"
+              ],
+              "var_type": "Object"
+            }
+          }
+        },
+        "outputs": {
+          "result_var": "List[Object]"
+        },
+        "precondition_I": "Agent has the specified source entity in inventory and is in the environment.",
+        "postcondition_O": "The specified source entity is inside the specified destination container.",
+        "verification_criteria_J": "The destination container contains the source entity.",
+        "workflow": [
+          {
+            "id": "S1",
+            "kind": "action",
+            "spec": "pick up $var.source_entity",
+            "reads": [
+              "source_entity"
+            ],
+            "writes": [
+              "inventory_item"
+            ],
+            "next": "S2"
+          },
+          {
+            "id": "S2",
+            "kind": "check",
+            "spec": "Verify inventory_item is in inventory",
+            "reads": [
+              "inventory_item"
+            ],
+            "writes": [
+              "has_item"
+            ],
+            "next": "S3"
+          },
+          {
+            "id": "S3",
+            "kind": "branch",
+            "spec": "Check if agent is in the same room as $var.destination_container",
+            "reads": [
+              "agent_location",
+              "destination_container"
+            ],
+            "writes": [
+              "location_match"
+            ],
+            "next": {
+              "yes": "S4",
+              "no": "S5"
+            }
+          },
+          {
+            "id": "S4",
+            "kind": "action",
+            "spec": "move inventory_item to $var.destination_container",
+            "reads": [
+              "inventory_item",
+              "destination_container"
+            ],
+            "writes": [],
+            "next": "S6"
+          },
+          {
+            "id": "S5",
+            "kind": "action",
+            "spec": "teleport to room containing $var.destination_container",
+            "reads": [
+              "destination_container"
+            ],
+            "writes": [
+              "agent_location"
+            ],
+            "next": "S3"
+          },
+          {
+            "id": "S6",
+            "kind": "check",
+            "spec": "Verify $var.destination_container contains $var.source_entity",
+            "reads": [
+              "destination_container",
+              "source_entity"
+            ],
+            "writes": [
+              "result_var"
+            ],
+            "next": "S7"
+          },
+          {
+            "id": "S7",
+            "kind": "end_success",
+            "spec": "Postcondition O satisfied: $var.source_entity is inside $var.destination_container",
+            "reads": [
+              "result_var"
+            ],
+            "writes": [],
+            "next": null
+          }
+        ],
+        "procedure": [
+          {
+            "step_no": 1,
+            "action": "[ACTION] pick up $var.source_entity",
+            "when": "always",
+            "check_after": "inventory_item"
+          },
+          {
+            "step_no": 2,
+            "action": "[CHECK] Verify inventory_item is in inventory",
+            "when": "always",
+            "check_after": "has_item"
+          },
+          {
+            "step_no": 3,
+            "action": "[BRANCH] Check if agent is in the same room as $var.destination_container",
+            "when": "always",
+            "check_after": "location_match"
+          },
+          {
+            "step_no": 4,
+            "action": "[ACTION] move inventory_item to $var.destination_container",
+            "when": "always",
+            "check_after": ""
+          },
+          {
+            "step_no": 5,
+            "action": "[ACTION] teleport to room containing $var.destination_container",
+            "when": "always",
+            "check_after": "agent_location"
+          },
+          {
+            "step_no": 6,
+            "action": "[CHECK] Verify $var.destination_container contains $var.source_entity",
+            "when": "always",
+            "check_after": "result_var"
+          }
+        ],
+        "gotchas": [
+          {
+            "trigger": "Attempting to pick up an entity that is not in the agent's inventory or is ambiguous.",
+            "why_it_fails": "The system requires the source entity to be explicitly available in the inventory context; if the entity is in a container or the request is ambiguous, the action fails.",
+            "rule": "Ensure $var.source_entity is in inventory before executing 'pick up'.",
+            "node_id": "S1"
+          },
+          {
+            "trigger": "Agent and destination container are in different rooms.",
+            "why_it_fails": "The 'move' action fails if the agent is not adjacent to or in the same room as the destination container.",
+            "rule": "Use the 'teleport' branch (S5) to relocate the agent to the room containing $var.destination_container before attempting the move.",
+            "node_id": "S3"
+          }
+        ],
+        "verified_task_ids": [
+          "scienceworld-task-4-grow-fruit-53",
+          "scienceworld-task-3-find-animal-0"
+        ],
+        "replay_verified": true,
+        "parent_or_children_ids": [
+          "L0_plant-banana-seeds-in-pots_73a46c",
+          "L0_move-animal-to-red-box_006d9c"
+        ],
+        "source_task_id": "",
+        "source_stage_idx": -1,
+        "quality_issues": [],
+        "evidence_slice": "",
+        "replay_context": {}
+      },
+      {
+        "skill_id": "L0_focus-on-thermometer_729c57",
+        "name": "focus-on-thermometer",
+        "description": "Teleport to the room containing the specified target entity and signal intent to focus on it, ensuring the object is in the agent's immediate context.",
+        "level": 0,
+        "granularity": {
+          "action_intent": "focus_on_object",
+          "env_domain": "scienceworld",
+          "variables": {
+            "target_entity": {
+              "slot": "target_entity",
+              "value": "thermometer",
+              "level": "concrete",
+              "domain_desc": "measurement device",
+              "verified_values": [
+                "thermometer"
+              ],
+              "var_type": "Object"
+            }
+          }
+        },
+        "outputs": {
+          "focused_object": "Object"
+        },
+        "precondition_I": "Agent is in the bedroom.",
+        "postcondition_O": "The agent is currently focused on the thermometer.",
+        "verification_criteria_J": "System confirms the agent's focus target is the thermometer.",
+        "workflow": [
+          {
+            "id": "S1",
+            "kind": "action",
+            "spec": "Teleport to a room where $var.target_entity is known to exist (e.g., kitchen).",
+            "reads": [],
+            "writes": [
+              "current_room"
+            ],
+            "next": "S2"
+          },
+          {
+            "id": "S2",
+            "kind": "action",
+            "spec": "Look around to verify $var.target_entity is present in the current room.",
+            "reads": [
+              "current_room"
+            ],
+            "writes": [
+              "target_entity_visible"
+            ],
+            "next": "S3"
+          },
+          {
+            "id": "S3",
+            "kind": "branch",
+            "spec": "If $var.target_entity is visible, proceed to focus; otherwise, search for a different room containing it.",
+            "reads": [
+              "target_entity_visible"
+            ],
+            "writes": [],
+            "next": {
+              "yes": "S4",
+              "no": "S1"
+            }
+          },
+          {
+            "id": "S4",
+            "kind": "action",
+            "spec": "Execute 'focus on $var.target_entity'.",
+            "reads": [
+              "target_entity"
+            ],
+            "writes": [
+              "focused_object"
+            ],
+            "next": "S5"
+          },
+          {
+            "id": "S5",
+            "kind": "end_success",
+            "spec": "Postcondition O verified: Agent is focused on $var.target_entity.",
+            "reads": [
+              "focused_object"
+            ],
+            "writes": [],
+            "next": null
+          }
+        ],
+        "procedure": [
+          {
+            "step_no": 1,
+            "action": "[ACTION] Teleport to a room where $var.target_entity is known to exist (e.g., kitchen).",
+            "when": "always",
+            "check_after": "current_room"
+          },
+          {
+            "step_no": 2,
+            "action": "[ACTION] Look around to verify $var.target_entity is present in the current room.",
+            "when": "always",
+            "check_after": "target_entity_visible"
+          },
+          {
+            "step_no": 3,
+            "action": "[BRANCH] If $var.target_entity is visible, proceed to focus; otherwise, search for a different room containing it.",
+            "when": "always",
+            "check_after": ""
+          },
+          {
+            "step_no": 4,
+            "action": "[ACTION] Execute 'focus on $var.target_entity'.",
+            "when": "always",
+            "check_after": "focused_object"
+          }
+        ],
+        "gotchas": [
+          {
+            "trigger": "Attempting to 'focus on' an object that is not in the current room or inventory.",
+            "why_it_fails": "The environment restricts actions to objects currently accessible in the agent's immediate context. If the object is in a different room, the 'focus' command fails.",
+            "rule": "Always verify the object's location (via 'look around' or prior knowledge) and teleport to that location before executing 'focus on OBJ'.",
+            "node_id": "S1"
+          },
+          {
+            "trigger": "Executing a focus/interaction command followed immediately by a teleport or room change.",
+            "why_it_fails": "Focus is a stateful action often tied to the current context/location; teleporting breaks the state before verification can occur.",
+            "rule": "Always complete the full interaction cycle (e.g., focus, observe, act) in the current room before moving to a new location.",
+            "node_id": "S1"
+          },
+          {
+            "trigger": "The target entity ($var.target_entity) is not present in the current room's observation.",
+            "why_it_fails": "Attempting to 'focus on' an object that is not currently visible or in the current room results in a 'No known action matches' error.",
+            "rule": "Always verify the existence and location of the target entity in the current room before attempting to focus on it.",
+            "node_id": "S1"
+          },
+          {
+            "trigger": "The target entity is located in a different room than the agent's current location.",
+            "why_it_fails": "The agent cannot interact with objects outside its current room context until it teleports to that room.",
+            "rule": "If the target is not found locally, navigate to a room where it is known to exist (e.g., kitchen for thermometer) before proceeding.",
+            "node_id": "S4"
+          }
+        ],
+        "verified_task_ids": [
+          "scienceworld-task-10-use-thermometer-45",
+          "scienceworld-task-10-use-thermometer-141"
+        ],
+        "replay_verified": true,
+        "parent_or_children_ids": [],
+        "source_task_id": "scienceworld-task-10-use-thermometer-141",
+        "source_stage_idx": 0,
+        "quality_issues": [],
+        "evidence_slice": "Step 1 (subtask 0):\n  Action:\nteleport to kitchen\n  Observation:\nYou teleport to the kitchen.\n\nStep 2 (subtask 0):\n  Action:\nlook around\n  Observation:\nThis room is called the kitchen. In it, you see: \n\tthe agent\n\ta substance called air\n\ta chair. On the chair is: nothing.\n\ta counter. On the counter is: a bowl (containing a red apple, a banana, an orange, a potato), a drawer.\n\ta cupboard. The cupboard door is closed. \n\ta freezer. The freezer door is closed. \n\ta fridge. The fridge door is closed. \n\ta glass jar (containing a substance called sodium chloride)\n\ta lighter\n\ta oven, which is turned off. The oven door is closed. \n\ta painting\n\ta sink, which is turned off. In the sink is: nothing.\n\ta substance called soap\n\ta stopwatch, which is deactivated. \n\ta stove, which is turned off. On the stove is: nothing.\n\ta table. On the table is: a glass cup (containing nothing).\n\ta thermometer, currently reading a temperature of 10 degrees celsius\nYou also see:\n\tA door to the bathroom (that is open)\n\tA door to the hallway (that is open)\n\tA door to the outside (that is open)\n\nStep 3 (subtask 0):\n  Action:\nfocus on thermometer\n  Observation:\nYou focus on the thermometer.\n\nStep 4 (subtask 0):\n  Action:\nteleport to living room\n  Observation:\nYou teleport to the living room.",
+        "replay_context": {
+          "plan": {
+            "task_id": "scienceworld-task-10-use-thermometer-141",
+            "task_instruction": "Your task is to measure the temperature of unknown substance B, which is located around the living room. First, focus on the thermometer. Next, focus on the unknown substance B. If the unknown substance B temperature is above -50.0 degrees celsius, place it in the green box. If the unknown substance B temperature is below -50.0 degrees celsius, place it in the blue box. The boxes are located around the bedroom.",
+            "env_domain": "scienceworld",
+            "subtasks": [
+              {
+                "subtask_idx": 0,
+                "name": "focus-on-thermometer",
+                "goal": "Signal intent on the thermometer to prepare for measurement.",
+                "granularity": {
+                  "action_intent": "focus_on_object",
+                  "env_domain": "scienceworld",
+                  "variables": {
+                    "target_entity": {
+                      "slot": "target_entity",
+                      "value": "thermometer",
+                      "level": "concrete",
+                      "domain_desc": "measurement device",
+                      "verified_values": [
+                        "thermometer"
+                      ],
+                      "var_type": "Object"
+                    }
+                  }
+                },
+                "outputs": {
+                  "focused_object_id": "Object"
+                },
+                "precondition_I": "Agent is in the bedroom.",
+                "postcondition_O": "The agent is currently focused on the thermometer.",
+                "verification_criteria_J": "System confirms the agent's focus target is the thermometer.",
+                "is_final": false
+              },
+              {
+                "subtask_idx": 1,
+                "name": "locate-and-focus-substance-b",
+                "goal": "Teleport to the living room and focus on the unknown substance B to prepare for measurement.",
+                "granularity": {
+                  "action_intent": "locate_and_focus_object",
+                  "env_domain": "scienceworld",
+                  "variables": {
+                    "target_location": {
+                      "slot": "target_location",
+                      "value": "living room",
+                      "level": "concrete",
+                      "domain_desc": "room where substance B is located",
+                      "verified_values": [
+                        "living room"
+                      ],
+                      "var_type": "Location"
+                    },
+                    "target_entity": {
+                      "slot": "target_entity",
+                      "value": "unknown substance B",
+                      "level": "concrete",
+                      "domain_desc": "substance to be measured",
+                      "verified_values": [
+                        "unknown substance B"
+                      ],
+                      "var_type": "Object"
+                    }
+                  }
+                },
+                "outputs": {
+                  "focused_object_id": "Object"
+                },
+                "precondition_I": "Agent is focused on the thermometer.",
+                "postcondition_O": "The agent is in the living room and has successfully focused on the unknown substance B.",
+                "verification_criteria_J": "System confirms the agent's location is the living room and focus target is the unknown substance B.",
+                "is_final": false
+              },
+              {
+                "subtask_idx": 2,
+                "name": "measure-and-place-substance-b",
+                "goal": "Measure the temperature of the focused unknown substance B and place it in the green box if above -50.0 degrees celsius, or in the blue box if below -50.0 degrees celsius.",
+                "granularity": {
+                  "action_intent": "conditional_place_object",
+                  "env_domain": "scienceworld",
+                  "variables": {
+                    "target_entity": {
+                      "slot": "target_entity",
+                      "value": "unknown substance B",
+                      "level": "concrete",
+                      "domain_desc": "substance to be measured and placed",
+                      "verified_values": [
+                        "unknown substance B"
+                      ],
+                      "var_type": "Object"
+                    },
+                    "threshold_value": {
+                      "slot": "threshold_value",
+                      "value": "-50.0",
+                      "level": "concrete",
+                      "domain_desc": "temperature threshold in degrees celsius",
+                      "verified_values": [
+                        "-50.0"
+                      ],
+                      "var_type": "Number"
+                    },
+                    "destination_container_above": {
+                      "slot": "destination_container_above",
+                      "value": "green box",
+                      "level": "concrete",
+                      "domain_desc": "container for temperatures above threshold",
+                      "verified_values": [
+                        "green box"
+                      ],
+                      "var_type": "Object"
+                    },
+                    "destination_container_below": {
+                      "slot": "destination_container_below",
+                      "value": "blue box",
+                      "level": "concrete",
+                      "domain_desc": "container for temperatures below threshold",
+                      "verified_values": [
+                        "blue box"
+                      ],
+                      "var_type": "Object"
+                    }
+                  }
+                },
+                "outputs": {
+                  "measured_temperature": "Number"
+                },
+                "precondition_I": "Agent is focused on the unknown substance B.",
+                "postcondition_O": "The unknown substance B is placed in the green box if its temperature is above -50.0 degrees celsius, or in the blue box if its temperature is below -50.0 degrees celsius.",
+                "verification_criteria_J": "System confirms the unknown substance B is inside the correct box (green or blue) based on the measured temperature relative to -50.0 degrees celsius.",
+                "is_final": true
+              }
+            ],
+            "verified_chaining": true,
+            "verification_notes": "Verified full requirement coverage and chaining.",
+            "revision_rounds": 0
+          },
+          "subtask_idx": 0,
+          "prefix_actions": {},
+          "prefix_evidence": {}
+        }
+      },
+      {
+        "skill_id": "L0_measure-and-place-substance-b_5ea2c6",
+        "name": "measure-and-place-substance-b",
+        "description": "Measure the temperature of the focused unknown substance B and place it in the green box if above -50.0 degrees celsius, or in the blue box if below -50.0 degrees celsius.",
+        "level": 0,
+        "granularity": {
+          "action_intent": "conditional_place_object",
+          "env_domain": "scienceworld",
+          "variables": {
+            "target_entity": {
+              "slot": "target_entity",
+              "value": "unknown substance B",
+              "level": "concrete",
+              "domain_desc": "substance to be measured and placed",
+              "verified_values": [
+                "unknown substance B"
+              ],
+              "var_type": "Object"
+            },
+            "threshold_value": {
+              "slot": "threshold_value",
+              "value": "-50.0",
+              "level": "concrete",
+              "domain_desc": "temperature threshold in degrees celsius",
+              "verified_values": [
+                "-50.0"
+              ],
+              "var_type": "Number"
+            },
+            "destination_container_above": {
+              "slot": "destination_container_above",
+              "value": "green box",
+              "level": "concrete",
+              "domain_desc": "container for temperatures above threshold",
+              "verified_values": [
+                "green box"
+              ],
+              "var_type": "Object"
+            },
+            "destination_container_below": {
+              "slot": "destination_container_below",
+              "value": "blue box",
+              "level": "concrete",
+              "domain_desc": "container for temperatures below threshold",
+              "verified_values": [
+                "blue box"
+              ],
+              "var_type": "Object"
+            }
+          }
+        },
+        "outputs": {
+          "measured_temperature": "Number"
+        },
+        "precondition_I": "Agent is focused on the unknown substance B.",
+        "postcondition_O": "The unknown substance B is placed in the green box if its temperature is above -50.0 degrees celsius, or in the blue box if its temperature is below -50.0 degrees celsius.",
+        "verification_criteria_J": "System confirms the unknown substance B is inside the correct box (green or blue) based on the measured temperature relative to -50.0 degrees celsius.",
+        "workflow": [
+          {
+            "id": "S1",
+            "kind": "action",
+            "spec": "pick up $var.target_entity",
+            "reads": [
+              "target_entity"
+            ],
+            "writes": [
+              "held_entity"
+            ],
+            "next": "S2"
+          },
+          {
+            "id": "S2",
+            "kind": "action",
+            "spec": "pick up thermometer",
+            "reads": [],
+            "writes": [
+              "thermometer"
+            ],
+            "next": "S3"
+          },
+          {
+            "id": "S3",
+            "kind": "action",
+            "spec": "use thermometer on $var.target_entity",
+            "reads": [
+              "thermometer",
+              "held_entity"
+            ],
+            "writes": [
+              "measured_temperature"
+            ],
+            "next": "S4"
+          },
+          {
+            "id": "S4",
+            "kind": "branch",
+            "spec": "Compare measured_temperature to $var.threshold_value",
+            "reads": [
+              "measured_temperature",
+              "threshold_value"
+            ],
+            "writes": [],
+            "next": {
+              "yes": "S5",
+              "no": "S6"
+            }
+          },
+          {
+            "id": "S5",
+            "kind": "action",
+            "spec": "move $var.target_entity to $var.destination_container_above",
+            "reads": [
+              "held_entity",
+              "destination_container_above"
+            ],
+            "writes": [],
+            "next": "S7"
+          },
+          {
+            "id": "S6",
+            "kind": "action",
+            "spec": "move $var.target_entity to $var.destination_container_below",
+            "reads": [
+              "held_entity",
+              "destination_container_below"
+            ],
+            "writes": [],
+            "next": "S7"
+          },
+          {
+            "id": "S7",
+            "kind": "end_success",
+            "spec": "Postcondition verified: $var.target_entity is in the correct container based on measured_temperature relative to $var.threshold_value",
+            "reads": [
+              "measured_temperature",
+              "held_entity"
+            ],
+            "writes": [],
+            "next": null
+          }
+        ],
+        "procedure": [
+          {
+            "step_no": 1,
+            "action": "[ACTION] pick up $var.target_entity",
+            "when": "always",
+            "check_after": "held_entity"
+          },
+          {
+            "step_no": 2,
+            "action": "[ACTION] pick up thermometer",
+            "when": "always",
+            "check_after": "thermometer"
+          },
+          {
+            "step_no": 3,
+            "action": "[ACTION] use thermometer on $var.target_entity",
+            "when": "always",
+            "check_after": "measured_temperature"
+          },
+          {
+            "step_no": 4,
+            "action": "[BRANCH] Compare measured_temperature to $var.threshold_value",
+            "when": "always",
+            "check_after": ""
+          },
+          {
+            "step_no": 5,
+            "action": "[ACTION] move $var.target_entity to $var.destination_container_above",
+            "when": "always",
+            "check_after": ""
+          },
+          {
+            "step_no": 6,
+            "action": "[ACTION] move $var.target_entity to $var.destination_container_below",
+            "when": "always",
+            "check_after": ""
+          }
+        ],
+        "gotchas": [
+          {
+            "trigger": "target_entity is not in inventory",
+            "why_it_fails": "Cannot measure or move an object not currently held or accessible without pickup.",
+            "rule": "Always execute pick up $var.target_entity before any use or move action on it.",
+            "node_id": "S1"
+          },
+          {
+            "trigger": "thermometer is not in inventory",
+            "why_it_fails": "Cannot use a device not currently held.",
+            "rule": "Ensure thermometer is picked up before attempting to use it.",
+            "node_id": "S2"
+          },
+          {
+            "trigger": "thermometer is not held",
+            "why_it_fails": "The 'use' action requires the thermometer to be in the inventory.",
+            "rule": "Pick up thermometer immediately before using it on the target.",
+            "node_id": "S3"
+          },
+          {
+            "trigger": "Temperature equals threshold exactly",
+            "why_it_fails": "The branch logic assumes strict inequality; if temp == -50.0, the condition 'above' fails, sending it to the 'below' branch, which may be semantically incorrect depending on strictness requirements.",
+            "rule": "Verify if the threshold comparison should be inclusive (>=) or exclusive (>) based on domain rules; here strictly 'above' implies >.",
+            "node_id": "S4"
+          }
+        ],
+        "verified_task_ids": [
+          "scienceworld-task-10-use-thermometer-141"
+        ],
+        "replay_verified": true,
+        "parent_or_children_ids": [],
+        "source_task_id": "scienceworld-task-10-use-thermometer-141",
+        "source_stage_idx": 2,
+        "quality_issues": [],
+        "evidence_slice": "Step 7 (subtask 2):\n  Action:\nuse thermometer on unknown substance B\n  Observation:\nNo known action matches that input.\n\nStep 8 (subtask 2):\n  Action:\nuse thermometer\n  Observation:\nNo known action matches that input.\n\nStep 9 (subtask 2):\n  Action:\npick up thermometer\n  Observation:\nNo known action matches that input.\n\nStep 10 (subtask 2):\n  Action:\nexamine thermometer\n  Observation:\nNo known action matches that input.\n\nStep 11 (subtask 2):\n  Action:\nteleport to kitchen\n  Observation:\nYou teleport to the kitchen.\n\nStep 12 (subtask 2):\n  Action:\npick up thermometer\n  Observation:\nYou move the thermometer to the inventory.\n\nStep 13 (subtask 2):\n  Action:\nteleport to living room\n  Observation:\nYou teleport to the living room.\n\nStep 14 (subtask 2):\n  Action:\nuse thermometer on unknown substance B\n  Observation:\nthe thermometer measures a temperature of 25 degrees celsius\n\nStep 15 (subtask 2):\n  Action:\nteleport to bedroom\n  Observation:\nYou teleport to the bedroom.\n\nStep 16 (subtask 2):\n  Action:\nmove unknown substance B to green box\n  Observation:\nNo known action matches that input.\n\nStep 17 (subtask 2):\n  Action:\npick up unknown substance B\n  Observation:\nNo known action matches that input.\n\nStep 18 (subtask 2):\n  Action:\nteleport to living room\n  Observation:\nYou teleport to the living room.\n\nStep 19 (subtask 2):\n  Action:\npick up unknown substance B\n  Observation:\nYou move the unknown substance B to the inventory.\n\nStep 20 (subtask 2):\n  Action:\nteleport to bedroom\n  Observation:\nYou teleport to the bedroom.\n\nStep 21 (subtask 2):\n  Action:\nmove unknown substance B to green box\n  Observation:\nYou move the unknown substance B to the green box.",
+        "replay_context": {
+          "plan": {
+            "task_id": "scienceworld-task-10-use-thermometer-141",
+            "task_instruction": "Your task is to measure the temperature of unknown substance B, which is located around the living room. First, focus on the thermometer. Next, focus on the unknown substance B. If the unknown substance B temperature is above -50.0 degrees celsius, place it in the green box. If the unknown substance B temperature is below -50.0 degrees celsius, place it in the blue box. The boxes are located around the bedroom.",
+            "env_domain": "scienceworld",
+            "subtasks": [
+              {
+                "subtask_idx": 0,
+                "name": "focus-on-thermometer",
+                "goal": "Signal intent on the thermometer to prepare for measurement.",
+                "granularity": {
+                  "action_intent": "focus_on_object",
+                  "env_domain": "scienceworld",
+                  "variables": {
+                    "target_entity": {
+                      "slot": "target_entity",
+                      "value": "thermometer",
+                      "level": "concrete",
+                      "domain_desc": "measurement device",
+                      "verified_values": [
+                        "thermometer"
+                      ],
+                      "var_type": "Object"
+                    }
+                  }
+                },
+                "outputs": {
+                  "focused_object_id": "Object"
+                },
+                "precondition_I": "Agent is in the bedroom.",
+                "postcondition_O": "The agent is currently focused on the thermometer.",
+                "verification_criteria_J": "System confirms the agent's focus target is the thermometer.",
+                "is_final": false
+              },
+              {
+                "subtask_idx": 1,
+                "name": "locate-and-focus-substance-b",
+                "goal": "Teleport to the living room and focus on the unknown substance B to prepare for measurement.",
+                "granularity": {
+                  "action_intent": "locate_and_focus_object",
+                  "env_domain": "scienceworld",
+                  "variables": {
+                    "target_location": {
+                      "slot": "target_location",
+                      "value": "living room",
+                      "level": "concrete",
+                      "domain_desc": "room where substance B is located",
+                      "verified_values": [
+                        "living room"
+                      ],
+                      "var_type": "Location"
+                    },
+                    "target_entity": {
+                      "slot": "target_entity",
+                      "value": "unknown substance B",
+                      "level": "concrete",
+                      "domain_desc": "substance to be measured",
+                      "verified_values": [
+                        "unknown substance B"
+                      ],
+                      "var_type": "Object"
+                    }
+                  }
+                },
+                "outputs": {
+                  "focused_object_id": "Object"
+                },
+                "precondition_I": "Agent is focused on the thermometer.",
+                "postcondition_O": "The agent is in the living room and has successfully focused on the unknown substance B.",
+                "verification_criteria_J": "System confirms the agent's location is the living room and focus target is the unknown substance B.",
+                "is_final": false
+              },
+              {
+                "subtask_idx": 2,
+                "name": "measure-and-place-substance-b",
+                "goal": "Measure the temperature of the focused unknown substance B and place it in the green box if above -50.0 degrees celsius, or in the blue box if below -50.0 degrees celsius.",
+                "granularity": {
+                  "action_intent": "conditional_place_object",
+                  "env_domain": "scienceworld",
+                  "variables": {
+                    "target_entity": {
+                      "slot": "target_entity",
+                      "value": "unknown substance B",
+                      "level": "concrete",
+                      "domain_desc": "substance to be measured and placed",
+                      "verified_values": [
+                        "unknown substance B"
+                      ],
+                      "var_type": "Object"
+                    },
+                    "threshold_value": {
+                      "slot": "threshold_value",
+                      "value": "-50.0",
+                      "level": "concrete",
+                      "domain_desc": "temperature threshold in degrees celsius",
+                      "verified_values": [
+                        "-50.0"
+                      ],
+                      "var_type": "Number"
+                    },
+                    "destination_container_above": {
+                      "slot": "destination_container_above",
+                      "value": "green box",
+                      "level": "concrete",
+                      "domain_desc": "container for temperatures above threshold",
+                      "verified_values": [
+                        "green box"
+                      ],
+                      "var_type": "Object"
+                    },
+                    "destination_container_below": {
+                      "slot": "destination_container_below",
+                      "value": "blue box",
+                      "level": "concrete",
+                      "domain_desc": "container for temperatures below threshold",
+                      "verified_values": [
+                        "blue box"
+                      ],
+                      "var_type": "Object"
+                    }
+                  }
+                },
+                "outputs": {
+                  "measured_temperature": "Number"
+                },
+                "precondition_I": "Agent is focused on the unknown substance B.",
+                "postcondition_O": "The unknown substance B is placed in the green box if its temperature is above -50.0 degrees celsius, or in the blue box if its temperature is below -50.0 degrees celsius.",
+                "verification_criteria_J": "System confirms the unknown substance B is inside the correct box (green or blue) based on the measured temperature relative to -50.0 degrees celsius.",
+                "is_final": true
+              }
+            ],
+            "verified_chaining": true,
+            "verification_notes": "Verified full requirement coverage and chaining.",
+            "revision_rounds": 0
+          },
+          "subtask_idx": 2,
+          "prefix_actions": {
+            "0": [
+              "teleport to kitchen",
+              "look around",
+              "focus on thermometer",
+              "teleport to living room"
+            ],
+            "1": [
+              "look around",
+              "focus on unknown substance B"
+            ]
+          },
+          "prefix_evidence": {
+            "0": "Step 3 observation confirms the agent focused on the thermometer.",
+            "1": "Observations confirm the agent teleported to the living room (Step 4) and focused on unknown substance B (Step 6), satisfying both postconditions."
+          }
+        }
+      },
+      {
+        "skill_id": "L1_focus-on-object-in-range_08ef8e",
+        "name": "focus-on-object-in-range",
+        "description": "Teleport to the room containing the specified target entity (e.g., thermometer, living thing) and signal intent to focus on it, ensuring the object is in the agent's immediate context.",
+        "level": 1,
+        "granularity": {
+          "action_intent": "focus_on_object",
+          "env_domain": "scienceworld",
+          "variables": {
+            "target_entity": {
+              "slot": "target_entity",
+              "value": "$var.target_entity",
+              "level": "range",
+              "domain_desc": "any interactable entity in the environment",
+              "verified_values": [
+                "thermometer",
+                "living thing"
+              ],
+              "var_type": "Object"
+            }
+          }
+        },
+        "outputs": {
+          "focused_object": "Object"
+        },
+        "precondition_I": "Agent is in a room and the target entity is located somewhere in the environment.",
+        "postcondition_O": "The agent is currently focused on the specified target entity.",
+        "verification_criteria_J": "System confirms the agent's focus target is the specified target entity.",
+        "workflow": [
+          {
+            "id": "S1",
+            "kind": "action",
+            "spec": "Teleport to a room where $var.target_entity is known to exist (e.g., kitchen for thermometer, outside/greenhouse for living things).",
+            "reads": [],
+            "writes": [
+              "current_room"
+            ],
+            "next": "S2"
+          },
+          {
+            "id": "S2",
+            "kind": "action",
+            "spec": "Look around to verify $var.target_entity is present in the current room.",
+            "reads": [
+              "current_room"
+            ],
+            "writes": [
+              "target_entity_visible"
+            ],
+            "next": "S3"
+          },
+          {
+            "id": "S3",
+            "kind": "branch",
+            "spec": "If $var.target_entity is visible, proceed to focus; otherwise, search for a different room containing it.",
+            "reads": [
+              "target_entity_visible"
+            ],
+            "writes": [],
+            "next": {
+              "yes": "S4",
+              "no": "S1"
+            }
+          },
+          {
+            "id": "S4",
+            "kind": "action",
+            "spec": "Execute 'focus on $var.target_entity'.",
+            "reads": [
+              "target_entity"
+            ],
+            "writes": [
+              "focused_object"
+            ],
+            "next": "S5"
+          },
+          {
+            "id": "S5",
+            "kind": "end_success",
+            "spec": "Postcondition O verified: Agent is focused on $var.target_entity.",
+            "reads": [
+              "focused_object"
+            ],
+            "writes": [],
+            "next": null
+          }
+        ],
+        "procedure": [
+          {
+            "step_no": 1,
+            "action": "[ACTION] Teleport to a room where $var.target_entity is known to exist (e.g., kitchen for thermometer, outside/greenhouse for living things).",
+            "when": "always",
+            "check_after": "current_room"
+          },
+          {
+            "step_no": 2,
+            "action": "[ACTION] Look around to verify $var.target_entity is present in the current room.",
+            "when": "always",
+            "check_after": "target_entity_visible"
+          },
+          {
+            "step_no": 3,
+            "action": "[BRANCH] If $var.target_entity is visible, proceed to focus; otherwise, search for a different room containing it.",
+            "when": "always",
+            "check_after": ""
+          },
+          {
+            "step_no": 4,
+            "action": "[ACTION] Execute 'focus on $var.target_entity'.",
+            "when": "always",
+            "check_after": "focused_object"
+          }
+        ],
+        "gotchas": [
+          {
+            "trigger": "Attempting to 'focus on' an object that is not in the current room or inventory.",
+            "why_it_fails": "The environment restricts actions to objects currently accessible in the agent's immediate context. If the object is in a different room, the 'focus' command fails.",
+            "rule": "Always verify the object's location (via 'look around' or prior knowledge) and teleport to that location before executing 'focus on OBJ'.",
+            "node_id": "S1"
+          },
+          {
+            "trigger": "Executing a focus/interaction command followed immediately by a teleport or room change.",
+            "why_it_fails": "Focus is a stateful action often tied to the current context/location; teleporting breaks the state before verification can occur.",
+            "rule": "Always complete the full interaction cycle (e.g., focus, observe, act) in the current room before moving to a new location.",
+            "node_id": "S1"
+          },
+          {
+            "trigger": "The target entity ($var.target_entity) is not present in the current room's observation.",
+            "why_it_fails": "Attempting to 'focus on' an object that is not currently visible or in the current room results in a 'No known action matches' error.",
+            "rule": "Always verify the existence and location of the target entity in the current room before attempting to focus on it.",
+            "node_id": "S1"
+          },
+          {
+            "trigger": "The target entity is located in a different room than the agent's current location.",
+            "why_it_fails": "The agent cannot interact with objects outside its current room context until it teleports to that room.",
+            "rule": "If the target is not found locally, navigate to a room where it is known to exist (e.g., kitchen for thermometer, outside/greenhouse for living things) before proceeding.",
+            "node_id": "S4"
+          }
+        ],
+        "verified_task_ids": [
+          "scienceworld-task-10-use-thermometer-45",
+          "scienceworld-task-10-use-thermometer-141",
+          "scienceworld-task-10-use-thermometer-191",
+          "scienceworld-task-3-find-living-thing-147"
+        ],
+        "replay_verified": true,
+        "parent_or_children_ids": [
+          "L0_focus-on-thermometer_729c57"
+        ],
+        "source_task_id": "",
+        "source_stage_idx": -1,
+        "quality_issues": [],
+        "evidence_slice": "",
+        "replay_context": {}
+      }
+    ]
+  },
+  "library_redundancy": {
+    "skills": 11,
+    "intents": 6,
+    "l0_covered_by_l1": 4
+  },
+  "elapsed_sec": 7032.6,
+  "global_llm_usage": {
+    "calls": 1455,
+    "prompt_tokens": 4987706,
+    "completion_tokens": 400546,
+    "total_tokens": 5388252,
+    "latency_s": 6915.32
+  }
+}

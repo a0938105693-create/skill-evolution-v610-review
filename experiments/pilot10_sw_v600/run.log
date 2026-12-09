@@ -1,0 +1,24 @@
+[v200_clean] Loading Codex dataset config for SW (N=10)...
+[v200_clean] Pilot tasks (10): ['scienceworld-task-2a-test-conductivity-412', 'scienceworld-task-3-find-animal-0', 'scienceworld-task-4-grow-fruit-53', 'scienceworld-task-6-lifespan-(longest-lived-then-shortest-lived)-52', 'scienceworld-task-2a-test-conductivity-of-unknown-substances-262', 'scienceworld-task-10-use-thermometer-45', 'scienceworld-task-10-use-thermometer-141', 'scienceworld-task-10-measure-melting-point-(known-substance)-99', 'scienceworld-task-10-use-thermometer-172', 'scienceworld-task-3-find-plant-70']
+[v200_clean] Train exploration pool size: 44 (strictly disjoint from pilot & test)
+[v200_clean] RESUME loaded 40 completed (task, arm) rows | Library L0=0, L1=0 | abstracted_intents=0
+
+================ [SW Task 1/10] scienceworld-task-2a-test-conductivity-412 (pending=['ours_v200']) ================
+  [ours_v200     ] won=True  att=3   /3 score=100.0 steps= 64 wall=651.0s | p@1=False | w@4=True | bound1=0 | L0+=1 | lib(L0=1,L1=1)
+
+================ [SW Task 2/10] scienceworld-task-3-find-animal-0 (pending=['ours_v200']) ================
+  [ours_v200     ] won=True  att=5   /5 score=100.0 steps=105 wall=554.8s | p@1=False | w@4=False | bound1=0 | L0+=2 | lib(L0=3,L1=1)
+
+================ [SW Task 3/10] scienceworld-task-4-grow-fruit-53 (pending=['ours_v200']) ================
+  [ours_v200     ] won=False att=None/13 score= 14.0 steps= 96 wall=1138.5s | p@1=False | w@4=False | bound1=0 | L0+=2 | lib(L0=5,L1=1)
+
+================ [SW Task 4/10] scienceworld-task-6-lifespan-(longest-lived-then-shortest-lived)-52 (pending=['ours_v200']) ================
+  [ours_v200     ] won=True  att=11  /11 score=100.0 steps= 83 wall=949.9s | p@1=False | w@4=False | bound1=0 | L0+=1 | lib(L0=6,L1=1)
+
+================ [SW Task 5/10] scienceworld-task-2a-test-conductivity-of-unknown-substances-262 (pending=['ours_v200']) ================
+  [ours_v200     ] won=False att=None/17 score= 64.0 steps=245 wall=1419.4s | p@1=False | w@4=False | bound1=1 | L0+=2 | lib(L0=8,L1=2)
+
+================ [SW Task 6/10] scienceworld-task-10-use-thermometer-45 (pending=['ours_v200']) ================
+  [ours_v200     ] won=True  att=4   /5 score=100.0 steps= 56 wall=457.4s | p@1=False | w@4=True | bound1=1 | L0+=1 | lib(L0=9,L1=3)
+
+================ [SW Task 7/10] scienceworld-task-10-use-thermometer-141 (pending=['ours_v200']) ================

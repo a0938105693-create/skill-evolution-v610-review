@@ -1,0 +1,23 @@
+[v200_clean] Loading Codex dataset config for SW (N=10)...
+[v200_clean] Pilot tasks (10): ['scienceworld-task-2a-test-conductivity-412', 'scienceworld-task-3-find-animal-0', 'scienceworld-task-4-grow-fruit-53', 'scienceworld-task-6-lifespan-(longest-lived-then-shortest-lived)-52', 'scienceworld-task-2a-test-conductivity-of-unknown-substances-262', 'scienceworld-task-10-use-thermometer-45', 'scienceworld-task-10-use-thermometer-141', 'scienceworld-task-10-measure-melting-point-(known-substance)-99', 'scienceworld-task-10-use-thermometer-172', 'scienceworld-task-3-find-plant-70']
+[v200_clean] Train exploration pool size: 44 (strictly disjoint from pilot & test)
+[v200_clean] RESUME loaded 44 completed (task, arm) rows | Library L0=5, L1=1 | abstracted_intents=1
+
+================ [SW Task 1/10] scienceworld-task-2a-test-conductivity-412 [SKIPPED — ALREADY COMPLETE] ================
+
+================ [SW Task 2/10] scienceworld-task-3-find-animal-0 [SKIPPED — ALREADY COMPLETE] ================
+
+================ [SW Task 3/10] scienceworld-task-4-grow-fruit-53 (pending=['ours_v200']) ================
+  [ours_v200     ] won=False att=None/32 score= 23.0 steps=365 wall=2517.7s | p@1=False | w@4=False | bound1=0 | L0+=2 | lib(L0=7,L1=2)
+
+================ [SW Task 4/10] scienceworld-task-6-lifespan-(longest-lived-then-shortest-lived)-52 [SKIPPED — ALREADY COMPLETE] ================
+
+================ [SW Task 5/10] scienceworld-task-2a-test-conductivity-of-unknown-substances-262 (pending=['ours_v200']) ================
+  [ours_v200     ] won=True  att=26  /26 score=100.0 steps=452 wall=3711.5s | p@1=False | w@4=False | bound1=1 | L0+=0 | lib(L0=7,L1=2)
+
+================ [SW Task 6/10] scienceworld-task-10-use-thermometer-45 [SKIPPED — ALREADY COMPLETE] ================
+
+================ [SW Task 7/10] scienceworld-task-10-use-thermometer-141 (pending=['ours_v200']) ================
+  [ours_v200     ] won=True  att=4   /4 score=100.0 steps= 48 wall=448.3s | p@1=False | w@4=True | bound1=1 | L0+=2 | lib(L0=8,L1=3)
+
+================ [SW Task 8/10] scienceworld-task-10-measure-melting-point-(known-substance)-99 (pending=['ours_v200']) ================

@@ -1,0 +1,78 @@
+[v200_clean] Loading Codex dataset config for SW (N=10)...
+[v200_clean] Pilot tasks (10): ['scienceworld-task-2a-test-conductivity-412', 'scienceworld-task-3-find-animal-0', 'scienceworld-task-4-grow-fruit-53', 'scienceworld-task-6-lifespan-(longest-lived-then-shortest-lived)-52', 'scienceworld-task-2a-test-conductivity-of-unknown-substances-262', 'scienceworld-task-10-use-thermometer-45', 'scienceworld-task-10-use-thermometer-141', 'scienceworld-task-10-measure-melting-point-(known-substance)-99', 'scienceworld-task-10-use-thermometer-172', 'scienceworld-task-3-find-plant-70']
+[v200_clean] Train exploration pool size: 44 (strictly disjoint from pilot & test)
+[v200_clean] RESUME loaded 40 completed (task, arm) rows | Library L0=0, L1=0 | abstracted_intents=0
+
+================ [SW Task 1/10] scienceworld-task-2a-test-conductivity-412 (pending=['ours_v200']) ================
+  [ours_v200     ] won=True  att=1   /1 score=100.0 steps= 24 wall=128.0s | p@1=True | w@4=True | bound1=0 | L0+=2 | lib(L0=2,L1=1)
+
+================ [SW Task 2/10] scienceworld-task-3-find-animal-0 (pending=['ours_v200']) ================
+  [ours_v200     ] won=True  att=4   /4 score=100.0 steps= 54 wall=538.2s | p@1=False | w@4=True | bound1=1 | L0+=1 | lib(L0=3,L1=1)
+
+================ [SW Task 3/10] scienceworld-task-4-grow-fruit-53 (pending=['ours_v200']) ================
+  [ours_v200     ] won=False att=None/15 score= 18.0 steps=133 wall=1105.9s | p@1=False | w@4=False | bound1=0 | L0+=0 | lib(L0=3,L1=1)
+
+================ [SW Task 4/10] scienceworld-task-6-lifespan-(longest-lived-then-shortest-lived)-52 (pending=['ours_v200']) ================
+  [ours_v200     ] won=True  att=3   /4 score=100.0 steps= 28 wall=222.3s | p@1=False | w@4=True | bound1=0 | L0+=1 | lib(L0=4,L1=1)
+
+================ [SW Task 5/10] scienceworld-task-2a-test-conductivity-of-unknown-substances-262 (pending=['ours_v200']) ================
+  [ours_v200     ] won=False att=None/11 score= 69.0 steps=208 wall=1002.6s | p@1=False | w@4=False | bound1=1 | L0+=0 | lib(L0=4,L1=1)
+
+================ [SW Task 6/10] scienceworld-task-10-use-thermometer-45 (pending=['ours_v200']) ================
+  [ours_v200     ] won=True  att=3   /3 score=100.0 steps= 38 wall=489.2s | p@1=False | w@4=True | bound1=1 | L0+=1 | lib(L0=5,L1=1)
+
+================ [SW Task 7/10] scienceworld-task-10-use-thermometer-141 (pending=['ours_v200']) ================
+  [ours_v200     ] won=True  att=7   /7 score=100.0 steps= 85 wall=545.8s | p@1=False | w@4=False | bound1=2 | L0+=2 | lib(L0=6,L1=2)
+
+================ [SW Task 8/10] scienceworld-task-10-measure-melting-point-(known-substance)-99 (pending=['ours_v200']) ================
+  [ours_v200     ] won=True  att=5   /5 score=100.0 steps= 21 wall=176.1s | p@1=False | w@4=False | bound1=2 | L0+=2 | lib(L0=8,L1=3)
+
+================ [SW Task 9/10] scienceworld-task-10-use-thermometer-172 (pending=['ours_v200']) ================
+  [ours_v200     ] won=True  att=5   /5 score=100.0 steps= 44 wall=399.8s | p@1=False | w@4=False | bound1=3 | L0+=0 | lib(L0=8,L1=3)
+
+================ [SW Task 10/10] scienceworld-task-3-find-plant-70 (pending=['ours_v200']) ================
+  [ours_v200     ] won=True  att=5   /5 score=100.0 steps= 63 wall=459.9s | p@1=False | w@4=False | bound1=1 | L0+=2 | lib(L0=10,L1=4)
+
+================ FINAL SUMMARY ================
+  raw_9b        : pass@1=2/10 ( 20.0%) | solved@4=2/10 ( 20.0%) | solved_all=2/10 ( 20.0%) | avg_att(solved)=1.0 | avg_steps=17.2 | avg_score=37.0
+  pass_at_n     : pass@1=2/10 ( 20.0%) | solved@4=5/10 ( 50.0%) | solved_all=5/10 ( 50.0%) | avg_att(solved)=2.0 | avg_steps=56.0 | avg_score=67.2
+  reflexion     : pass@1=2/10 ( 20.0%) | solved@4=4/10 ( 40.0%) | solved_all=4/10 ( 40.0%) | avg_att(solved)=2.25 | avg_steps=51.2 | avg_score=58.4
+  error_pattern : pass@1=2/10 ( 20.0%) | solved@4=3/10 ( 30.0%) | solved_all=3/10 ( 30.0%) | avg_att(solved)=1.33 | avg_steps=63.7 | avg_score=60.9
+  ours_v200     : pass@1=1/10 ( 10.0%) | solved@4=4/10 ( 40.0%) | solved_all=8/10 ( 80.0%) | avg_att(solved)=4.12 | avg_steps=69.8 | avg_score=88.7
+  Skill Library: L0=10, L1=4
+[frozen_pass@1] Loaded FROZEN library: L0=10, L1=4
+[frozen_pass@1] Strictly UNSEEN test tasks (10): ['scienceworld-task-2a-test-conductivity-675', 'scienceworld-task-3-find-animal-225', 'scienceworld-task-4-grow-fruit-93', 'scienceworld-task-6-lifespan-(longest-lived-then-shortest-lived)-93', 'scienceworld-task-2a-test-conductivity-of-unknown-substances-450', 'scienceworld-task-10-use-thermometer-405', 'scienceworld-task-10-measure-melting-point-(known-substance)-327', 'scienceworld-task-3-find-plant-225', 'scienceworld-task-2a-test-conductivity-676', 'scienceworld-task-3-find-animal-226']
+
+--- [UNSEEN TEST 1/10] scienceworld-task-2a-test-conductivity-675 ---
+  raw_9b_pass1 : won=False score= 74.0 steps=30 | ours_frozen_pass1: won=True  score=100.0 steps=24 bound={}
+
+--- [UNSEEN TEST 2/10] scienceworld-task-3-find-animal-225 ---
+  raw_9b_pass1 : won=False score= 25.0 steps=26 | ours_frozen_pass1: won=False score= 75.0 steps=30 bound={'0': 'L1_locate-and-focus-entity-in-room_7407d1', '1': 'L1_move-object-to-container_48d208'}
+
+--- [UNSEEN TEST 3/10] scienceworld-task-4-grow-fruit-93 ---
+  raw_9b_pass1 : won=False score= 41.0 steps=27 | ours_frozen_pass1: won=False score= 32.0 steps=20 bound={'0': 'L1_locate-and-focus-entity-in-room_7407d1'}
+
+--- [UNSEEN TEST 4/10] scienceworld-task-6-lifespan-(longest-lived-then-shortest-lived)-93 ---
+  raw_9b_pass1 : won=True  score=100.0 steps= 4 | ours_frozen_pass1: won=True  score=100.0 steps= 7 bound={'0': 'L0_teleport-to-outside_cd6720', '1': 'L1_locate-and-focus-entity-in-room_7407d1', '2': 'L1_locate-and-focus-entity-in-room_7407d1'}
+
+--- [UNSEEN TEST 5/10] scienceworld-task-2a-test-conductivity-of-unknown-substances-450 ---
+  raw_9b_pass1 : won=True  score=100.0 steps=16 | ours_frozen_pass1: won=True  score=100.0 steps=25 bound={'0': 'L1_locate-and-focus-entity-in-room_7407d1'}
+
+--- [UNSEEN TEST 6/10] scienceworld-task-10-use-thermometer-405 ---
+  raw_9b_pass1 : won=False score= 82.0 steps=30 | ours_frozen_pass1: won=False score=  0.0 steps= 3 bound={'0': 'L1_locate-and-focus-entity-in-room_7407d1', '1': 'L1_locate-and-focus-entity-in-room_7407d1', '2': 'L1_measure-temperature-and-conditionally-place-l1_fa69a8'}
+
+--- [UNSEEN TEST 7/10] scienceworld-task-10-measure-melting-point-(known-substance)-327 ---
+  raw_9b_pass1 : won=False score=  0.0 steps= 4 | ours_frozen_pass1: won=False score=  0.0 steps= 3 bound={'0': 'L1_locate-and-focus-entity-in-room_7407d1', '1': 'L1_locate-and-focus-entity-in-room_7407d1'}
+
+--- [UNSEEN TEST 8/10] scienceworld-task-3-find-plant-225 ---
+  raw_9b_pass1 : won=False score= 25.0 steps=27 | ours_frozen_pass1: won=False score=  0.0 steps= 9 bound={'0': 'L1_locate-and-focus-entity-in-room_7407d1', '1': 'L1_move-object-to-container_48d208'}
+
+--- [UNSEEN TEST 9/10] scienceworld-task-2a-test-conductivity-676 ---
+  raw_9b_pass1 : won=True  score=100.0 steps=16 | ours_frozen_pass1: won=True  score=100.0 steps=20 bound={'0': 'L1_locate-and-focus-entity-in-room_7407d1'}
+
+--- [UNSEEN TEST 10/10] scienceworld-task-3-find-animal-226 ---
+  raw_9b_pass1 : won=False score= 25.0 steps=30 | ours_frozen_pass1: won=False score= 75.0 steps=20 bound={'0': 'L1_locate-and-focus-entity-in-room_7407d1', '1': 'L1_move-object-to-container_48d208'}
+
+================ FROZEN SKILL LIBRARY pass@1 SUMMARY ================
+  raw_9b_pass1      : {'n': 10, 'pass_at_1': 3, 'pass_at_1_rate': 30.0, 'avg_score': 57.2, 'avg_steps': 21.0, 'skill_hit_tasks': 0}
+  ours_frozen_pass1 : {'n': 10, 'pass_at_1': 4, 'pass_at_1_rate': 40.0, 'avg_score': 58.2, 'avg_steps': 16.1, 'skill_hit_tasks': 9}

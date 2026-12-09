@@ -1,0 +1,22 @@
+[v200_clean] Loading Codex dataset config for AW (N=10)...
+[v200_clean] AW held-out strictly unseen in-range test variants (10): ['07b42fd_3', '27e1026_2', '302c169_2', '60d0b5b_3', '6104387_3', '76f2c72_3', '7d7fbf6_3', 'b7a9ee9_3', 'd0b1f43_3', 'e3d6c94_2']
+[v200_clean] Pilot tasks (10): ['302c169_3', '60d0b5b_1', '07b42fd_1', '6104387_2', 'e3d6c94_3', '7d7fbf6_1', 'd0b1f43_2', '76f2c72_1', '27e1026_3', 'b7a9ee9_2']
+[v200_clean] Train exploration pool size: 70 (strictly disjoint from pilot & test)
+[v200_clean] RESUME loaded 40 completed (task, arm) rows | Library L0=0, L1=0 | abstracted_intents=0
+
+================ [AW Task 1/10] 302c169_3 (pending=['ours_v200']) ================
+  [ours_v200     ] won=False att=None/12 score= 87.5 steps=193 wall=1337.2s | p@1=False | w@4=False | bound1=0 | L0+=0 | lib(L0=0,L1=0)
+
+================ [AW Task 2/10] 60d0b5b_1 (pending=['ours_v200']) ================
+  [ours_v200     ] won=True  att=14  /14 score=100.0 steps=305 wall=2369.4s | p@1=False | w@4=False | bound1=0 | L0+=1 | lib(L0=1,L1=0)
+
+================ [AW Task 3/10] 07b42fd_1 (pending=['ours_v200']) ================
+  [ours_v200     ] won=False att=None/13 score= 80.0 steps=162 wall=1073.8s | p@1=False | w@4=False | bound1=0 | L0+=2 | lib(L0=3,L1=0)
+
+================ [AW Task 4/10] 6104387_2 (pending=['ours_v200']) ================
+  [ours_v200     ] won=False att=None/15 score= 60.0 steps=399 wall=4205.2s | p@1=False | w@4=False | bound1=0 | L0+=1 | lib(L0=4,L1=0)
+
+================ [AW Task 5/10] e3d6c94_3 (pending=['ours_v200']) ================
+  [ours_v200     ] won=False att=None/15 score= 88.9 steps=238 wall=2335.3s | p@1=False | w@4=False | bound1=0 | L0+=1 | lib(L0=5,L1=0)
+
+================ [AW Task 6/10] 7d7fbf6_1 (pending=['ours_v200']) ================
