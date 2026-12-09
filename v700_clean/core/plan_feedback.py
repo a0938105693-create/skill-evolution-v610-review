@@ -264,7 +264,7 @@ def compile_task_with_feedback(
     records: List[FeedbackRoundRecord] = []
 
     for r_idx in range(1, max_rounds + 1):
-        if cur_compiled.is_executable():
+        if cur_compiled.is_executable() or cur_compiled.validation_report.status == PlanStatus.UNSUPPORTED_ENVIRONMENT:
             break
         failed_gates = [g for g, ok in cur_compiled.validation_report.gate_results.items() if not ok]
         ces = list(cur_compiled.validation_report.hard_errors)

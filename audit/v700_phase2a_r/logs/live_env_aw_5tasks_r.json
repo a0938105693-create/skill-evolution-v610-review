@@ -1,0 +1,365 @@
+{
+  "env": "appworld",
+  "python": "/media/jph/dddfd381-f301-4b03-8307-54916e94bc03/anaconda3/envs/appworld/bin/python",
+  "appworld_root": "/media/jph/dddfd381-f301-4b03-8307-54916e94bc03/下载/benchmarks/appworld",
+  "total_tasks": 5,
+  "plan_verified_count": 5,
+  "environment_grounded_count": 5,
+  "task_execution_success_count": 0,
+  "execution_scope_note": "API doc existence and app availability prove ENVIRONMENT_GROUNDED only, NOT TASK_EXECUTION_SUCCESS.",
+  "regression_302c169_3_plan_verified": true,
+  "regression_6104387_2_zero_truncation_plan_verified": false,
+  "zero_secret_leaks": true,
+  "records": [
+    {
+      "task_id": "302c169_3",
+      "instruction": "I am going on a vacation. Move my go-to-sleep phone alarm to 20 minutes later and disable the rest.",
+      "plan_status": "PLAN_VERIFIED",
+      "env_grounding_status": "ENVIRONMENT_GROUNDED",
+      "execution_status": "NOT_EXECUTED_PLAN_ONLY",
+      "task_execution_success": false,
+      "stage1_revisions": 0,
+      "stage2_batches": 1,
+      "stage2_revisions": 0,
+      "event_count": 2,
+      "dependency_count": 0,
+      "events_summary": [
+        {
+          "event_id": "E1",
+          "predicate": "shift",
+          "object": "go-to-sleep phone alarm",
+          "inputs": [
+            "env"
+          ],
+          "outputs": [
+            "shifted_alarm_state"
+          ]
+        },
+        {
+          "event_id": "E2",
+          "predicate": "disable",
+          "object": "rest of phone alarms",
+          "inputs": [
+            "env"
+          ],
+          "outputs": [
+            "disabled_alarms_state"
+          ]
+        }
+      ],
+      "mentioned_official_apps": [
+        "phone"
+      ],
+      "live_api_counts_per_app": {
+        "phone": 30
+      },
+      "all_referenced_apps_have_live_apis": true,
+      "gate_results": {
+        "T1_events_and_frames": true,
+        "T2_dag_acyclic": true,
+        "T3_parallel_groups_valid": true,
+        "T4_conditional_branches_valid": true,
+        "T5_io_contracts_complete": true,
+        "T6_completeness_and_final_goal": true,
+        "T7_env_affordance_grounded": true,
+        "T8_security_and_clean_args": true,
+        "T9_no_unverified_goal_substitution": true
+      },
+      "hard_errors": [],
+      "usage": {
+        "calls": 2,
+        "prompt_tokens": 2562,
+        "completion_tokens": 835,
+        "total_tokens": 3397,
+        "wall_sec": 0.0
+      },
+      "wall_sec": 12.515
+    },
+    {
+      "task_id": "60d0b5b_1",
+      "instruction": "The last Venmo payment request I sent to Robert was an accident and they approved it. Send them the money back.",
+      "plan_status": "PLAN_VERIFIED",
+      "env_grounding_status": "ENVIRONMENT_GROUNDED",
+      "execution_status": "NOT_EXECUTED_PLAN_ONLY",
+      "task_execution_success": false,
+      "stage1_revisions": 0,
+      "stage2_batches": 1,
+      "stage2_revisions": 0,
+      "event_count": 2,
+      "dependency_count": 1,
+      "events_summary": [
+        {
+          "event_id": "E1",
+          "predicate": "locate",
+          "object": "last payment to Robert",
+          "inputs": [
+            "env"
+          ],
+          "outputs": [
+            "last_payment_to_robert"
+          ]
+        },
+        {
+          "event_id": "E2",
+          "predicate": "refund",
+          "object": "Robert",
+          "inputs": [
+            "last_payment_to_robert"
+          ],
+          "outputs": [
+            "refund_to_robert"
+          ]
+        }
+      ],
+      "mentioned_official_apps": [
+        "venmo"
+      ],
+      "live_api_counts_per_app": {
+        "venmo": 54
+      },
+      "all_referenced_apps_have_live_apis": true,
+      "gate_results": {
+        "T1_events_and_frames": true,
+        "T2_dag_acyclic": true,
+        "T3_parallel_groups_valid": true,
+        "T4_conditional_branches_valid": true,
+        "T5_io_contracts_complete": true,
+        "T6_completeness_and_final_goal": true,
+        "T7_env_affordance_grounded": true,
+        "T8_security_and_clean_args": true,
+        "T9_no_unverified_goal_substitution": true
+      },
+      "hard_errors": [],
+      "usage": {
+        "calls": 2,
+        "prompt_tokens": 2462,
+        "completion_tokens": 740,
+        "total_tokens": 3202,
+        "wall_sec": 0.0
+      },
+      "wall_sec": 9.147
+    },
+    {
+      "task_id": "07b42fd_1",
+      "instruction": "Follow all the classical artists on Spotify that have at least 22 followers.",
+      "plan_status": "PLAN_VERIFIED",
+      "env_grounding_status": "ENVIRONMENT_GROUNDED",
+      "execution_status": "NOT_EXECUTED_PLAN_ONLY",
+      "task_execution_success": false,
+      "stage1_revisions": 0,
+      "stage2_batches": 1,
+      "stage2_revisions": 0,
+      "event_count": 3,
+      "dependency_count": 2,
+      "events_summary": [
+        {
+          "event_id": "E1",
+          "predicate": "query",
+          "object": "classical artists",
+          "inputs": [
+            "env"
+          ],
+          "outputs": [
+            "classical_artists_list"
+          ]
+        },
+        {
+          "event_id": "E2",
+          "predicate": "filter",
+          "object": "classical artists",
+          "inputs": [
+            "classical_artists_list"
+          ],
+          "outputs": [
+            "qualified_artists_list"
+          ]
+        },
+        {
+          "event_id": "E3",
+          "predicate": "follow",
+          "object": "filtered artists",
+          "inputs": [
+            "qualified_artists_list"
+          ],
+          "outputs": [
+            "followed_artists_log"
+          ]
+        }
+      ],
+      "mentioned_official_apps": [
+        "spotify",
+        "supervisor"
+      ],
+      "live_api_counts_per_app": {
+        "spotify": 91,
+        "supervisor": 6
+      },
+      "all_referenced_apps_have_live_apis": true,
+      "gate_results": {
+        "T1_events_and_frames": true,
+        "T2_dag_acyclic": true,
+        "T3_parallel_groups_valid": true,
+        "T4_conditional_branches_valid": true,
+        "T5_io_contracts_complete": true,
+        "T6_completeness_and_final_goal": true,
+        "T7_env_affordance_grounded": true,
+        "T8_security_and_clean_args": true,
+        "T9_no_unverified_goal_substitution": true
+      },
+      "hard_errors": [],
+      "usage": {
+        "calls": 2,
+        "prompt_tokens": 2561,
+        "completion_tokens": 1084,
+        "total_tokens": 3645,
+        "wall_sec": 0.0
+      },
+      "wall_sec": 11.728
+    },
+    {
+      "task_id": "6104387_2",
+      "instruction": "Export a unique list of all the songs in my song and album library and all playlists in my Spotify account into \"~/backups/spotify_library.csv\" file in my file system. The file should have headers, \"Title\" and \"Artists\" and artists should be separated by \"|\". Terminate my account after this backup is complete.",
+      "plan_status": "PLAN_VERIFIED",
+      "env_grounding_status": "ENVIRONMENT_GROUNDED",
+      "execution_status": "NOT_EXECUTED_PLAN_ONLY",
+      "task_execution_success": false,
+      "stage1_revisions": 0,
+      "stage2_batches": 1,
+      "stage2_revisions": 1,
+      "event_count": 3,
+      "dependency_count": 2,
+      "events_summary": [
+        {
+          "event_id": "E1",
+          "predicate": "export",
+          "object": "spotify_library.csv",
+          "inputs": [
+            "spotify"
+          ],
+          "outputs": [
+            "spotify_library.csv"
+          ]
+        },
+        {
+          "event_id": "E2",
+          "predicate": "format",
+          "object": "spotify_library.csv",
+          "inputs": [
+            "spotify_library.csv"
+          ],
+          "outputs": [
+            "spotify_library.csv"
+          ]
+        },
+        {
+          "event_id": "E3",
+          "predicate": "deactivate",
+          "object": "spotify",
+          "inputs": [
+            "spotify_library.csv"
+          ],
+          "outputs": [
+            "spotify_account_terminated"
+          ]
+        }
+      ],
+      "mentioned_official_apps": [
+        "file_system",
+        "spotify",
+        "supervisor"
+      ],
+      "live_api_counts_per_app": {
+        "file_system": 26,
+        "spotify": 91,
+        "supervisor": 6
+      },
+      "all_referenced_apps_have_live_apis": true,
+      "gate_results": {
+        "T1_events_and_frames": true,
+        "T2_dag_acyclic": true,
+        "T3_parallel_groups_valid": true,
+        "T4_conditional_branches_valid": true,
+        "T5_io_contracts_complete": true,
+        "T6_completeness_and_final_goal": true,
+        "T7_env_affordance_grounded": true,
+        "T8_security_and_clean_args": true,
+        "T9_no_unverified_goal_substitution": true
+      },
+      "hard_errors": [],
+      "usage": {
+        "calls": 3,
+        "prompt_tokens": 4573,
+        "completion_tokens": 2450,
+        "total_tokens": 7023,
+        "wall_sec": 0.0
+      },
+      "wall_sec": 27.059
+    },
+    {
+      "task_id": "e3d6c94_3",
+      "instruction": "Add all spotify-recommended R&B songs released in this year to a new \"R&B Recommendation\" playlist.",
+      "plan_status": "PLAN_VERIFIED",
+      "env_grounding_status": "ENVIRONMENT_GROUNDED",
+      "execution_status": "NOT_EXECUTED_PLAN_ONLY",
+      "task_execution_success": false,
+      "stage1_revisions": 0,
+      "stage2_batches": 1,
+      "stage2_revisions": 0,
+      "event_count": 2,
+      "dependency_count": 1,
+      "events_summary": [
+        {
+          "event_id": "E1",
+          "predicate": "create",
+          "object": "R&B Recommendation playlist",
+          "inputs": [
+            "env"
+          ],
+          "outputs": [
+            "rnb_playlist_id"
+          ]
+        },
+        {
+          "event_id": "E2",
+          "predicate": "add",
+          "object": "spotify-recommended R&B songs released in this year",
+          "inputs": [
+            "rnb_playlist_id"
+          ],
+          "outputs": [
+            "rnb_playlist_with_songs"
+          ]
+        }
+      ],
+      "mentioned_official_apps": [
+        "spotify",
+        "supervisor"
+      ],
+      "live_api_counts_per_app": {
+        "spotify": 91,
+        "supervisor": 6
+      },
+      "all_referenced_apps_have_live_apis": true,
+      "gate_results": {
+        "T1_events_and_frames": true,
+        "T2_dag_acyclic": true,
+        "T3_parallel_groups_valid": true,
+        "T4_conditional_branches_valid": true,
+        "T5_io_contracts_complete": true,
+        "T6_completeness_and_final_goal": true,
+        "T7_env_affordance_grounded": true,
+        "T8_security_and_clean_args": true,
+        "T9_no_unverified_goal_substitution": true
+      },
+      "hard_errors": [],
+      "usage": {
+        "calls": 2,
+        "prompt_tokens": 2574,
+        "completion_tokens": 904,
+        "total_tokens": 3478,
+        "wall_sec": 0.0
+      },
+      "wall_sec": 10.811
+    }
+  ]
+}

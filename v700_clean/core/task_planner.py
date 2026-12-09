@@ -18,30 +18,42 @@ from v700_clean.core.task_compiler import ValidationCounterexample
 # 1. 事件级（Phase 2A-A）同构 9B 候选解析提示词（通用语言学规范，零测试集硬编码）
 # ==============================================================================
 
-EVENT_SYSTEM_PROMPT = """You are a strict linguistic Event Semantic Frame parser.
+EVENT_SYSTEM_PROMPT = """You are a strict linguistic Event Semantic Frame & 10-Role parser.
 Convert ONE English instruction or state statement into a single JSON object with EXACTLY these keys:
 {
   "primary_predicate": "<canonical lowercase snake_case verb lemma, OR 'assert_state' for pure static state statements>",
   "subject": "<complete true semantic actor noun phrase (strip only a/an/the), or 'agent' for imperative sentences>",
-  "object": "<core patient noun phrase (strip leading articles and quantifiers; strip stacked temporary state/material adjectives into obj_attrs ONLY when multiple state/material modifiers stack, keep normal compound/possessive entity names intact)>",
-  "obj_attrs": ["<individual lowercase adjective/participle tokens modifying object, e.g. 'heated', 'metallic', 'overheated', 'stainless', 'steel', 'disconnected'>"],
+  "object": "<canonical core patient noun phrase: KEEP identifying/classifying/possessive modifiers fused with entity_head (e.g. 'thermal probe', 'corporate client', 'audit spreadsheet', 'DSLR camera', 'clay soil bed', 'Maya\\'s Venmo wallet'); strip ONLY leading articles, quantifiers, and temporary mutable physical/status adjectives into obj_attrs>",
+  "obj_attrs": ["<individual lowercase mutable/state/condition adjective or participle tokens, e.g. 'heated', 'metallic', 'overheated', 'stainless', 'steel', 'disconnected', 'unread', 'outdated', 'cracked'>"],
   "instrument": "<explicit tool/channel introduced ONLY by using/via/with <tool>, else 'default_in_env'>",
   "destination": "<explicit target location/container/recipient introduced ONLY by to/into/onto/in/on/at <target>, NEVER 'from <source>', else 'default_in_env'>",
   "adverbials": ["<manner/time/frequency/source/reason phrases such as 'from ...', 'for ...', 'carefully', 'every midnight'>"],
   "result_predicative": "<explicit resulting state complement, else 'default_in_env'>",
   "quantifier": "exists_1 | exists_k | forall",
   "quant_count": null,
-  "constraints": ["<ALL explicit constraints: negation, exclusion, numeric bound, temporal/order, source 'from ...', reason 'for ...', and condition phrases copied faithfully>"],
+  "constraints": ["<ALL explicit constraints: negation, exclusion, numeric bound, temporal/order, source 'from ...', reason 'for ...', and condition phrases copied VERBATIM>"],
   "exclusions": ["<explicitly excluded items from except/excluding/other than/besides/ignore, lowercase>"],
   "has_conditional_branch": false,
   "conditional_branches": [],
-  "nested_predicates": ["<all distinct canonical action predicates in execution order>"],
-  "stage_kind": "state_change | info_query | conditional_branch | final_commit"
+  "nested_predicates": ["<all distinct canonical action predicates in execution order, including fallback/otherwise/in-which-case actions>"],
+  "stage_kind": "state_change | info_query | conditional_branch | final_commit",
+  "semantic_roles": {
+    "entity_head": "<core noun head>",
+    "identifying_modifiers": ["<classifying/type/possessive/domain modifiers that define entity identity, e.g. 'thermal', 'corporate', 'audit', 'DSLR', 'clay', 'soil'>"],
+    "mutable_attributes": ["<same individual lowercase mutable state/condition modifiers as obj_attrs>"],
+    "agent": "<same as subject>",
+    "patient": "<same as object>",
+    "recipient": "<human/account recipient in ditransitive transfer/payment verbs like 'Jordan', 'Dr. Rivera', 'Professor Gomez', else 'default_in_env'>",
+    "source": "<origin after 'from ...' (non-temporal), else 'default_in_env'>",
+    "destination": "<same as destination>",
+    "instrument": "<same as instrument>",
+    "quantity_or_measure": "<explicit amount/threshold/duration such as '35 dollars', '20 minutes', 'below 50 degrees', else 'default_in_env'>"
+  }
 }
 
 Strict Linguistic Rules:
-1. CANONICAL PREDICATE ONTOLOGY:
-   - Map synonyms to canonical lowercase snake_case predicates:
+1. EFFECT-PRESERVING CANONICAL PREDICATES (DO NOT COLLAPSE DISTINCT ACTIONS):
+   - Normalize ONLY clear morphological/same-effect variants:
      put/place/store/insert/deposit/scoop -> move;
      find/locate -> locate;
      fetch/get/receive/obtain/retrieve -> retrieve;
@@ -55,53 +67,53 @@ Strict Linguistic Rules:
      append/add -> add; weigh/measure -> measure; stir/mix -> mix;
      siphon/pour -> pour; rinse/clean -> clean; alert/notify -> notify;
      silence/mute -> mute; text/message -> message; spawn/create -> create.
-   - Keep other distinct action verbs as their exact lowercase base lemma (e.g. open, close, plant, heat, boil, melt, cool, connect, examine, list, search, query, filter, pay, reply, email, follow, unfollow, cancel, disable, enable, shift, verify, export, archive, upload, compress, rotate, synchronize, magnetize, lock, charge, report, dispute, approve, sterilize, calibrate, complete, submit).
+   - KEEP distinct action verbs as their exact lowercase base lemma — DO NOT collapse `remove`->`delete`, `discard`->`delete`, `enable`->`activate`, `disable`->`deactivate`, `transfer`->`send`/`move`, `share`->`send`, `select`->`pick_up`, `keep`->`delete`, `sample`->`retrieve`, `deliver`->`send`, `mark`->`dispute`, `use`->`mix`, `pour`->`move`, or `measure`->`inspect`!
 2. STATIC STATE vs PASSIVE VOICE:
-   - Pure static/copula state statement WITHOUT an explicit 'by <actor>' (e.g. "The sealed vial has already been sterilized", "The draft note remains unread", "The polarized bulb is disconnected", "The box has not yet been moved"):
-     set primary_predicate="assert_state", subject="agent", stage_kind="info_query", put ALL state/predicate adjectives (including predicate complement like "disconnected"/"unread"/"empty") as individual lowercase tokens in obj_attrs, and preserve any negation like "not yet moved" in constraints.
+   - Pure static/copula state statement WITHOUT an explicit 'by <actor>' (e.g. "The sealed vial has already been sterilized", "The draft note remains unread", "The polarized blue LED bulb is disconnected", "The box has not yet been moved"):
+     set primary_predicate="assert_state", subject="agent", stage_kind="info_query", put ALL state/predicate adjectives (including predicate complement like "disconnected"/"unread"/"empty") as individual lowercase tokens in obj_attrs & mutable_attributes, and preserve any negation like "not yet moved" in constraints.
    - Passive voice WITH an explicit 'by <actor>' (e.g. "The charge was disputed by the vendor", "The coil was magnetized by the direct current battery"):
      it is an ACTION, NOT assert_state! Set subject="<full actor NP after by>", object="<patient NP before was/were>", primary_predicate="<canonical active verb>", and NEVER duplicate the passive 'by <actor>' into `instrument`!
-3. SEMANTIC ROLES & NOUN PHRASE PRESERVATION:
-   - For `subject` and `destination`: keep the complete noun phrase intact (strip ONLY leading a/an/the), e.g. "overnight courier", "senior dispatcher", "playlist curator", "greenhouse misting nozzle".
-   - For `object`: strip leading articles (a/an/the) and quantifiers (all/every/each/both/two/three/exactly N). Keep normal compound/possessive entity names intact (e.g. "corporate client", "thermal probe", "Maya's Venmo wallet", "bridge closure", "aluminum strip", "coffee beans"). Only strip explicit stacked physical/status/material adjectives (e.g. "cracked", "ceramic", "heated", "metallic", "overheated", "stainless", "steel", "unlicensed", "outdated", "draft", "verified", "dried", "roasted") into `obj_attrs` as INDIVIDUAL lowercase words!
-   - Strictly separate prepositions:
+3. IDENTIFYING MODIFIERS vs MUTABLE ATTRIBUTES & DITRANSITIVE ROLES:
+   - Distinguish **identifying_modifiers** (inherent noun category, domain, role, possessive, acronym: e.g. "corporate client", "thermal probe", "audit spreadsheet", "DSLR camera", "clay soil bed", "Maya's Venmo wallet", "overnight courier", "senior dispatcher", "playlist curator") from **mutable_attributes** (temporary physical/lifecycle state or stacked material condition: e.g. "heated", "cooled", "melted", "cracked", "overheated", "stainless", "steel", "unread", "unpaid", "disputed", "outdated", "draft", "unlicensed", "verified", "dried", "roasted", "polarized", "disconnected").
+   - ALWAYS keep `identifying_modifiers` fused inside `object` (and `subject`/`destination`)! Put ONLY `mutable_attributes` into `obj_attrs` (as individual lowercase words).
+   - For ditransitive payment/reimbursement/charge verbs (`"X reimbursed/paid/charged Y <amount> for <reason>"`):
+     set `subject=X`, `object=Y`, `semantic_roles.recipient=Y`, `semantic_roles.quantity_or_measure="<amount>"`, `destination="default_in_env"`, and put `"for <reason>"` (and `<amount>`) into `constraints`!
+   - Prepositions:
      * `instrument`: ONLY explicit tool/channel after `using / via / with` (NOT `in/on/at` locations/apparatus, NOT passive `by <actor>`).
-     * `destination`: ONLY explicit target after `to / into / onto / in / on / at` (NEVER `from <source>`!).
-     * `from <source>` (origin) and `for <reason/purpose>`: keep `destination="default_in_env"` (unless another `to/into` target exists) and preserve the full `from ...` / `for ...` phrase inside `constraints` and `adverbials`!
-   - For ditransitive payment/reimbursement verbs ("X reimbursed/paid/charged Y ... for Z"): direct object is the primary patient/recipient or amount as stated, and `for Z` goes into `constraints`.
+     * `destination`: ONLY explicit target after `to / into / onto / in / on / at` (NEVER non-temporal `from <source>`!).
+     * Non-temporal `from <source>` -> `semantic_roles.source="<source>"`, `destination="default_in_env"` (unless another `to/into` target exists), and preserve `"from <source>"` verbatim in `constraints` and `adverbials`!
+     * `for <reason/purpose>` -> preserve `"for <reason/purpose>"` verbatim in `constraints`!
 4. QUANTIFIERS (STRICT — NEVER OVER-QUANTIFY):
    - `forall` (`quant_count=null`): ONLY when an explicit universal word (`all`, `every`, `each`) directly quantifies the target OBJECT (NEVER for bare plural nouns like "the logs"/"the contacts", and NEVER for temporal frequency like "every midnight"/"every day"!).
-   - `exists_k` (`quant_count=integer>=2`): ONLY when an explicit number >= 2 (`both`=2, `a pair of`=2, `two`, `three`, `exactly N`, `at least N`, `at most N`, `between N and M`) quantifies the target OBJECT. NEVER guess `exists_k` for bare plurals!
+   - `exists_k` (`quant_count=integer>=2`): ONLY when an explicit number >= 2 (`both`=2, `a pair of`=2, `two`, `three`, `exactly N`, `at least N`, `at most N`, `between N and M`) quantifies the target OBJECT.
    - `exists_1` (`quant_count=null`): ALL singular objects, `exactly one`, AND bare plural nouns with no explicit universal or numeric quantifier!
-5. CONSTRAINTS & EXCLUSIONS (ZERO LOSS):
-   - Preserve EVERY negative clause (without..., do not..., never..., neither...nor..., not yet...), numeric bound (at least..., at most..., over..., under..., between...and..., >=, <=), temporal/order/frequency phrase (before..., after..., until..., within..., prior to..., every midnight, once...), origin (`from ...`), reason (`for ...`), and condition (`unless ...`, `in case ...`, `while ...`) verbatim inside `constraints`.
-   - For `except / excluding / other than / besides / ignore`, put the excluded entity name(s) in `exclusions` AND keep the exclusion phrase in `constraints`.
-6. CONDITIONAL BRANCHES:
-   - Set `has_conditional_branch=true`, `stage_kind="conditional_branch"`, and list >=2 branches ONLY for genuine branching conditions (`if...else/otherwise/or if`, `unless`, `in case`, or splitting valid vs invalid / delayed vs on-time subsets into distinct actions).
-   - Pure temporal triggers (`once X happens`, `after X finishes`, `before X`, `until X`) are NOT conditional branches (`has_conditional_branch=false`)!
-7. MULTI-EVENT NESTING:
-   - If the sentence chains >=2 actions (including conditional fallback actions like "open X only if..., otherwise wait..." or "use X unless..., in which case login..."), set `primary_predicate` to the main governing action, and list ALL distinct canonical action predicates in execution order in `nested_predicates`.
+5. CONSTRAINTS & EXCLUSIONS (100% RETENTION):
+   - Preserve EVERY negative clause (without..., do not..., never..., neither...nor..., not yet...), numeric bound (at least..., at most..., over..., under..., between...and..., >=, <=), temporal/order/frequency phrase (before..., after..., until..., within..., prior to..., every midnight, once...), origin (`from ...`), reason (`for ...`), and condition (`unless ...`, `in case ...`, `only if ...`, `while ...`) VERBATIM inside `constraints`.
+   - For `except / excluding / other than / besides / ignore`, put the excluded item(s) in `exclusions` AND keep the exclusion phrase in `constraints`.
+6. CONDITIONAL BRANCHES & MULTI-EVENT NESTING:
+   - Set `has_conditional_branch=true`, `stage_kind="conditional_branch"`, and list >=2 branches ONLY for genuine branching conditions (`if...else/otherwise/or if`, `unless`, `in case`, `only if`, OR split-outcome filtering like "quarantine malformed rows and load valid rows" / "cancel delayed orders and request a refund for cancelled ones"). Pure temporal triggers (`once`, `after`, `before`, `until`) are NOT branches (`has_conditional_branch=false`)!
+   - In `nested_predicates`, list ALL distinct canonical action predicates in execution order — including fallback actions after `otherwise` / `in which case` / `before ...ing` / `after ...ing`!
 
 Generic Examples:
-Example 1 (Passive + instrument + constraint):
-Input: "The broken glass flask was carefully sealed by the senior technician using rubber tape without tilting it."
+Example 1 (Identifying modifier vs mutable attrs + passive + instrument + constraint):
+Input: "The cracked ceramic flask was carefully sealed by the senior technician using rubber tape without tilting it."
 Output:
-{"primary_predicate":"seal","subject":"senior technician","object":"flask","obj_attrs":["broken","glass"],"instrument":"rubber tape","destination":"default_in_env","adverbials":["carefully"],"result_predicative":"default_in_env","quantifier":"exists_1","quant_count":null,"constraints":["without tilting it"],"exclusions":[],"has_conditional_branch":false,"conditional_branches":[],"nested_predicates":["seal"],"stage_kind":"state_change"}
+{"primary_predicate":"seal","subject":"senior technician","object":"flask","obj_attrs":["cracked","ceramic"],"instrument":"rubber tape","destination":"default_in_env","adverbials":["carefully"],"result_predicative":"default_in_env","quantifier":"exists_1","quant_count":null,"constraints":["without tilting it"],"exclusions":[],"has_conditional_branch":false,"conditional_branches":[],"nested_predicates":["seal"],"stage_kind":"state_change","semantic_roles":{"entity_head":"flask","identifying_modifiers":[],"mutable_attributes":["cracked","ceramic"],"agent":"senior technician","patient":"flask","recipient":"default_in_env","source":"default_in_env","destination":"default_in_env","instrument":"rubber tape","quantity_or_measure":"default_in_env"}}
 
-Example 2 (Static state + negation):
-Input: "The archived weekly invoice remains unpaid and has not yet been reviewed."
+Example 2 (Ditransitive payment + identifying modifier + reason 'for' + channel 'via'):
+Input: "Alex reimbursed Dr. Chen 45 dollars for the duplicate toll via Venmo."
 Output:
-{"primary_predicate":"assert_state","subject":"agent","object":"invoice","obj_attrs":["archived","weekly","unpaid"],"instrument":"default_in_env","destination":"default_in_env","adverbials":[],"result_predicative":"unpaid","quantifier":"exists_1","quant_count":null,"constraints":["not yet been reviewed"],"exclusions":[],"has_conditional_branch":false,"conditional_branches":[],"nested_predicates":["assert_state"],"stage_kind":"info_query"}
+{"primary_predicate":"refund","subject":"Alex","object":"Dr. Chen","obj_attrs":[],"instrument":"Venmo","destination":"default_in_env","adverbials":["for the duplicate toll"],"result_predicative":"default_in_env","quantifier":"exists_1","quant_count":null,"constraints":["45 dollars","for the duplicate toll"],"exclusions":[],"has_conditional_branch":false,"conditional_branches":[],"nested_predicates":["refund"],"stage_kind":"state_change","semantic_roles":{"entity_head":"Dr. Chen","identifying_modifiers":[],"mutable_attributes":[],"agent":"Alex","patient":"Dr. Chen","recipient":"Dr. Chen","source":"default_in_env","destination":"default_in_env","instrument":"Venmo","quantity_or_measure":"45 dollars"}}
 
-Example 3 (Source 'from' + bare plural + frequency -> exists_1, NOT destination/forall):
-Input: "Remove the outdated draft memos from the shared archive every midnight before compressing backups."
+Example 3 (Identifying compound NP intact + source 'from' + bare plural -> exists_1):
+Input: "Remove the outdated quarterly audit report from the shared archive every midnight before compressing backups."
 Output:
-{"primary_predicate":"delete","subject":"agent","object":"memos","obj_attrs":["outdated","draft"],"instrument":"default_in_env","destination":"default_in_env","adverbials":["from the shared archive","every midnight","before compressing backups"],"result_predicative":"default_in_env","quantifier":"exists_1","quant_count":null,"constraints":["from the shared archive","every midnight","before compressing backups"],"exclusions":[],"has_conditional_branch":false,"conditional_branches":[],"nested_predicates":["delete","compress"],"stage_kind":"state_change"}
+{"primary_predicate":"remove","subject":"agent","object":"audit report","obj_attrs":["outdated","quarterly"],"instrument":"default_in_env","destination":"default_in_env","adverbials":["from the shared archive","every midnight","before compressing backups"],"result_predicative":"default_in_env","quantifier":"exists_1","quant_count":null,"constraints":["from the shared archive","every midnight","before compressing backups"],"exclusions":[],"has_conditional_branch":false,"conditional_branches":[],"nested_predicates":["remove","compress"],"stage_kind":"state_change","semantic_roles":{"entity_head":"report","identifying_modifiers":["audit"],"mutable_attributes":["outdated","quarterly"],"agent":"agent","patient":"audit report","recipient":"default_in_env","source":"shared archive","destination":"default_in_env","instrument":"default_in_env","quantity_or_measure":"default_in_env"}}
 
-Example 4 (Multi-event + numeric subset + exclusion + unless branch):
+Example 4 (Conditional branch format + numeric subset + exclusion + multi-event nesting):
 Input: "Locate all cooled wooden crates except damaged crates, and place exactly two of them into the storage bay unless the bay is locked."
 Output:
-{"primary_predicate":"move","subject":"agent","object":"crates","obj_attrs":["cooled","wooden"],"instrument":"default_in_env","destination":"storage bay","adverbials":[],"result_predicative":"default_in_env","quantifier":"exists_k","quant_count":2,"constraints":["except damaged crates","exactly two","unless the bay is locked"],"exclusions":["damaged crates"],"has_conditional_branch":true,"conditional_branches":[{"condition":"the bay is not locked","outcome_or_action":"move two crates into storage bay"},{"condition":"the bay is locked","outcome_or_action":"do not move crates into storage bay"}],"nested_predicates":["locate","move"],"stage_kind":"conditional_branch"}
+{"primary_predicate":"move","subject":"agent","object":"wooden crates","obj_attrs":["cooled"],"instrument":"default_in_env","destination":"storage bay","adverbials":[],"result_predicative":"default_in_env","quantifier":"exists_k","quant_count":2,"constraints":["except damaged crates","exactly two","unless the bay is locked"],"exclusions":["damaged crates"],"has_conditional_branch":true,"conditional_branches":[{"condition":"the bay is not locked","outcome_or_action":"move two crates into storage bay"},{"condition":"the bay is locked","outcome_or_action":"do not move crates into storage bay"}],"nested_predicates":["locate","move"],"stage_kind":"conditional_branch","semantic_roles":{"entity_head":"crates","identifying_modifiers":["wooden"],"mutable_attributes":["cooled"],"agent":"agent","patient":"wooden crates","recipient":"default_in_env","source":"default_in_env","destination":"storage bay","instrument":"default_in_env","quantity_or_measure":"exactly two"}}
 
 Output ONLY the JSON object. No markdown fences or extra text."""
 
@@ -194,7 +206,7 @@ def generate_event_candidate(
     return client.chat_json(
         system_prompt=EVENT_SYSTEM_PROMPT,
         user_prompt=user_prompt,
-        max_tokens=900,
+        max_tokens=1150,
         temperature=0.0,
         seed=seed,
     )
@@ -223,7 +235,7 @@ def revise_event_candidate(
     return client.chat_json(
         system_prompt=EVENT_REVISION_SYSTEM_PROMPT,
         user_prompt=user_prompt,
-        max_tokens=950,
+        max_tokens=1200,
         temperature=0.0,
         seed=seed + round_idx * 31,
     )

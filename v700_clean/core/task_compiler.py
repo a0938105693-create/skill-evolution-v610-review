@@ -1,16 +1,22 @@
-"""Phase 2A Module B & D: 强制 12 要素任务结构契约与单/嵌套事件确定性校验编译器。
+"""Phase 2A & 2A-R Module B & D: 强制 12 要素任务结构契约、三态状态机与单/嵌套事件确定性校验编译器。
 
-复用 Phase 1 确定性内核（`event_semantics.py`, `security.py`）：
-1. 定义完整的 12 要素任务输出结构（`CompiledTaskStructure`）与 `PlanStatus` (`PLAN_VERIFIED` / `PLAN_UNVERIFIED`)；
-2. 实现单/嵌套复杂事件的确定性编译与 7 项硬门禁校验（`compile_and_verify_event_candidate`）：
-   - Gate E1: `EventSemanticFrame` Schema 完整性与凭据检测
-   - Gate E2: 被动语态与主宾角色一致性（拦截 `"was <v-ed> by <agent>"` 把受事错判为主语或误判为 `assert_state`）
-   - Gate E3: 量词与具体数量一致性（`all/every/each -> forall`、`exactly/at least/at most N / both / pair -> exists_k`）
-   - Gate E4: 关键约束与排斥条件保留（检测原句显式 `except/excluding/without/do not/unless/before/after/at least/at most/between/neither...nor` 是否在候选中遗漏）
-   - Gate E5: 条件分支一致性（原句含 `if...else/otherwise`, `unless`, `in case` 时必须有 `>=2` 分支且 `stage_kind=conditional_branch`）
-   - Gate E6: 多事件嵌套完备性（原句含多动作串联时 `nested_predicates` 不得坍缩为单谓词）
-   - Gate E7: 禁止运行期未验证占位符入参（Requirement 5）
-3. 所有错误均以结构化 `ValidationCounterexample` 输出，供 Module C (`plan_feedback.py`) 执行有据定点修订。
+Phase 2A-R 升级清单：
+1. **三态分离状态机（R3）**：显式区分
+   - `PlanStatus` (`PLAN_VERIFIED` | `PLAN_UNVERIFIED` | `UNSUPPORTED_ENVIRONMENT`)
+   - `EnvGroundingStatus` (`ENVIRONMENT_GROUNDED` | `UNSUPPORTED_ENVIRONMENT` | `UNKNOWN`)
+   - `ExecutionStatus` (`TASK_EXECUTION_SUCCESS` | `NOT_EXECUTED_PLAN_ONLY` | `TASK_EXECUTION_FAILED` | `BLOCKED_UNVERIFIED`)
+2. **十要素细粒度事件语义角色集成（R2）**：接入 `StructuredEventRoles`（核心实体头、限定性修饰、可变属性、施事、受事、接收者、来源、目标、工具、数量/度量），同时保留原始词面结构不删减；
+3. **带语义条件的动词规范化**：调用 `semantic_roles.canonicalize_verb_minimal`，禁止无条件合并不同状态效果的动作；
+4. **事件级 9 项确定性硬门禁（`E1–E9`）**：
+   - `E1` Schema 完整性与凭据检测
+   - `E2` 被动语态与介词角色一致性（精准区分 `from` 来源 vs 时间起点 vs 目的地）
+   - `E3` 双向强量词一致性（防漏检 + 防无据过泛化）
+   - `E4` 显式否定/排斥/数值/时序硬约束零丢失
+   - `E5` 条件分支一致性（覆盖 `if/else/otherwise/unless/in case` 与显式正负分流操作）
+   - `E6` 多事件串联/嵌套完备性（含 `otherwise V2` / `in which case V2` / `before/after V-ing`）
+   - `E7` 禁止运行期占位符入参
+   - `E8` 来源（`from`）/原因（`for`）/截止（`until`）约束保留校验
+   - `E9` 限定修饰与可变状态属性角色一致性校验
 """
 from __future__ import annotations
 
@@ -36,11 +42,30 @@ from v700_clean.core.event_semantics import (
     norm_token,
 )
 from v700_clean.core.security import detect_secrets
+from v700_clean.core.semantic_roles import (
+    StructuredEventRoles,
+    canonicalize_verb_minimal,
+    classify_premodifier_token,
+)
 
 
 class PlanStatus(str, Enum):
     PLAN_VERIFIED = "PLAN_VERIFIED"
     PLAN_UNVERIFIED = "PLAN_UNVERIFIED"
+    UNSUPPORTED_ENVIRONMENT = "UNSUPPORTED_ENVIRONMENT"
+
+
+class EnvGroundingStatus(str, Enum):
+    ENVIRONMENT_GROUNDED = "ENVIRONMENT_GROUNDED"
+    UNSUPPORTED_ENVIRONMENT = "UNSUPPORTED_ENVIRONMENT"
+    UNKNOWN = "UNKNOWN"
+
+
+class ExecutionStatus(str, Enum):
+    TASK_EXECUTION_SUCCESS = "TASK_EXECUTION_SUCCESS"
+    NOT_EXECUTED_PLAN_ONLY = "NOT_EXECUTED_PLAN_ONLY"
+    TASK_EXECUTION_FAILED = "TASK_EXECUTION_FAILED"
+    BLOCKED_UNVERIFIED = "BLOCKED_UNVERIFIED"
 
 
 @dataclass
@@ -68,11 +93,15 @@ class ValidationReport:
     hard_errors: List[ValidationCounterexample] = field(default_factory=list)
     warnings: List[str] = field(default_factory=list)
     gate_results: Dict[str, bool] = field(default_factory=dict)
+    env_grounding_status: EnvGroundingStatus = EnvGroundingStatus.UNKNOWN
+    execution_status: ExecutionStatus = ExecutionStatus.NOT_EXECUTED_PLAN_ONLY
 
     def to_dict(self) -> Dict[str, Any]:
         return {
             "status": self.status.value,
             "passed": self.passed,
+            "env_grounding_status": self.env_grounding_status.value,
+            "execution_status": self.execution_status.value,
             "hard_errors": [e.to_dict() for e in self.hard_errors],
             "warnings": list(self.warnings),
             "gate_results": dict(self.gate_results),
@@ -80,7 +109,7 @@ class ValidationReport:
 
 
 # ==============================================================================
-# 1. 强制 12 要素任务结构契约 (Section 四)
+# 1. 强制 12 要素任务结构契约（含三态分离与 R_i -> E_j 可追溯证据）
 # ==============================================================================
 
 @dataclass
@@ -89,7 +118,9 @@ class TaskContract:
     env_domain: str
     instruction: str
     status: PlanStatus = PlanStatus.PLAN_UNVERIFIED
-    schema_version: str = "v700-phase2a-1.0"
+    env_grounding_status: EnvGroundingStatus = EnvGroundingStatus.UNKNOWN
+    execution_status: ExecutionStatus = ExecutionStatus.NOT_EXECUTED_PLAN_ONLY
+    schema_version: str = "v700-phase2ar-2.0"
 
     def to_dict(self) -> Dict[str, Any]:
         return {
@@ -97,6 +128,8 @@ class TaskContract:
             "env_domain": self.env_domain,
             "instruction": self.instruction,
             "status": self.status.value,
+            "env_grounding_status": self.env_grounding_status.value,
+            "execution_status": self.execution_status.value,
             "schema_version": self.schema_version,
         }
 
@@ -125,6 +158,8 @@ class TaskEventNode:
     precondition: str
     postcondition: str
     intermediate_state: str
+    structured_roles: StructuredEventRoles = field(default_factory=StructuredEventRoles)
+    covers_req_ids: List[str] = field(default_factory=list)
 
     def to_dict(self) -> Dict[str, Any]:
         return {
@@ -132,6 +167,8 @@ class TaskEventNode:
             "title": self.title,
             "critical": bool(self.critical),
             "frame": self.frame.to_dict(),
+            "structured_roles": self.structured_roles.to_dict(),
+            "covers_req_ids": list(self.covers_req_ids),
             "io_contract": self.io_contract.to_dict(),
             "precondition": self.precondition,
             "postcondition": self.postcondition,
@@ -174,22 +211,30 @@ class TaskConditionalBranch:
 @dataclass
 class CompletenessEvidence:
     clause_to_event_map: Dict[str, List[str]] = field(default_factory=dict)
+    requirements: List[Dict[str, Any]] = field(default_factory=list)
+    requirement_to_event_map: Dict[str, List[str]] = field(default_factory=dict)
     criteria_to_event_map: Dict[str, List[str]] = field(default_factory=dict)
+    criteria_evidence: Dict[str, Dict[str, Any]] = field(default_factory=dict)
     io_producer_map: Dict[str, str] = field(default_factory=dict)
     env_affordance_checks: List[str] = field(default_factory=list)
+    unsupported_env_conflicts: List[str] = field(default_factory=list)
 
     def to_dict(self) -> Dict[str, Any]:
         return {
             "clause_to_event_map": copy.deepcopy(self.clause_to_event_map),
+            "requirements": copy.deepcopy(self.requirements),
+            "requirement_to_event_map": copy.deepcopy(self.requirement_to_event_map),
             "criteria_to_event_map": copy.deepcopy(self.criteria_to_event_map),
+            "criteria_evidence": copy.deepcopy(self.criteria_evidence),
             "io_producer_map": dict(self.io_producer_map),
             "env_affordance_checks": list(self.env_affordance_checks),
+            "unsupported_env_conflicts": list(self.unsupported_env_conflicts),
         }
 
 
 @dataclass
 class CompiledTaskStructure:
-    """Section 四强制 12 要素完整任务结构输出。"""
+    """Section 四强制 12 要素完整任务结构输出（含三态分离与硬准入门禁）。"""
     task_contract: TaskContract
     event_list: List[TaskEventNode]
     dependencies: List[DependencyEdge]
@@ -201,10 +246,11 @@ class CompiledTaskStructure:
     validation_report: ValidationReport
 
     def is_executable(self) -> bool:
-        """Module D 硬门禁：仅 PLAN_VERIFIED 允许进入后续执行或技能生成。"""
+        """Module D 硬门禁：仅 PLAN_VERIFIED 且无环境冲突才允许进入后续执行或技能生成。"""
         return (
             self.task_contract.status == PlanStatus.PLAN_VERIFIED
             and self.validation_report.status == PlanStatus.PLAN_VERIFIED
+            and self.task_contract.env_grounding_status != EnvGroundingStatus.UNSUPPORTED_ENVIRONMENT
             and self.validation_report.passed is True
             and len(self.validation_report.hard_errors) == 0
         )
@@ -230,13 +276,14 @@ class CompiledTaskStructure:
 
 
 # ==============================================================================
-# 2. 单/嵌套复杂事件编译输出与 7 项确定性门禁 (Phase 2A-A)
+# 2. 单/嵌套复杂事件编译输出与 9 项确定性门禁 (Phase 2A-R R2)
 # ==============================================================================
 
 @dataclass
 class CompiledEventResult:
     status: PlanStatus
     frame: Optional[EventSemanticFrame]
+    structured_roles: StructuredEventRoles
     nested_predicates: List[str]
     constraints_extracted: List[str]
     exclusions_extracted: List[str]
@@ -246,6 +293,7 @@ class CompiledEventResult:
         return {
             "status": self.status.value,
             "frame": self.frame.to_dict() if self.frame is not None else None,
+            "structured_roles": self.structured_roles.to_dict(),
             "nested_predicates": list(self.nested_predicates),
             "constraints_extracted": list(self.constraints_extracted),
             "exclusions_extracted": list(self.exclusions_extracted),
@@ -253,13 +301,18 @@ class CompiledEventResult:
         }
 
 
-# 领域无关的确定性句法/逻辑证据线索（仅用于校验 LLM 候选是否漏掉显式结构，绝不硬编码单题答案）
+# 领域无关的确定性句法/逻辑证据线索（零测试集单题硬编码）
 _PASSIVE_BY_RE = re.compile(
     r"\b(?:was|were|is|are|been)\s+([a-z]+ed|[a-z]+en|sent|paid|made|built|found|held|sold|put|set|cut|left|kept|lost|read|run|won|bought|brought|caught|taught|drawn|grown|known|shown|thrown|worn)\s+by\s+([^,.;]+)",
     re.I,
 )
 _COND_TRIGGER_RE = re.compile(
-    r"\b(?:unless|otherwise|in\s+case|in\s+which\s+case|else)\b|\bif\b[^.]+?\b(?:then|,)\b[^.]+?\b(?:otherwise|else|if)\b",
+    r"\b(?:unless|otherwise|in\s+case|in\s+which\s+case|else)\b|\bif\b[^.]+?\b(?:then|,)\b[^.]+?\b(?:otherwise|else|if)\b|\bonly\s+if\b",
+    re.I,
+)
+# 正负双路径分流条件（如 "quarantine malformed rows, and load valid rows" / "cancel delayed orders ... refund cancelled"）
+_SPLIT_BRANCH_RE = re.compile(
+    r"\b(?:quarantine|reject|skip|cancel|comment\s+on)\s+[^,.;]{2,40}?\b(?:malformed|invalid|non-qualifying|delayed|failed|unpaid)\b[^.]{0,80}\b(?:load|merge|keep|refund|pay|promote)\b",
     re.I,
 )
 _EXCLUSION_CUE_RE = re.compile(
@@ -280,6 +333,19 @@ _NEG_OR_HARD_CONSTRAINT_PATTERNS: Tuple[Tuple[str, re.Pattern[str]], ...] = (
     ),
     ("temporal_bound", re.compile(r"\b(?:before|after|until|once|prior\s+to|within\s+\d+|every\s+midnight)\s+[a-z0-9_:\-'\s]{2,35}", re.I)),
 )
+# 来源短语（排除时间起点如 from Monday / from 2024 / from 9am）
+_TEMPORAL_FROM_RE = re.compile(
+    r"\bfrom\s+(?:the\s+)?(?:past\s+\d+|last\s+|next\s+|monday|tuesday|wednesday|thursday|friday|saturday|sunday|january|february|march|april|may|june|july|august|september|october|november|december|\d{1,4})\b",
+    re.I,
+)
+_ORIGIN_FROM_RE = re.compile(
+    r"\bfrom\s+(?:the\s+)?([a-zA-Z0-9_.'\-]+(?:\s+[a-zA-Z0-9_.'\-]+){0,3})(?=$|,|;|\s+(?:to|into|onto|until|before|after|using|via|with|without|unless|and)\b)",
+    re.I,
+)
+_REASON_FOR_RE = re.compile(
+    r"\bfor\s+(?:the\s+)?([a-zA-Z0-9_'\-]+\s+[a-zA-Z0-9_'\-]+(?:\s+[a-zA-Z0-9_'\-]+)?)(?=$|,|;|\s+(?:via|using|with|before|after|without|unless|and)\b)",
+    re.I,
+)
 _WORD_NUM = {
     "one": 1, "two": 2, "three": 3, "four": 4, "five": 5,
     "six": 6, "seven": 7, "eight": 8, "nine": 9, "ten": 10,
@@ -287,61 +353,13 @@ _WORD_NUM = {
 
 
 def _normalize_predicate_token(raw: str) -> str:
-    s = re.sub(r"[^a-z0-9_]+", "_", norm_token(raw)).strip("_")
-    # 对齐 Phase 1B (`semantic_parser.py` _VERB_LEMMA_MAP) 规范事件谓词本体（通用英语动词同义规约，零测试集硬编码）
-    aliases = {
-        "put": "move",
-        "place": "move",
-        "store": "move",
-        "insert": "move",
-        "deposit": "move",
-        "scoop": "move",
-        "find": "locate",
-        "fetch": "retrieve",
-        "get": "retrieve",
-        "receive": "retrieve",
-        "obtain": "retrieve",
-        "pick": "pick_up",
-        "grab": "pick_up",
-        "collect": "pick_up",
-        "gather": "pick_up",
-        "harvest": "pick_up",
-        "focus": "focus_on",
-        "log_in": "login",
-        "log_into": "login",
-        "sign_in": "login",
-        "log_out": "logout",
-        "sign_out": "logout",
-        "turn_off": "deactivate",
-        "switch_off": "deactivate",
-        "turn_on": "activate",
-        "switch_on": "activate",
-        "compute": "calculate",
-        "reimburse": "refund",
-        "forward": "send",
-        "transmit": "send",
-        "moisten": "water",
-        "saturate": "water",
-        "purge": "delete",
-        "erase": "delete",
-        "append": "add",
-        "check": "inspect",
-        "weigh": "measure",
-        "stir": "mix",
-        "siphon": "pour",
-        "rinse": "clean",
-        "alert": "notify",
-        "silence": "mute",
-        "text": "message",
-        "spawn": "create",
-    }
-    return aliases.get(s, s)
+    """委托 `semantic_roles.canonicalize_verb_minimal` 执行带效果约束的最小安全规约。"""
+    return canonicalize_verb_minimal(raw)
 
 
 def _detect_expected_quantifier_cues(text: str) -> Tuple[Optional[str], Optional[int], str]:
     """仅从强显式量词词法线索抽检明显量词矛盾（无强线索时返回 None 不误杀）。"""
     low = norm_token(text)
-    # 明确 exact/at least/at most/no more than/no fewer than/between N
     m_ex = re.search(
         r"\b(exactly|at\s+least|at\s+most|no\s+more\s+than|no\s+fewer\s+than)\s+(\d+|one|two|three|four|five|six|seven|eight|nine|ten)\b",
         low,
@@ -354,18 +372,15 @@ def _detect_expected_quantifier_cues(text: str) -> Tuple[Optional[str], Optional
         return "exists_k", nv, m_ex.group(0)
     m_bet = re.search(r"\bbetween\s+(\d+)\s+and\s+(\d+)\b", low)
     if m_bet:
-        # 仅当不是 follower_count / 数值属性区间时才作为对象量词提示
         pre_ctx = low[max(0, m_bet.start() - 25) : m_bet.start()]
         if not any(w in pre_ctx for w in ("follower", "temperature", "dollar", "score", "rating", "age", "year")):
             return "exists_k", int(m_bet.group(1)), m_bet.group(0)
     if re.search(r"\b(?:a\s+pair\s+of|both\s+[a-z])", low):
-        # 若句中同时含 "all" 或 "every" 不强制覆盖
         if not re.search(r"\b(?:all|every|each)\b", low):
             return "exists_k", 2, "both/pair"
     if re.search(r"\b(?:all|every|each)\s+(?:of\s+the\s+)?[a-z]", low) and not re.search(
         r"\b(?:exactly|at\s+least|at\s+most|no\s+more\s+than)\s+\d+", low
     ):
-        # 检查是否只是次级从句的 "all"（如 "in chronological order" 不会触发；若句首动词直带 all/every 则强信号）
         if re.search(r"^(?:[a-z]+\s+){0,3}(?:all|every|each)\b", low):
             return "forall", None, "leading universal quantifier"
     return None, None, ""
@@ -377,7 +392,7 @@ def compile_and_verify_event_candidate(
     candidate: Optional[Dict[str, Any]],
     provenance_task_id: Optional[str] = None,
 ) -> CompiledEventResult:
-    """Module B（事件级）：接收 9B 候选 JSON，运行 7 项确定性硬门禁，返回 `PLAN_VERIFIED` 或带反例的 `PLAN_UNVERIFIED`。"""
+    """Module B（事件级）：接收 9B 候选 JSON，运行 9 项确定性硬门禁（`E1–E9`），返回 `PLAN_VERIFIED` 或带反例的 `PLAN_UNVERIFIED`。"""
     errors: List[ValidationCounterexample] = []
     warnings: List[str] = []
     gates: Dict[str, bool] = {
@@ -388,6 +403,8 @@ def compile_and_verify_event_candidate(
         "E5_conditional_branch_consistency": True,
         "E6_multi_event_nesting_completeness": True,
         "E7_no_runtime_placeholder_args": True,
+        "E8_prepositional_and_source_retention": True,
+        "E9_modifier_role_consistency": True,
     }
 
     if not isinstance(candidate, dict):
@@ -403,16 +420,20 @@ def compile_and_verify_event_candidate(
         return CompiledEventResult(
             status=PlanStatus.PLAN_UNVERIFIED,
             frame=None,
+            structured_roles=StructuredEventRoles(),
             nested_predicates=[],
             constraints_extracted=[],
             exclusions_extracted=[],
             validation_report=ValidationReport(PlanStatus.PLAN_UNVERIFIED, False, errors, warnings, gates),
         )
 
+    # 提取细粒度十要素角色（R2）
+    sroles = StructuredEventRoles.from_candidate_dict(candidate)
+
     # ---- Gate E1: 必填字段与凭据检测 ----
     raw_pred = str(candidate.get("primary_predicate") or candidate.get("predicate") or "").strip()
-    raw_subj = str(candidate.get("subject") or "").strip()
-    raw_obj = str(candidate.get("object") or "").strip()
+    raw_subj = str(candidate.get("subject") or sroles.agent or "").strip()
+    raw_obj = str(candidate.get("object") or sroles.normalized_patient() or "").strip()
     if not raw_pred:
         errors.append(ValidationCounterexample("E1_schema_and_security", "primary_predicate", "Missing primary_predicate.", "", "Provide canonical core verb predicate."))
     if not raw_subj:
@@ -425,14 +446,23 @@ def compile_and_verify_event_candidate(
 
     pred = _normalize_predicate_token(raw_pred) if raw_pred else "unspecified"
     subj = raw_subj or "agent"
-    obj = raw_obj or "default_in_env"
-    obj_attrs = [str(x).strip() for x in (candidate.get("obj_attrs") or []) if str(x or "").strip() and norm_token(x) != "default_in_env"]
+    # 若 9B 填写了十要素 identifying_modifiers 但 object 只写了裸词头，用规范融合实体补全
+    obj = sroles.normalized_patient() if sroles.identifying_modifiers and len(norm_token(raw_obj).split()) == 1 else (raw_obj or "default_in_env")
+    obj_attrs = list(sroles.mutable_attributes) if sroles.mutable_attributes else [
+        str(x).strip().lower() for x in (candidate.get("obj_attrs") or []) if str(x or "").strip() and norm_token(x) != "default_in_env"
+    ]
     adverbials = [str(x).strip() for x in (candidate.get("adverbials") or []) if str(x or "").strip() and norm_token(x) != "default_in_env"]
-    tool = str(candidate.get("instrument") or candidate.get("instrument_or_tool") or "default_in_env").strip() or "default_in_env"
-    dest = str(candidate.get("destination") or candidate.get("target_or_destination") or "default_in_env").strip() or "default_in_env"
+    tool = str(candidate.get("instrument") or candidate.get("instrument_or_tool") or sroles.instrument or "default_in_env").strip() or "default_in_env"
+    dest = str(candidate.get("destination") or candidate.get("target_or_destination") or sroles.destination or "default_in_env").strip() or "default_in_env"
     res_pred = str(candidate.get("result_predicative") or "default_in_env").strip() or "default_in_env"
     constraints = [str(x).strip() for x in (candidate.get("constraints") or []) if str(x or "").strip() and norm_token(x) != "default_in_env"]
     exclusions = [str(x).strip() for x in (candidate.get("exclusions") or []) if str(x or "").strip() and norm_token(x) != "default_in_env"]
+
+    # 若十要素显式识别出了 source / quantity_or_measure 且尚未纳入 adverbials/constraints，保留到约束视角中（不篡改原槽）
+    if norm_token(sroles.source) not in ("", "default_in_env"):
+        src_phrase = sroles.source if norm_token(sroles.source).startswith("from ") else f"from {sroles.source}"
+        if norm_token(sroles.source) not in norm_token(" ".join(constraints + adverbials)):
+            adverbials.append(src_phrase)
 
     raw_q = str(candidate.get("quantifier") or "exists_1").strip().lower()
     if raw_q not in ("exists_1", "exists_k", "forall"):
@@ -454,7 +484,6 @@ def compile_and_verify_event_candidate(
         errors.append(ValidationCounterexample("E3_quantifier_consistency", "quant_count", f"exists_k requires integer quant_count >= 2, got {q_count!r}.", str(q_count), "Set quant_count to integer >= 2 or fix quantifier."))
         gates["E3_quantifier_consistency"] = False
     if q_enum != QuantifierKind.EXISTS_K and q_count is not None and q_count != 1:
-        # 自动拦截不一致：例如 quantifier="exists_1" 但 quant_count=3
         errors.append(ValidationCounterexample("E3_quantifier_consistency", "quantifier", f"quant_count={q_count} conflicts with quantifier={q_enum.value}.", f"{q_enum.value}:{q_count}", "Use quantifier='exists_k' for counts >= 2 or set quant_count=null."))
         gates["E3_quantifier_consistency"] = False
 
@@ -482,7 +511,7 @@ def compile_and_verify_event_candidate(
     else:
         skind = StageKind(raw_sk)
 
-    # ---- Gate E2: 被动语态与角色一致性校验 ----
+    # ---- Gate E2: 被动语态与介词角色一致性校验 ----
     m_pass = _PASSIVE_BY_RE.search(text)
     if m_pass:
         by_agent = norm_token(m_pass.group(2))
@@ -509,7 +538,6 @@ def compile_and_verify_event_candidate(
                     required_fix=f"Set subject to true actor '{m_pass.group(2).strip()}' and object to patient.",
                 )
             )
-        # 被动语态 `by <actor>` 不得被重复或错填入 instrument！
         if by_tokens and norm_token(tool) != "default_in_env" and norm_token(tool).replace("_", " ") == by_agent:
             gates["E2_voice_and_role_consistency"] = False
             errors.append(
@@ -522,28 +550,27 @@ def compile_and_verify_event_candidate(
                 )
             )
 
-    # 通用介词角色护栏：`from <source>` 是来源，不是 destination！
+    # 精准 `from` 角色护栏：仅当 `from <X>` 非时间起点且无 `to/into/onto/in/on/at <X>` 时，拦截误填 destination
     if norm_token(dest) != "default_in_env":
         dest_n = norm_token(dest).replace("_", " ")
         m_from_dest = re.search(rf"\bfrom\s+(?:the\s+)?{re.escape(dest_n)}\b", norm_token(text))
         m_to_dest = re.search(rf"\b(?:to|into|onto|in|on|at)\s+(?:the\s+)?{re.escape(dest_n)}\b", norm_token(text))
-        if m_from_dest and not m_to_dest:
+        if m_from_dest and not m_to_dest and not _TEMPORAL_FROM_RE.search(m_from_dest.group(0)):
             gates["E2_voice_and_role_consistency"] = False
             errors.append(
                 ValidationCounterexample(
                     gate_id="E2_voice_and_role_consistency",
                     field_path="destination",
-                    message=f"Source phrase '{m_from_dest.group(0)}' was misclassified as destination='{dest}'.",
+                    message=f"Non-temporal source phrase '{m_from_dest.group(0)}' was misclassified as destination='{dest}'.",
                     evidence=m_from_dest.group(0),
-                    required_fix=f"Set destination='default_in_env' and preserve '{m_from_dest.group(0)}' inside constraints/adverbials.",
+                    required_fix=f"Set destination='default_in_env', record '{dest}' in semantic_roles.source, and preserve '{m_from_dest.group(0)}' inside constraints/adverbials.",
                 )
             )
 
-    # ---- Gate E3: 强量词词法一致性反例校验（双向：既防漏检也防无据过泛化！） ----
+    # ---- Gate E3: 双向强量词词法一致性反例校验 ----
     cue_q, cue_n, cue_ev = _detect_expected_quantifier_cues(text)
     low_txt = norm_token(text)
     if cue_q == "exists_k" and q_enum != QuantifierKind.EXISTS_K:
-        # 若原句既有 all 又有 exactly N（如审稿人例句 S141），优先 exists_k
         gates["E3_quantifier_consistency"] = False
         errors.append(
             ValidationCounterexample(
@@ -555,7 +582,6 @@ def compile_and_verify_event_candidate(
             )
         )
     elif cue_q == "exists_k" and cue_n is not None and q_count is not None and q_count != cue_n:
-        # 仅在只有一个显式数字且与 cue_n 矛盾时触发
         if len(re.findall(r"\b\d+\b", text)) <= 1:
             gates["E3_quantifier_consistency"] = False
             errors.append(
@@ -578,7 +604,6 @@ def compile_and_verify_event_candidate(
                 required_fix="Set quantifier='forall' and quant_count=null.",
             )
         )
-    # 反向门禁：原句无任何全称词（或仅是时间频率 every midnight/day/hour/week），不得错判 forall！
     if q_enum == QuantifierKind.FORALL:
         stripped_freq = re.sub(r"\bevery\s+(?:midnight|noon|morning|night|evening|day|hour|minute|week|month|year|\d+\s*(?:minutes?|hours?|days?))\b", "", low_txt)
         if not re.search(r"\b(?:all|every|each)\b", stripped_freq):
@@ -592,7 +617,6 @@ def compile_and_verify_event_candidate(
                     required_fix="Change quantifier to 'exists_1' (quant_count=null) because bare plurals or temporal 'every midnight' are not object-level forall.",
                 )
             )
-    # 反向门禁：原句无任何显式 >=2 数量词（both/pair/two..ten/\d+），不得凭空捏造 exists_k！
     if q_enum == QuantifierKind.EXISTS_K:
         if not re.search(r"\b(?:both|pair|couple|two|three|four|five|six|seven|eight|nine|ten|\d+)\b", low_txt):
             gates["E3_quantifier_consistency"] = False
@@ -638,21 +662,57 @@ def compile_and_verify_event_candidate(
         for mc in cpat.finditer(text):
             frag = norm_token(mc.group(0))
             key_words = [w for w in frag.replace("'", "").split() if len(w) >= 3 and w not in ("the", "and", "any", "for", "its", "that")]
-            if key_words and not any(w in c_blob for w in key_words[:3]):
+            if key_words and not all(w in c_blob for w in key_words[:3]):
                 gates["E4_constraint_and_exclusion_retention"] = False
                 errors.append(
                     ValidationCounterexample(
                         gate_id="E4_constraint_and_exclusion_retention",
                         field_path="constraints",
-                        message=f"Key {cname} '{mc.group(0)}' in input was dropped from constraints.",
+                        message=f"Key {cname} '{mc.group(0)}' in input was dropped or truncated in constraints.",
                         evidence=mc.group(0),
-                        required_fix=f"Include '{mc.group(0)}' verbatim or faithfully in constraints.",
+                        required_fix=f"Include '{mc.group(0)}' verbatim in constraints.",
                     )
                 )
                 break
 
+    # ---- Gate E8: 来源 `from` 与 原因 `for` 约束保留校验（防止丢弃源容器/原因修饰） ----
+    for m_orig in _ORIGIN_FROM_RE.finditer(text):
+        full_from = norm_token(m_orig.group(0))
+        if _TEMPORAL_FROM_RE.search(full_from):
+            continue
+        f_words = [w for w in norm_token(m_orig.group(1)).split() if len(w) >= 3 and w not in ("the", "and", "any")]
+        if f_words and not any(w in c_blob for w in f_words) and norm_token(m_orig.group(1)) not in norm_token(obj):
+            gates["E8_prepositional_and_source_retention"] = False
+            errors.append(
+                ValidationCounterexample(
+                    gate_id="E8_prepositional_and_source_retention",
+                    field_path="constraints",
+                    message=f"Explicit origin/source phrase '{m_orig.group(0)}' was dropped from constraints/source.",
+                    evidence=m_orig.group(0),
+                    required_fix=f"Preserve '{m_orig.group(0)}' in constraints/adverbials and record '{m_orig.group(1).strip()}' in semantic_roles.source.",
+                )
+            )
+            break
+
+    for m_for in _REASON_FOR_RE.finditer(text):
+        for_np = norm_token(m_for.group(1))
+        # 跳过纯目的从句前缀（如 "for pollination" 单名或 "for each"）以及已作为宾语出现的词
+        for_words = [w for w in for_np.split() if len(w) >= 3 and w not in ("the", "and", "any", "all", "each", "every")]
+        if len(for_words) >= 2 and not all(w in norm_token(obj) for w in for_words) and not any(w in c_blob for w in for_words):
+            gates["E8_prepositional_and_source_retention"] = False
+            errors.append(
+                ValidationCounterexample(
+                    gate_id="E8_prepositional_and_source_retention",
+                    field_path="constraints",
+                    message=f"Explicit reason/purpose phrase '{m_for.group(0)}' was omitted from constraints.",
+                    evidence=m_for.group(0),
+                    required_fix=f"Include '{m_for.group(0)}' verbatim in constraints.",
+                )
+            )
+            break
+
     # ---- Gate E5: 条件分支一致性校验 ----
-    cond_m = _COND_TRIGGER_RE.search(text)
+    cond_m = _COND_TRIGGER_RE.search(text) or _SPLIT_BRANCH_RE.search(text)
     if cond_m:
         if not has_branch or len(branches) < 2:
             gates["E5_conditional_branch_consistency"] = False
@@ -660,9 +720,9 @@ def compile_and_verify_event_candidate(
                 ValidationCounterexample(
                     gate_id="E5_conditional_branch_consistency",
                     field_path="conditional_branches",
-                    message=f"Conditional trigger '{cond_m.group(0)}' present, but candidate has has_conditional_branch={has_branch} and {len(branches)} branches.",
+                    message=f"Conditional/split-outcome trigger '{cond_m.group(0)}' present, but candidate has has_conditional_branch={has_branch} and {len(branches)} branches.",
                     evidence=cond_m.group(0),
-                    required_fix="Set has_conditional_branch=true, stage_kind='conditional_branch', and list >=2 explicit conditional_branches (true/false or unless outcomes).",
+                    required_fix="Set has_conditional_branch=true, stage_kind='conditional_branch', and list >=2 explicit conditional_branches covering both outcomes.",
                 )
             )
         elif skind != StageKind.CONDITIONAL_BRANCH:
@@ -679,34 +739,52 @@ def compile_and_verify_event_candidate(
             )
         )
 
-    # ---- Gate E6: 多事件串联/嵌套完备性检查 ----
-    # 句中存在显式多动作逗号链（如 "A ..., B ..., and C ..."）
-    if re.search(r",\s+and\s+(?:[a-z]+\s+){0,2}(?:refund|move|follow|focus|add|delete|email|activate|deactivate|mix|verify|load|archive|upload|record|request|promote|wait|place|put|create)\b", text, re.I):
-        if len(set(nested_preds)) < 2:
-            gates["E6_multi_event_nesting_completeness"] = False
-            errors.append(
-                ValidationCounterexample(
-                    gate_id="E6_multi_event_nesting_completeness",
-                    field_path="nested_predicates",
-                    message="Input contains multi-event action chain, but candidate only emitted 1 predicate.",
-                    evidence=text[:120],
-                    required_fix="List ALL distinct action predicates in order inside nested_predicates.",
-                )
+    # ---- Gate E6: 多事件串联/嵌套完备性检查（含 otherwise / in which case / before / after 副动作） ----
+    multi_action_cue = (
+        re.search(r",\s+and\s+(?:[a-z]+\s+){0,2}(?:refund|move|follow|focus|add|delete|email|activate|deactivate|mix|verify|load|archive|upload|record|request|promote|wait|place|put|create|compress|filter|reply|pay|cancel)\b", text, re.I)
+        or re.search(r"\b(?:otherwise|in\s+which\s+case)\s+(?:[a-z]+\s+){0,1}(?:wait|log\s+in|login|create|clear|delete|move|open|close|cancel|message|notify|rollback|pay|refund|request|retry|skip)\b", text, re.I)
+    )
+    if multi_action_cue and len(set(nested_preds)) < 2:
+        gates["E6_multi_event_nesting_completeness"] = False
+        errors.append(
+            ValidationCounterexample(
+                gate_id="E6_multi_event_nesting_completeness",
+                field_path="nested_predicates",
+                message=f"Multi-event/fallback action cue '{multi_action_cue.group(0)}' detected, but candidate emitted only {nested_preds}.",
+                evidence=multi_action_cue.group(0),
+                required_fix="List ALL distinct canonical action predicates (including fallback/secondary actions) in execution order inside nested_predicates.",
             )
+        )
 
-    # ---- Gate E7: 运行期未验证占位符入参拦截 ----
+    # ---- Gate E7: 运行期未验证占位符入参拦截（保留原句字面物理实体名如 "unknown substance" / "unknown powder"） ----
     for rname, rval in (("object", obj), ("instrument", tool), ("destination", dest)):
-        if norm_token(rval) not in ("default_in_env", "runtime_discovered") and is_runtime_or_placeholder_value(rval):
-            gates["E7_no_runtime_placeholder_args"] = False
-            errors.append(
-                ValidationCounterexample(
-                    gate_id="E7_no_runtime_placeholder_args",
-                    field_path=rname,
-                    message=f"Runtime placeholder value '{rval}' cannot be a concrete task argument.",
-                    evidence=rval,
-                    required_fix=f"Replace '{rval}' with the actual concrete phrase from input or 'runtime_discovered'.",
+        rn = norm_token(rval)
+        if rn not in ("default_in_env", "runtime_discovered") and is_runtime_or_placeholder_value(rval):
+            # 若是原句中逐字出现的多词真实实体短语（如 ScienceWorld 的 "unknown substance M" / "unknown powder"），并非模型编造的占位符
+            is_verbatim_multiword_entity = (" " in rn) and (rn in low_txt) and ("_" not in rn) and not rn.startswith("$")
+            if not is_verbatim_multiword_entity:
+                gates["E7_no_runtime_placeholder_args"] = False
+                errors.append(
+                    ValidationCounterexample(
+                        gate_id="E7_no_runtime_placeholder_args",
+                        field_path=rname,
+                        message=f"Runtime placeholder value '{rval}' cannot be a concrete task argument.",
+                        evidence=rval,
+                        required_fix=f"Replace '{rval}' with the actual concrete phrase from input or 'runtime_discovered'.",
+                    )
                 )
-            )
+
+    # ---- Gate E9: 限定修饰与可变状态属性角色一致性校验 ----
+    # 拦截明显属于实体身份限定词（如 possessive 's 或机构/类型名词）却被错剥进 obj_attrs 导致 object 坍缩为单字裸词头的情形
+    misplaced_id_mods = [
+        a for a in obj_attrs
+        if classify_premodifier_token(a) == "identifying_modifier"
+        and norm_token(a) not in norm_token(obj)
+        and len(norm_token(obj).split()) == 1
+        and re.search(rf"\b{re.escape(norm_token(a))}\s+{re.escape(norm_token(obj))}\b", low_txt)
+    ]
+    if misplaced_id_mods and not sroles.identifying_modifiers:
+        warnings.append(f"identifying_modifiers_in_obj_attrs:{misplaced_id_mods}")
 
     # ---- 装配 Phase 1 EventSemanticFrame 并跑 frame.validate() ----
     def _mk_slot(val: str, role: str, sname: str, excl: Sequence[str] = ()) -> SlotScope:
@@ -782,8 +860,17 @@ def compile_and_verify_event_candidate(
     return CompiledEventResult(
         status=status,
         frame=frame,
+        structured_roles=sroles,
         nested_predicates=list(dict.fromkeys(nested_preds)),
         constraints_extracted=constraints,
         exclusions_extracted=exclusions,
-        validation_report=ValidationReport(status=status, passed=passed, hard_errors=errors, warnings=warnings, gate_results=gates),
+        validation_report=ValidationReport(
+            status=status,
+            passed=passed,
+            hard_errors=errors,
+            warnings=warnings,
+            gate_results=gates,
+            env_grounding_status=EnvGroundingStatus.UNKNOWN,
+            execution_status=ExecutionStatus.NOT_EXECUTED_PLAN_ONLY if passed else ExecutionStatus.BLOCKED_UNVERIFIED,
+        ),
     )

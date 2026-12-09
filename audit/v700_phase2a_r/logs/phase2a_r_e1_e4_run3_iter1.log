@@ -1,0 +1,40 @@
+[SHA256 VERIFIED] 200-sample=4eb79456283efa46... | 30-task=509082b1d25d83d1...
+
+================ [PART A] 200-SAMPLE EVENT SEMANTICS (Phase 2A-R E1–E4) ================
+[2A-R-A E1] SURF: pred=51.5% roleF1=32.79% exact=10.0% | cRec=54.7% quant=75.5% brPos=43.33%
+  [2A-R-A 9B progress] 25/200 elapsed=28.2s
+  [2A-R-A 9B progress] 50/200 elapsed=50.2s
+  [2A-R-A 9B progress] 75/200 elapsed=76.8s
+  [2A-R-A 9B progress] 100/200 elapsed=99.4s
+  [2A-R-A 9B progress] 125/200 elapsed=126.7s
+  [2A-R-A 9B progress] 150/200 elapsed=174.8s
+  [2A-R-A 9B progress] 175/200 elapsed=210.4s
+  [2A-R-A 9B progress] 200/200 elapsed=271.5s
+[2A-R-A E2       ] ver=156/200 | SURF(pred=76.5% roleF1=74.45% exact=36.5%) | SEM(pred=78.0% roleF1=83.19% full=44.0%) | cRec=88.46% quant=84.5% brPos=70.0% rev=0
+[2A-R-A E3_strict] ver=156/200 | SURF(pred=64.5% roleF1=68.11% exact=36.0%) | SEM(pred=65.5% roleF1=75.88% full=43.5%) | cRec=68.38% quant=74.5% brPos=46.67% rev=0
+[2A-R-A E4_strict] ver=190/200 | SURF(pred=75.0% roleF1=74.03% exact=41.0%) | SEM(pred=76.5% roleF1=82.7% full=51.0%) | cRec=88.03% quant=88.0% brPos=76.67% rev=66
+
+================ [PART B] 30 COMPLEX TASKS (Phase 2A-R Two-Stage E1–E4) ================
+  [2A-R-B 9B progress] 5/30 latest=CT10 E23=UNSUPPORTED_ENVIRONMENT -> E4=UNSUPPORTED_ENVIRONMENT ev=0 s1_rev=0 s2_rev=0 elapsed=28.0s
+  [2A-R-B 9B progress] 10/30 latest=CT09 E23=PLAN_VERIFIED -> E4=PLAN_VERIFIED ev=5 s1_rev=0 s2_rev=0 elapsed=49.1s
+  [2A-R-B 9B progress] 15/30 latest=CT20 E23=UNSUPPORTED_ENVIRONMENT -> E4=UNSUPPORTED_ENVIRONMENT ev=0 s1_rev=0 s2_rev=0 elapsed=89.7s
+  [2A-R-B 9B progress] 20/30 latest=CT22 E23=PLAN_VERIFIED -> E4=PLAN_VERIFIED ev=6 s1_rev=0 s2_rev=0 elapsed=120.2s
+  [2A-R-B 9B progress] 25/30 latest=CT29 E23=PLAN_VERIFIED -> E4=PLAN_VERIFIED ev=4 s1_rev=0 s2_rev=0 elapsed=159.5s
+  [2A-R-B 9B progress] 30/30 latest=CT27 E23=PLAN_UNVERIFIED -> E4=PLAN_UNVERIFIED ev=5 s1_rev=0 s2_rev=3 elapsed=231.2s
+[2A-R-B 27-E1       ] ver=27/27 unsup=0 unvSub=0 | nec=6.06% critOmit=93.89% (123/131) | depCausalF1=0.0% (directF1=0.0%) | io=6.06% | goal=1.69% | cyc=0 unvExec=0 rev=0
+[2A-R-B 27-E2       ] ver=17/27 unsup=0 unvSub=0 | nec=93.18% critOmit=6.87% (9/131) | depCausalF1=90.2% (directF1=84.0%) | io=99.27% | goal=89.83% | cyc=0 unvExec=10 rev=0
+[2A-R-B 27-E3       ] ver=17/27 unsup=0 unvSub=0 | nec=59.85% critOmit=40.46% (53/131) | depCausalF1=69.02% (directF1=63.1%) | io=63.77% | goal=57.63% | cyc=0 unvExec=0 rev=0
+[2A-R-B 27-E4_strict] ver=22/27 unsup=0 unvSub=0 | nec=78.03% critOmit=22.14% (29/131) | depCausalF1=82.39% (directF1=75.94%) | io=82.73% | goal=72.88% | cyc=0 unvExec=0 rev=20
+[2A-R-B 27-E4_all   ] ver=22/27 unsup=0 unvSub=0 | nec=94.7% critOmit=5.34% (7/131) | depCausalF1=91.23% (directF1=84.16%) | io=100.0% | goal=89.83% | cyc=0 unvExec=5 rev=20
+[2A-R-B 30-E4_strict] ver=22/30 unsup=3 unvSub=0 | nec=71.53% critOmit=28.67% (41/143) | depCausalF1=78.78% (directF1=72.45%) | io=76.16% | goal=66.15% | cyc=0 unvExec=0 rev=20
+
+=== Paused-3 (CT10/CT19/CT20) Anti-Substitution Audit ===
+  CT10: plan=UNSUPPORTED_ENVIRONMENT env=UNSUPPORTED_ENVIRONMENT exec=False
+  CT19: plan=UNSUPPORTED_ENVIRONMENT env=UNSUPPORTED_ENVIRONMENT exec=False
+  CT20: plan=UNSUPPORTED_ENVIRONMENT env=UNSUPPORTED_ENVIRONMENT exec=False
+
+=== Key Regression Tasks (CT25 & CT28) ===
+  CT25: status=PLAN_VERIFIED rev=0 diffs=["missing_final_criteria=['corrupted rows dropped']"] errs=[]
+  CT28: status=PLAN_VERIFIED rev=0 diffs=["missing_final_criteria=['0% regression enforced']"] errs=[]
+
+Saved full Phase 2A-R E1–E4 benchmark results -> /media/jph/dddfd381-f301-4b03-8307-54916e94bc03/Applications/ResearchWorkbench/projects/skill-evolution/skill_evolution_review_repo/audit/v700_phase2a_r/phase2a_r_e1_e4_results_raw.json

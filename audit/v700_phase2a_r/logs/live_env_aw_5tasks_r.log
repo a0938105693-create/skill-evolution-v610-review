@@ -1,0 +1,7 @@
+================ [PHASE 2A-R LIVE VERIFICATION: 5 APPWORLD TASKS] ================
+  [AW LIVE R] 302c169_3    | PLAN=PLAN_VERIFIED ENV=ENVIRONMENT_GROUNDED EXEC=NOT_EXECUTED_PLAN_ONLY ev=2 dep=0 s1r=0 s2b=1 s2r=0 apps={'phone': 30}
+  [AW LIVE R] 60d0b5b_1    | PLAN=PLAN_VERIFIED ENV=ENVIRONMENT_GROUNDED EXEC=NOT_EXECUTED_PLAN_ONLY ev=2 dep=1 s1r=0 s2b=1 s2r=0 apps={'venmo': 54}
+  [AW LIVE R] 07b42fd_1    | PLAN=PLAN_VERIFIED ENV=ENVIRONMENT_GROUNDED EXEC=NOT_EXECUTED_PLAN_ONLY ev=3 dep=2 s1r=0 s2b=1 s2r=0 apps={'spotify': 91, 'supervisor': 6}
+  [AW LIVE R] 6104387_2    | PLAN=PLAN_VERIFIED ENV=ENVIRONMENT_GROUNDED EXEC=NOT_EXECUTED_PLAN_ONLY ev=3 dep=2 s1r=0 s2b=1 s2r=1 apps={'file_system': 26, 'spotify': 91, 'supervisor': 6}
+  [AW LIVE R] e3d6c94_3    | PLAN=PLAN_VERIFIED ENV=ENVIRONMENT_GROUNDED EXEC=NOT_EXECUTED_PLAN_ONLY ev=2 dep=1 s1r=0 s2b=1 s2r=0 apps={'spotify': 91, 'supervisor': 6}
+Saved AW Phase 2A-R live verification -> /media/jph/dddfd381-f301-4b03-8307-54916e94bc03/Applications/ResearchWorkbench/projects/skill-evolution/skill_evolution_review_repo/audit/v700_phase2a_r/logs/live_env_aw_5tasks_r.json

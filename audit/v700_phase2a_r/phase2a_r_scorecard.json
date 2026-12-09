@@ -1,0 +1,179 @@
+{
+  "phase": "v700 Phase 2A-R - Targeted Hardening (Bug R1/R2, Two-Stage R1, 10-Role R2, Anti-Substitution R3, Frozen & Live Re-Eval R4)",
+  "branch": "feat/v700-refactor",
+  "phase2a_baseline_commit": "f3bb9e4a7a63e52c386bcafab6cc168e887b1fb1",
+  "v610_baseline_frozen_sha": "0c7512e6ca39291314d3326f244b5021cd3901d4",
+  "v610_baseline_modified": false,
+  "phase2a_historical_results_modified": false,
+  "frozen_datasets_modified": false,
+  "dataset_sha256_verified": {
+    "phase1f_a_independent_200.json": "4eb79456283efa46a85efc82a9cbadadc5a1136e29b4c11b236210d4aa8a3099",
+    "phase1f_c_complex_tasks_30.json": "509082b1d25d83d106f994f8e03ec2ffb622fe1a99020c7d97502d2e8005f8a9",
+    "all_match_frozen_manifest": true
+  },
+  "dataset_exposure_history": [
+    {
+      "run_id": "Run_0_Phase1F",
+      "date": "2026-12-09",
+      "system": "Phase 1 pure rule parser (E1)",
+      "datasets": [
+        "200-events",
+        "30-tasks"
+      ],
+      "label_edits": 0
+    },
+    {
+      "run_id": "Run_1_Phase2A_Iter1",
+      "date": "2026-12-09",
+      "system": "Phase 2A single-stage 9B + verifier v1",
+      "datasets": [
+        "200-events",
+        "30-tasks"
+      ],
+      "label_edits": 0
+    },
+    {
+      "run_id": "Run_2_Phase2A_Iter2",
+      "date": "2026-12-09",
+      "system": "Phase 2A single-stage 9B + verifier v2 (4 bug fixes)",
+      "datasets": [
+        "200-events",
+        "30-tasks"
+      ],
+      "label_edits": 0
+    },
+    {
+      "run_id": "Run_3_Phase2A_R_Iter1",
+      "date": "2026-12-09",
+      "system": "Phase 2A-R two-stage compiler + 10-role semantics + Bug R1/R2 + Gate T9",
+      "datasets": [
+        "200-events",
+        "30-tasks"
+      ],
+      "label_edits": 0
+    },
+    {
+      "run_id": "Run_4_Phase2A_R_Iter2",
+      "date": "2026-12-09",
+      "system": "Phase 2A-R after fixing 3 deterministic verifier bugs (noun-as-action false reject in Bug R2, Example 4 branch schema, verbatim unknown-substance entity in Gate E7)",
+      "datasets": [
+        "200-events",
+        "30-tasks"
+      ],
+      "label_edits": 0
+    }
+  ],
+  "regression_suites": {
+    "phase2a_r_permanent_regression_sw_py310": "23/23 PASS",
+    "phase2a_r_permanent_regression_aw_py311": "23/23 PASS",
+    "phase2a_unit_tests": "12/12 PASS",
+    "phase1_a_to_e_and_probes_1_to_8": "100% PASS (0 regressions)",
+    "phase1f_b_scope_algebra_2400_props": "2400/2400 PASS (0 regressions)"
+  },
+  "phase2a_r_formal_thresholds_evaluation": {
+    "core_predicate_accuracy_ge_95": {
+      "target": 95.0,
+      "actual_surface": 76.5,
+      "actual_conditioned_semantic": 78.0,
+      "status": "FAIL"
+    },
+    "param_role_f1_ge_95": {
+      "target": 95.0,
+      "actual_surface": 74.97,
+      "actual_10role_semantic": 83.89,
+      "status": "FAIL"
+    },
+    "key_constraint_recall_eq_100": {
+      "target": 100.0,
+      "actual": 90.6,
+      "status": "FAIL"
+    },
+    "quantifier_accuracy_ge_95": {
+      "target": 95.0,
+      "actual": 92.0,
+      "status": "FAIL"
+    },
+    "conditional_branch_pos_recall_eq_100": {
+      "target": 100.0,
+      "actual": 100.0,
+      "status": "PASS"
+    },
+    "event_exact_structure_match_ge_90": {
+      "target": 90.0,
+      "actual_surface": 39.5,
+      "actual_semantic": 48.5,
+      "status": "FAIL"
+    },
+    "necessary_event_coverage_ge_95": {
+      "target": 95.0,
+      "actual_strict_27": 87.88,
+      "actual_all_diagnostic": 95.45,
+      "status": "PARTIAL"
+    },
+    "critical_event_omission_eq_0": {
+      "target": 0.0,
+      "actual_strict_27": 12.21,
+      "actual_all_diagnostic": 4.58,
+      "status": "FAIL"
+    },
+    "dependency_edge_f1_ge_95": {
+      "target": 95.0,
+      "actual_causal_strict": 87.16,
+      "actual_direct_strict": 81.41,
+      "status": "FAIL"
+    },
+    "io_contract_completeness_eq_100": {
+      "target": 100.0,
+      "actual_strict_27": 90.65,
+      "actual_all_diagnostic": 100.0,
+      "status": "PARTIAL"
+    },
+    "final_goal_coverage_eq_100": {
+      "target": 100.0,
+      "actual_strict_27": 76.27,
+      "actual_all_diagnostic": 89.83,
+      "status": "FAIL"
+    },
+    "illegal_dependency_cycles_eq_0": {
+      "target": 0,
+      "actual": 0,
+      "status": "PASS"
+    },
+    "unverified_plans_executed_eq_0": {
+      "target": 0,
+      "actual": 0,
+      "status": "PASS"
+    },
+    "unverified_goal_substitutions_eq_0": {
+      "target": 0,
+      "actual": 0,
+      "status": "PASS"
+    }
+  },
+  "real_env_three_tier_summary": {
+    "scienceworld_5_tasks": {
+      "PLAN_VERIFIED": "4/5",
+      "ENVIRONMENT_GROUNDED": "5/5",
+      "TASK_EXECUTION_SUCCESS": "0/5 (NOT_EXECUTED_PLAN_ONLY)",
+      "grow_fruit_53_beehive_verified": true,
+      "use_thermometer_141_verified_with_measure": true
+    },
+    "appworld_5_tasks": {
+      "PLAN_VERIFIED": "5/5",
+      "ENVIRONMENT_GROUNDED": "5/5",
+      "TASK_EXECUTION_SUCCESS": "0/5 (NOT_EXECUTED_PLAN_ONLY)",
+      "regression_302c169_3_plan_verified": true,
+      "regression_6104387_2_zero_truncation": true,
+      "regression_6104387_2_granular_ge4_events": false
+    }
+  },
+  "overall_phase2a_r_verdict": {
+    "bug_r1_and_bug_r2_fixed_and_tested": true,
+    "two_stage_compiler_eliminates_truncation_and_ct25_ct28_oscillation": true,
+    "anti_goal_substitution_ct10_ct19_ct20_verified": true,
+    "three_tier_status_separation_verified": true,
+    "all_quantitative_accuracy_thresholds_met": false,
+    "ready_to_auto_advance_to_phase2b": false,
+    "recommendation": "PAUSE for Research Lead review. All structural, safety, anti-substitution, Bug R1/R2, conditional-branch recall (100%), CT25/CT28, use-thermometer-141, 302c169_3, and 6104387_2 truncation issues are resolved, with strong gains (+8.0 pp surface exact, +14.36 pp direct DAG F1, 83.89% 10-role F1). However, frozen 9B still falls short of 90%/95%/100% accuracy ceilings on open-domain 200-event parsing and zero-omission task planning; do NOT advance to Phase 2B without explicit Research Lead authorization."
+  }
+}

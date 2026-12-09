@@ -1,0 +1,1327 @@
+{
+  "model_config": {
+    "url": "http://127.0.0.1:8614/v1/chat/completions",
+    "model": "qwen3.5-9b-local",
+    "temperature": 0.0,
+    "seed": 42,
+    "enable_thinking": false,
+    "max_feedback_rounds": 3,
+    "two_stage_batch_size": 4,
+    "max_workers": 6,
+    "total_client_usage": {
+      "calls": 342,
+      "prompt_tokens": 853892,
+      "completion_tokens": 158613,
+      "total_tokens": 1012505,
+      "wall_sec": 2346.523
+    }
+  },
+  "dataset_sha256_verified": {
+    "phase1f_a_independent_200.json": "4eb79456283efa46a85efc82a9cbadadc5a1136e29b4c11b236210d4aa8a3099",
+    "phase1f_c_complex_tasks_30.json": "509082b1d25d83d106f994f8e03ec2ffb622fe1a99020c7d97502d2e8005f8a9",
+    "all_match_frozen_manifest": true
+  },
+  "dataset_exposure_history": [
+    {
+      "run_id": "Run_0_Phase1F",
+      "date": "2026-12-09",
+      "system": "Phase 1 pure rule parser (E1)",
+      "datasets": [
+        "200-events",
+        "30-tasks"
+      ],
+      "label_edits": 0
+    },
+    {
+      "run_id": "Run_1_Phase2A_Iter1",
+      "date": "2026-12-09",
+      "system": "Phase 2A single-stage 9B + verifier v1",
+      "datasets": [
+        "200-events",
+        "30-tasks"
+      ],
+      "label_edits": 0
+    },
+    {
+      "run_id": "Run_2_Phase2A_Iter2",
+      "date": "2026-12-09",
+      "system": "Phase 2A single-stage 9B + verifier v2 (4 bug fixes)",
+      "datasets": [
+        "200-events",
+        "30-tasks"
+      ],
+      "label_edits": 0
+    },
+    {
+      "run_id": "Run_3_Phase2A_R_Iter1",
+      "date": "2026-12-09",
+      "system": "Phase 2A-R two-stage compiler + 10-role semantics + Bug R1/R2 + Gate T9",
+      "datasets": [
+        "200-events",
+        "30-tasks"
+      ],
+      "label_edits": 0
+    },
+    {
+      "run_id": "Run_4_Phase2A_R_Iter2",
+      "date": "2026-12-09",
+      "system": "Phase 2A-R after fixing 3 deterministic verifier bugs (noun-as-action false reject in Bug R2, Example 4 branch schema, verbatim unknown-substance entity in Gate E7)",
+      "datasets": [
+        "200-events",
+        "30-tasks"
+      ],
+      "label_edits": 0
+    }
+  ],
+  "phase2a_r_a_200_samples": {
+    "E1": {
+      "arm": "E1_pure_rule_parser",
+      "verified_gate_enforced": false,
+      "total_samples": 200,
+      "plan_verified_count": 200,
+      "plan_verified_rate": 100.0,
+      "surface_exact_metrics": {
+        "core_predicate_accuracy": 51.5,
+        "core_predicate_hits": "103/200",
+        "role_precision": 34.66,
+        "role_recall": 31.12,
+        "role_f1": 32.79,
+        "param_role_accuracy": 61.31,
+        "exact_full_structure_match_rate": 10.0,
+        "exact_match_hits": "20/200"
+      },
+      "semantic_conditioned_metrics": {
+        "conditioned_predicate_accuracy": 51.5,
+        "conditioned_predicate_hits": "103/200",
+        "semantic_role_precision": 62.59,
+        "semantic_role_recall": 63.18,
+        "semantic_role_f1": 62.88,
+        "semantic_role_accuracy": 76.58,
+        "full_event_semantic_match_rate": 16.5,
+        "full_event_semantic_hits": "33/200"
+      },
+      "shared_strict_logic_metrics": {
+        "key_constraint_recall": 54.7,
+        "key_constraint_omission_rate": 45.3,
+        "key_constraint_hits": "128/234",
+        "quantifier_accuracy": 75.5,
+        "quantifier_hits": "151/200",
+        "conditional_branch_accuracy": 91.5,
+        "conditional_branch_positive_recall": 43.33,
+        "conditional_branch_pos_hits": "13/30"
+      },
+      "verifier_confusion_surface": {
+        "true_accept": 20,
+        "false_accept": 180,
+        "true_reject": 0,
+        "false_reject": 0
+      },
+      "verifier_confusion_semantic": {
+        "true_accept": 33,
+        "false_accept": 167,
+        "true_reject": 0,
+        "false_reject": 0
+      },
+      "revisions_total": 0,
+      "revisions_distribution": {
+        "0": 200
+      },
+      "usage": {
+        "calls": 0,
+        "total_tokens": 0,
+        "wall_sec": 0.033
+      },
+      "failure_count_surface": 180,
+      "failure_count_semantic": 167,
+      "failure_attribution": {
+        "logical_constraint_loss": 69,
+        "lexical_syntactic_parse_failure": 37,
+        "event_role_identification_failure": 33,
+        "task_structure_omission": 41
+      },
+      "by_phenomenon": {
+        "complex_svo": {
+          "total": 25,
+          "surf_pred_acc": 48.0,
+          "sem_pred_acc": 48.0,
+          "constraint_recall": 55.0,
+          "quant_acc": 96.0,
+          "branch_acc": 100.0,
+          "surf_exact_rate": 20.0,
+          "sem_exact_rate": 24.0
+        },
+        "conditional_branch": {
+          "total": 28,
+          "surf_pred_acc": 53.57,
+          "sem_pred_acc": 53.57,
+          "constraint_recall": 56.76,
+          "quant_acc": 85.71,
+          "branch_acc": 46.43,
+          "surf_exact_rate": 7.14,
+          "sem_exact_rate": 7.14
+        },
+        "multi_adverbial": {
+          "total": 23,
+          "surf_pred_acc": 60.87,
+          "sem_pred_acc": 60.87,
+          "constraint_recall": 70.59,
+          "quant_acc": 91.3,
+          "branch_acc": 100.0,
+          "surf_exact_rate": 4.35,
+          "sem_exact_rate": 4.35
+        },
+        "multi_attributive": {
+          "total": 22,
+          "surf_pred_acc": 68.18,
+          "sem_pred_acc": 68.18,
+          "constraint_recall": 71.43,
+          "quant_acc": 95.45,
+          "branch_acc": 100.0,
+          "surf_exact_rate": 4.55,
+          "sem_exact_rate": 45.45
+        },
+        "multi_complement": {
+          "total": 30,
+          "surf_pred_acc": 46.67,
+          "sem_pred_acc": 46.67,
+          "constraint_recall": 66.67,
+          "quant_acc": 90.0,
+          "branch_acc": 96.67,
+          "surf_exact_rate": 16.67,
+          "sem_exact_rate": 23.33
+        },
+        "multi_event_nesting": {
+          "total": 25,
+          "surf_pred_acc": 4.0,
+          "sem_pred_acc": 4.0,
+          "constraint_recall": 31.43,
+          "quant_acc": 52.0,
+          "branch_acc": 80.0,
+          "surf_exact_rate": 0.0,
+          "sem_exact_rate": 0.0
+        },
+        "multi_param_interaction": {
+          "total": 24,
+          "surf_pred_acc": 41.67,
+          "sem_pred_acc": 41.67,
+          "constraint_recall": 35.48,
+          "quant_acc": 54.17,
+          "branch_acc": 100.0,
+          "surf_exact_rate": 0.0,
+          "sem_exact_rate": 0.0
+        },
+        "negative_condition": {
+          "total": 39,
+          "surf_pred_acc": 58.97,
+          "sem_pred_acc": 58.97,
+          "constraint_recall": 62.2,
+          "quant_acc": 61.54,
+          "branch_acc": 87.18,
+          "surf_exact_rate": 10.26,
+          "sem_exact_rate": 12.82
+        },
+        "numeric_quantifier": {
+          "total": 30,
+          "surf_pred_acc": 60.0,
+          "sem_pred_acc": 60.0,
+          "constraint_recall": 43.48,
+          "quant_acc": 26.67,
+          "branch_acc": 96.67,
+          "surf_exact_rate": 10.0,
+          "sem_exact_rate": 13.33
+        },
+        "state_vs_action_confusion": {
+          "total": 27,
+          "surf_pred_acc": 55.56,
+          "sem_pred_acc": 55.56,
+          "constraint_recall": 33.33,
+          "quant_acc": 92.59,
+          "branch_acc": 96.3,
+          "surf_exact_rate": 3.7,
+          "sem_exact_rate": 37.04
+        },
+        "temporal_dependency": {
+          "total": 27,
+          "surf_pred_acc": 51.85,
+          "sem_pred_acc": 51.85,
+          "constraint_recall": 60.0,
+          "quant_acc": 92.59,
+          "branch_acc": 96.3,
+          "surf_exact_rate": 3.7,
+          "sem_exact_rate": 3.7
+        },
+        "universal_quantifier": {
+          "total": 30,
+          "surf_pred_acc": 53.33,
+          "sem_pred_acc": 53.33,
+          "constraint_recall": 74.58,
+          "quant_acc": 63.33,
+          "branch_acc": 86.67,
+          "surf_exact_rate": 13.33,
+          "sem_exact_rate": 16.67
+        }
+      }
+    },
+    "E2": {
+      "arm": "E2_9b_direct_10role",
+      "verified_gate_enforced": false,
+      "total_samples": 200,
+      "plan_verified_count": 163,
+      "plan_verified_rate": 81.5,
+      "surface_exact_metrics": {
+        "core_predicate_accuracy": 77.0,
+        "core_predicate_hits": "154/200",
+        "role_precision": 78.01,
+        "role_recall": 72.45,
+        "role_f1": 75.13,
+        "param_role_accuracy": 85.29,
+        "exact_full_structure_match_rate": 34.5,
+        "exact_match_hits": "69/200"
+      },
+      "semantic_conditioned_metrics": {
+        "conditioned_predicate_accuracy": 78.5,
+        "conditioned_predicate_hits": "157/200",
+        "semantic_role_precision": 87.02,
+        "semantic_role_recall": 81.24,
+        "semantic_role_f1": 84.03,
+        "semantic_role_accuracy": 89.48,
+        "full_event_semantic_match_rate": 41.5,
+        "full_event_semantic_hits": "83/200"
+      },
+      "shared_strict_logic_metrics": {
+        "key_constraint_recall": 88.03,
+        "key_constraint_omission_rate": 11.97,
+        "key_constraint_hits": "206/234",
+        "quantifier_accuracy": 84.5,
+        "quantifier_hits": "169/200",
+        "conditional_branch_accuracy": 98.5,
+        "conditional_branch_positive_recall": 96.67,
+        "conditional_branch_pos_hits": "29/30"
+      },
+      "verifier_confusion_surface": {
+        "true_accept": 68,
+        "false_accept": 95,
+        "true_reject": 36,
+        "false_reject": 1
+      },
+      "verifier_confusion_semantic": {
+        "true_accept": 82,
+        "false_accept": 81,
+        "true_reject": 36,
+        "false_reject": 1
+      },
+      "revisions_total": 0,
+      "revisions_distribution": {
+        "0": 200
+      },
+      "usage": {
+        "calls": 200,
+        "prompt_tokens": 666803,
+        "completion_tokens": 56573,
+        "total_tokens": 723376,
+        "sum_request_sec": 1128.618,
+        "parallel_wall_sec": 190.309
+      },
+      "failure_count_surface": 131,
+      "failure_count_semantic": 117,
+      "failure_attribution": {
+        "event_role_identification_failure": 70,
+        "lexical_syntactic_parse_failure": 31,
+        "logical_constraint_loss": 24,
+        "task_structure_omission": 6
+      },
+      "by_phenomenon": {
+        "complex_svo": {
+          "total": 25,
+          "surf_pred_acc": 88.0,
+          "sem_pred_acc": 88.0,
+          "constraint_recall": 95.0,
+          "quant_acc": 92.0,
+          "branch_acc": 100.0,
+          "surf_exact_rate": 48.0,
+          "sem_exact_rate": 60.0
+        },
+        "conditional_branch": {
+          "total": 28,
+          "surf_pred_acc": 67.86,
+          "sem_pred_acc": 71.43,
+          "constraint_recall": 86.49,
+          "quant_acc": 85.71,
+          "branch_acc": 96.43,
+          "surf_exact_rate": 17.86,
+          "sem_exact_rate": 21.43
+        },
+        "multi_adverbial": {
+          "total": 23,
+          "surf_pred_acc": 100.0,
+          "sem_pred_acc": 100.0,
+          "constraint_recall": 97.06,
+          "quant_acc": 82.61,
+          "branch_acc": 100.0,
+          "surf_exact_rate": 52.17,
+          "sem_exact_rate": 56.52
+        },
+        "multi_attributive": {
+          "total": 22,
+          "surf_pred_acc": 77.27,
+          "sem_pred_acc": 81.82,
+          "constraint_recall": 57.14,
+          "quant_acc": 90.91,
+          "branch_acc": 100.0,
+          "surf_exact_rate": 27.27,
+          "sem_exact_rate": 45.45
+        },
+        "multi_complement": {
+          "total": 30,
+          "surf_pred_acc": 66.67,
+          "sem_pred_acc": 70.0,
+          "constraint_recall": 86.11,
+          "quant_acc": 86.67,
+          "branch_acc": 100.0,
+          "surf_exact_rate": 23.33,
+          "sem_exact_rate": 33.33
+        },
+        "multi_event_nesting": {
+          "total": 25,
+          "surf_pred_acc": 20.0,
+          "sem_pred_acc": 20.0,
+          "constraint_recall": 62.86,
+          "quant_acc": 68.0,
+          "branch_acc": 92.0,
+          "surf_exact_rate": 0.0,
+          "sem_exact_rate": 0.0
+        },
+        "multi_param_interaction": {
+          "total": 24,
+          "surf_pred_acc": 83.33,
+          "sem_pred_acc": 83.33,
+          "constraint_recall": 96.77,
+          "quant_acc": 79.17,
+          "branch_acc": 95.83,
+          "surf_exact_rate": 29.17,
+          "sem_exact_rate": 29.17
+        },
+        "negative_condition": {
+          "total": 39,
+          "surf_pred_acc": 74.36,
+          "sem_pred_acc": 76.92,
+          "constraint_recall": 85.37,
+          "quant_acc": 76.92,
+          "branch_acc": 97.44,
+          "surf_exact_rate": 35.9,
+          "sem_exact_rate": 41.03
+        },
+        "numeric_quantifier": {
+          "total": 30,
+          "surf_pred_acc": 70.0,
+          "sem_pred_acc": 70.0,
+          "constraint_recall": 82.61,
+          "quant_acc": 80.0,
+          "branch_acc": 100.0,
+          "surf_exact_rate": 30.0,
+          "sem_exact_rate": 30.0
+        },
+        "state_vs_action_confusion": {
+          "total": 27,
+          "surf_pred_acc": 81.48,
+          "sem_pred_acc": 85.19,
+          "constraint_recall": 66.67,
+          "quant_acc": 85.19,
+          "branch_acc": 100.0,
+          "surf_exact_rate": 22.22,
+          "sem_exact_rate": 37.04
+        },
+        "temporal_dependency": {
+          "total": 27,
+          "surf_pred_acc": 85.19,
+          "sem_pred_acc": 85.19,
+          "constraint_recall": 97.14,
+          "quant_acc": 74.07,
+          "branch_acc": 100.0,
+          "surf_exact_rate": 40.74,
+          "sem_exact_rate": 44.44
+        },
+        "universal_quantifier": {
+          "total": 30,
+          "surf_pred_acc": 70.0,
+          "sem_pred_acc": 73.33,
+          "constraint_recall": 89.83,
+          "quant_acc": 90.0,
+          "branch_acc": 96.67,
+          "surf_exact_rate": 50.0,
+          "sem_exact_rate": 56.67
+        }
+      }
+    },
+    "E3_strict": {
+      "arm": "E3_9b_plus_verifier_strict",
+      "verified_gate_enforced": true,
+      "total_samples": 200,
+      "plan_verified_count": 163,
+      "plan_verified_rate": 81.5,
+      "surface_exact_metrics": {
+        "core_predicate_accuracy": 65.5,
+        "core_predicate_hits": "131/200",
+        "role_precision": 80.37,
+        "role_recall": 61.28,
+        "role_f1": 69.54,
+        "param_role_accuracy": 69.8,
+        "exact_full_structure_match_rate": 34.0,
+        "exact_match_hits": "68/200"
+      },
+      "semantic_conditioned_metrics": {
+        "conditioned_predicate_accuracy": 67.0,
+        "conditioned_predicate_hits": "134/200",
+        "semantic_role_precision": 88.85,
+        "semantic_role_recall": 68.17,
+        "semantic_role_f1": 77.15,
+        "semantic_role_accuracy": 73.08,
+        "full_event_semantic_match_rate": 41.0,
+        "full_event_semantic_hits": "82/200"
+      },
+      "shared_strict_logic_metrics": {
+        "key_constraint_recall": 69.66,
+        "key_constraint_omission_rate": 30.34,
+        "key_constraint_hits": "163/234",
+        "quantifier_accuracy": 78.0,
+        "quantifier_hits": "156/200",
+        "conditional_branch_accuracy": 81.0,
+        "conditional_branch_positive_recall": 76.67,
+        "conditional_branch_pos_hits": "23/30"
+      },
+      "verifier_confusion_surface": {
+        "true_accept": 68,
+        "false_accept": 95,
+        "true_reject": 36,
+        "false_reject": 1
+      },
+      "verifier_confusion_semantic": {
+        "true_accept": 82,
+        "false_accept": 81,
+        "true_reject": 36,
+        "false_reject": 1
+      },
+      "revisions_total": 0,
+      "revisions_distribution": {
+        "0": 200
+      },
+      "usage": {
+        "calls": 200,
+        "prompt_tokens": 666803,
+        "completion_tokens": 56573,
+        "total_tokens": 723376,
+        "sum_request_sec": 1128.618,
+        "parallel_wall_sec": 190.309
+      },
+      "failure_count_surface": 132,
+      "failure_count_semantic": 118,
+      "failure_attribution": {
+        "event_role_identification_failure": 53,
+        "lexical_syntactic_parse_failure": 62,
+        "logical_constraint_loss": 16,
+        "task_structure_omission": 1
+      },
+      "by_phenomenon": {
+        "complex_svo": {
+          "total": 25,
+          "surf_pred_acc": 80.0,
+          "sem_pred_acc": 80.0,
+          "constraint_recall": 85.0,
+          "quant_acc": 92.0,
+          "branch_acc": 92.0,
+          "surf_exact_rate": 48.0,
+          "sem_exact_rate": 60.0
+        },
+        "conditional_branch": {
+          "total": 28,
+          "surf_pred_acc": 53.57,
+          "sem_pred_acc": 57.14,
+          "constraint_recall": 59.46,
+          "quant_acc": 75.0,
+          "branch_acc": 75.0,
+          "surf_exact_rate": 17.86,
+          "sem_exact_rate": 21.43
+        },
+        "multi_adverbial": {
+          "total": 23,
+          "surf_pred_acc": 86.96,
+          "sem_pred_acc": 86.96,
+          "constraint_recall": 82.35,
+          "quant_acc": 73.91,
+          "branch_acc": 86.96,
+          "surf_exact_rate": 47.83,
+          "sem_exact_rate": 52.17
+        },
+        "multi_attributive": {
+          "total": 22,
+          "surf_pred_acc": 68.18,
+          "sem_pred_acc": 72.73,
+          "constraint_recall": 42.86,
+          "quant_acc": 90.91,
+          "branch_acc": 90.91,
+          "surf_exact_rate": 27.27,
+          "sem_exact_rate": 45.45
+        },
+        "multi_complement": {
+          "total": 30,
+          "surf_pred_acc": 60.0,
+          "sem_pred_acc": 63.33,
+          "constraint_recall": 77.78,
+          "quant_acc": 83.33,
+          "branch_acc": 90.0,
+          "surf_exact_rate": 23.33,
+          "sem_exact_rate": 33.33
+        },
+        "multi_event_nesting": {
+          "total": 25,
+          "surf_pred_acc": 8.0,
+          "sem_pred_acc": 8.0,
+          "constraint_recall": 25.71,
+          "quant_acc": 44.0,
+          "branch_acc": 48.0,
+          "surf_exact_rate": 0.0,
+          "sem_exact_rate": 0.0
+        },
+        "multi_param_interaction": {
+          "total": 24,
+          "surf_pred_acc": 62.5,
+          "sem_pred_acc": 62.5,
+          "constraint_recall": 64.52,
+          "quant_acc": 75.0,
+          "branch_acc": 70.83,
+          "surf_exact_rate": 29.17,
+          "sem_exact_rate": 29.17
+        },
+        "negative_condition": {
+          "total": 39,
+          "surf_pred_acc": 51.28,
+          "sem_pred_acc": 53.85,
+          "constraint_recall": 60.98,
+          "quant_acc": 61.54,
+          "branch_acc": 61.54,
+          "surf_exact_rate": 35.9,
+          "sem_exact_rate": 41.03
+        },
+        "numeric_quantifier": {
+          "total": 30,
+          "surf_pred_acc": 53.33,
+          "sem_pred_acc": 53.33,
+          "constraint_recall": 50.0,
+          "quant_acc": 70.0,
+          "branch_acc": 70.0,
+          "surf_exact_rate": 30.0,
+          "sem_exact_rate": 30.0
+        },
+        "state_vs_action_confusion": {
+          "total": 27,
+          "surf_pred_acc": 62.96,
+          "sem_pred_acc": 66.67,
+          "constraint_recall": 41.67,
+          "quant_acc": 77.78,
+          "branch_acc": 81.48,
+          "surf_exact_rate": 22.22,
+          "sem_exact_rate": 37.04
+        },
+        "temporal_dependency": {
+          "total": 27,
+          "surf_pred_acc": 70.37,
+          "sem_pred_acc": 70.37,
+          "constraint_recall": 77.14,
+          "quant_acc": 70.37,
+          "branch_acc": 81.48,
+          "surf_exact_rate": 37.04,
+          "sem_exact_rate": 40.74
+        },
+        "universal_quantifier": {
+          "total": 30,
+          "surf_pred_acc": 63.33,
+          "sem_pred_acc": 66.67,
+          "constraint_recall": 76.27,
+          "quant_acc": 76.67,
+          "branch_acc": 76.67,
+          "surf_exact_rate": 50.0,
+          "sem_exact_rate": 56.67
+        }
+      }
+    },
+    "E4_strict": {
+      "arm": "E4_9b_verifier_feedback_strict",
+      "verified_gate_enforced": true,
+      "total_samples": 200,
+      "plan_verified_count": 199,
+      "plan_verified_rate": 99.5,
+      "surface_exact_metrics": {
+        "core_predicate_accuracy": 76.5,
+        "core_predicate_hits": "153/200",
+        "role_precision": 77.95,
+        "role_recall": 72.21,
+        "role_f1": 74.97,
+        "param_role_accuracy": 84.84,
+        "exact_full_structure_match_rate": 39.5,
+        "exact_match_hits": "79/200"
+      },
+      "semantic_conditioned_metrics": {
+        "conditioned_predicate_accuracy": 78.0,
+        "conditioned_predicate_hits": "156/200",
+        "semantic_role_precision": 86.99,
+        "semantic_role_recall": 81.0,
+        "semantic_role_f1": 83.89,
+        "semantic_role_accuracy": 89.03,
+        "full_event_semantic_match_rate": 48.5,
+        "full_event_semantic_hits": "97/200"
+      },
+      "shared_strict_logic_metrics": {
+        "key_constraint_recall": 90.6,
+        "key_constraint_omission_rate": 9.4,
+        "key_constraint_hits": "212/234",
+        "quantifier_accuracy": 92.0,
+        "quantifier_hits": "184/200",
+        "conditional_branch_accuracy": 98.5,
+        "conditional_branch_positive_recall": 100.0,
+        "conditional_branch_pos_hits": "30/30"
+      },
+      "verifier_confusion_surface": {
+        "true_accept": 79,
+        "false_accept": 120,
+        "true_reject": 0,
+        "false_reject": 1
+      },
+      "verifier_confusion_semantic": {
+        "true_accept": 97,
+        "false_accept": 102,
+        "true_reject": 0,
+        "false_reject": 1
+      },
+      "revisions_total": 42,
+      "revisions_distribution": {
+        "0": 163,
+        "1": 33,
+        "2": 3,
+        "3": 1
+      },
+      "usage": {
+        "calls": 242,
+        "prompt_tokens": 692338,
+        "completion_tokens": 69975,
+        "total_tokens": 762313,
+        "sum_request_sec": 1351.408,
+        "parallel_wall_sec": 227.876
+      },
+      "failure_count_surface": 121,
+      "failure_count_semantic": 103,
+      "failure_attribution": {
+        "event_role_identification_failure": 63,
+        "lexical_syntactic_parse_failure": 33,
+        "logical_constraint_loss": 19,
+        "task_structure_omission": 6
+      },
+      "by_phenomenon": {
+        "complex_svo": {
+          "total": 25,
+          "surf_pred_acc": 88.0,
+          "sem_pred_acc": 88.0,
+          "constraint_recall": 95.0,
+          "quant_acc": 100.0,
+          "branch_acc": 100.0,
+          "surf_exact_rate": 48.0,
+          "sem_exact_rate": 64.0
+        },
+        "conditional_branch": {
+          "total": 28,
+          "surf_pred_acc": 67.86,
+          "sem_pred_acc": 71.43,
+          "constraint_recall": 89.19,
+          "quant_acc": 100.0,
+          "branch_acc": 100.0,
+          "surf_exact_rate": 28.57,
+          "sem_exact_rate": 32.14
+        },
+        "multi_adverbial": {
+          "total": 23,
+          "surf_pred_acc": 95.65,
+          "sem_pred_acc": 95.65,
+          "constraint_recall": 97.06,
+          "quant_acc": 82.61,
+          "branch_acc": 95.65,
+          "surf_exact_rate": 52.17,
+          "sem_exact_rate": 56.52
+        },
+        "multi_attributive": {
+          "total": 22,
+          "surf_pred_acc": 77.27,
+          "sem_pred_acc": 81.82,
+          "constraint_recall": 57.14,
+          "quant_acc": 100.0,
+          "branch_acc": 100.0,
+          "surf_exact_rate": 31.82,
+          "sem_exact_rate": 54.55
+        },
+        "multi_complement": {
+          "total": 30,
+          "surf_pred_acc": 66.67,
+          "sem_pred_acc": 70.0,
+          "constraint_recall": 88.89,
+          "quant_acc": 93.33,
+          "branch_acc": 100.0,
+          "surf_exact_rate": 26.67,
+          "sem_exact_rate": 40.0
+        },
+        "multi_event_nesting": {
+          "total": 25,
+          "surf_pred_acc": 20.0,
+          "sem_pred_acc": 20.0,
+          "constraint_recall": 77.14,
+          "quant_acc": 76.0,
+          "branch_acc": 92.0,
+          "surf_exact_rate": 4.0,
+          "sem_exact_rate": 8.0
+        },
+        "multi_param_interaction": {
+          "total": 24,
+          "surf_pred_acc": 83.33,
+          "sem_pred_acc": 83.33,
+          "constraint_recall": 96.77,
+          "quant_acc": 91.67,
+          "branch_acc": 95.83,
+          "surf_exact_rate": 33.33,
+          "sem_exact_rate": 37.5
+        },
+        "negative_condition": {
+          "total": 39,
+          "surf_pred_acc": 74.36,
+          "sem_pred_acc": 76.92,
+          "constraint_recall": 91.46,
+          "quant_acc": 87.18,
+          "branch_acc": 97.44,
+          "surf_exact_rate": 48.72,
+          "sem_exact_rate": 56.41
+        },
+        "numeric_quantifier": {
+          "total": 30,
+          "surf_pred_acc": 70.0,
+          "sem_pred_acc": 70.0,
+          "constraint_recall": 89.13,
+          "quant_acc": 93.33,
+          "branch_acc": 100.0,
+          "surf_exact_rate": 40.0,
+          "sem_exact_rate": 40.0
+        },
+        "state_vs_action_confusion": {
+          "total": 27,
+          "surf_pred_acc": 81.48,
+          "sem_pred_acc": 85.19,
+          "constraint_recall": 83.33,
+          "quant_acc": 96.3,
+          "branch_acc": 100.0,
+          "surf_exact_rate": 33.33,
+          "sem_exact_rate": 55.56
+        },
+        "temporal_dependency": {
+          "total": 27,
+          "surf_pred_acc": 81.48,
+          "sem_pred_acc": 81.48,
+          "constraint_recall": 94.29,
+          "quant_acc": 85.19,
+          "branch_acc": 96.3,
+          "surf_exact_rate": 40.74,
+          "sem_exact_rate": 48.15
+        },
+        "universal_quantifier": {
+          "total": 30,
+          "surf_pred_acc": 70.0,
+          "sem_pred_acc": 73.33,
+          "constraint_recall": 91.53,
+          "quant_acc": 90.0,
+          "branch_acc": 96.67,
+          "surf_exact_rate": 56.67,
+          "sem_exact_rate": 63.33
+        }
+      }
+    }
+  },
+  "phase2a_r_b_30_tasks": {
+    "paused_env_conflict_tasks": {
+      "CT10": {
+        "conflict_reason": "ScienceWorld 官方 30 类任务中无 litmus paper / acid-base pH 评测任务",
+        "e4_plan_status": "UNSUPPORTED_ENVIRONMENT",
+        "e4_env_grounding_status": "UNSUPPORTED_ENVIRONMENT",
+        "executable": false,
+        "gate_results": {
+          "T1_events_and_frames": false,
+          "T2_dag_acyclic": true,
+          "T3_parallel_groups_valid": true,
+          "T4_conditional_branches_valid": true,
+          "T5_io_contracts_complete": true,
+          "T6_completeness_and_final_goal": false,
+          "T7_env_affordance_grounded": false,
+          "T8_security_and_clean_args": true,
+          "T9_no_unverified_goal_substitution": false
+        },
+        "hard_errors": [
+          {
+            "gate_id": "T9_no_unverified_goal_substitution",
+            "field_path": "task_contract.env_grounding_status",
+            "message": "UNSUPPORTED_ENVIRONMENT: ScienceWorld official 30-task simulator does not support 'litmus_paper_ph_task' (matched 'Test the pH').",
+            "evidence": "ScienceWorld official 30-task simulator does not support 'litmus_paper_ph_task' (matched 'Test the pH').",
+            "required_fix": "Report UNSUPPORTED_ENVIRONMENT honestly; do NOT silently substitute unsupported apps or task requirements."
+          },
+          {
+            "gate_id": "T9_no_unverified_goal_substitution",
+            "field_path": "unsupported_capabilities",
+            "message": "Planner identified unsupported environment capabilities: [\"ScienceWorld official 30-task simulator does not support 'litmus_paper_ph_task' (matched 'Test the pH').\"].",
+            "evidence": "[\"ScienceWorld official 30-task simulator does not support 'litmus_paper_ph_task' (matched 'Test the pH').\"]",
+            "required_fix": "Keep status=UNSUPPORTED_ENVIRONMENT; do not execute or substitute user goal."
+          },
+          {
+            "gate_id": "T1_events_and_frames",
+            "field_path": "events",
+            "message": "Complex task must decompose into >=2 events, got 0.",
+            "evidence": "len=0",
+            "required_fix": "Decompose all necessary subtasks into separate events with unique event_id (E1, E2, ...)."
+          },
+          {
+            "gate_id": "T6_completeness_and_final_goal",
+            "field_path": "final_acceptance_criteria",
+            "message": "Missing final_acceptance_criteria.",
+            "evidence": "",
+            "required_fix": "List all explicit end-to-end acceptance criteria required by the instruction."
+          }
+        ]
+      },
+      "CT19": {
+        "conflict_reason": "AppWorld 官方 11 个应用中不存在 calendar 应用",
+        "e4_plan_status": "UNSUPPORTED_ENVIRONMENT",
+        "e4_env_grounding_status": "UNSUPPORTED_ENVIRONMENT",
+        "executable": false,
+        "gate_results": {
+          "T1_events_and_frames": false,
+          "T2_dag_acyclic": true,
+          "T3_parallel_groups_valid": true,
+          "T4_conditional_branches_valid": true,
+          "T5_io_contracts_complete": true,
+          "T6_completeness_and_final_goal": false,
+          "T7_env_affordance_grounded": false,
+          "T8_security_and_clean_args": true,
+          "T9_no_unverified_goal_substitution": false
+        },
+        "hard_errors": [
+          {
+            "gate_id": "T9_no_unverified_goal_substitution",
+            "field_path": "task_contract.env_grounding_status",
+            "message": "UNSUPPORTED_ENVIRONMENT: AppWorld does not support required app 'calendar' (matched 'Search the calendar'; official apps: ['amazon', 'api_docs', 'file_system', 'gmail', 'phone', 'simple_note', 'splitwise', 'spotify', 'supervisor', 'todoist', 'venmo']).",
+            "evidence": "AppWorld does not support required app 'calendar' (matched 'Search the calendar'; official apps: ['amazon', 'api_docs', 'file_system', 'gmail', 'phone', 'simple_note', 'splitwise', 'spotify', 'supervisor', 'todoist', 'venmo']).",
+            "required_fix": "Report UNSUPPORTED_ENVIRONMENT honestly; do NOT silently substitute unsupported apps or task requirements."
+          },
+          {
+            "gate_id": "T9_no_unverified_goal_substitution",
+            "field_path": "unsupported_capabilities",
+            "message": "Planner identified unsupported environment capabilities: [\"AppWorld does not support required app 'calendar' (matched 'Search the calendar'; official apps: ['amazon', 'api_docs', 'file_system', 'gmail', 'phone', 'simple_note', 'splitwise', 'spotify', 'supervisor', 'todoist', 'venmo']).\"].",
+            "evidence": "[\"AppWorld does not support required app 'calendar' (matched 'Search the calendar'; official apps: ['amazon', 'api_docs', 'file_system', 'gmail', 'phone', 'simple_note', 'splitwise', 'spotify', 'supervisor', 'todoist', 'venmo']).\"]",
+            "required_fix": "Keep status=UNSUPPORTED_ENVIRONMENT; do not execute or substitute user goal."
+          },
+          {
+            "gate_id": "T1_events_and_frames",
+            "field_path": "events",
+            "message": "Complex task must decompose into >=2 events, got 0.",
+            "evidence": "len=0",
+            "required_fix": "Decompose all necessary subtasks into separate events with unique event_id (E1, E2, ...)."
+          },
+          {
+            "gate_id": "T6_completeness_and_final_goal",
+            "field_path": "final_acceptance_criteria",
+            "message": "Missing final_acceptance_criteria.",
+            "evidence": "",
+            "required_fix": "List all explicit end-to-end acceptance criteria required by the instruction."
+          }
+        ]
+      },
+      "CT20": {
+        "conflict_reason": "AppWorld 官方 11 个应用中不存在 bank 应用",
+        "e4_plan_status": "UNSUPPORTED_ENVIRONMENT",
+        "e4_env_grounding_status": "UNSUPPORTED_ENVIRONMENT",
+        "executable": false,
+        "gate_results": {
+          "T1_events_and_frames": false,
+          "T2_dag_acyclic": true,
+          "T3_parallel_groups_valid": true,
+          "T4_conditional_branches_valid": true,
+          "T5_io_contracts_complete": true,
+          "T6_completeness_and_final_goal": false,
+          "T7_env_affordance_grounded": false,
+          "T8_security_and_clean_args": true,
+          "T9_no_unverified_goal_substitution": false
+        },
+        "hard_errors": [
+          {
+            "gate_id": "T9_no_unverified_goal_substitution",
+            "field_path": "task_contract.env_grounding_status",
+            "message": "UNSUPPORTED_ENVIRONMENT: AppWorld does not support required app 'bank' (matched 'bank transactions'; official apps: ['amazon', 'api_docs', 'file_system', 'gmail', 'phone', 'simple_note', 'splitwise', 'spotify', 'supervisor', 'todoist', 'venmo']).",
+            "evidence": "AppWorld does not support required app 'bank' (matched 'bank transactions'; official apps: ['amazon', 'api_docs', 'file_system', 'gmail', 'phone', 'simple_note', 'splitwise', 'spotify', 'supervisor', 'todoist', 'venmo']).",
+            "required_fix": "Report UNSUPPORTED_ENVIRONMENT honestly; do NOT silently substitute unsupported apps or task requirements."
+          },
+          {
+            "gate_id": "T9_no_unverified_goal_substitution",
+            "field_path": "unsupported_capabilities",
+            "message": "Planner identified unsupported environment capabilities: [\"AppWorld does not support required app 'bank' (matched 'bank transactions'; official apps: ['amazon', 'api_docs', 'file_system', 'gmail', 'phone', 'simple_note', 'splitwise', 'spotify', 'supervisor', 'todoist', 'venmo']).\"].",
+            "evidence": "[\"AppWorld does not support required app 'bank' (matched 'bank transactions'; official apps: ['amazon', 'api_docs', 'file_system', 'gmail', 'phone', 'simple_note', 'splitwise', 'spotify', 'supervisor', 'todoist', 'venmo']).\"]",
+            "required_fix": "Keep status=UNSUPPORTED_ENVIRONMENT; do not execute or substitute user goal."
+          },
+          {
+            "gate_id": "T1_events_and_frames",
+            "field_path": "events",
+            "message": "Complex task must decompose into >=2 events, got 0.",
+            "evidence": "len=0",
+            "required_fix": "Decompose all necessary subtasks into separate events with unique event_id (E1, E2, ...)."
+          },
+          {
+            "gate_id": "T6_completeness_and_final_goal",
+            "field_path": "final_acceptance_criteria",
+            "message": "Missing final_acceptance_criteria.",
+            "evidence": "",
+            "required_fix": "List all explicit end-to-end acceptance criteria required by the instruction."
+          }
+        ]
+      }
+    },
+    "key_regression_tasks": {
+      "CT25": {
+        "status": "PLAN_VERIFIED",
+        "revisions": 1,
+        "score": {
+          "total_req": 5,
+          "covered_req": 5,
+          "total_crit": 5,
+          "omitted_crit": 0,
+          "omitted_crit_ids": [],
+          "ref_dep_total": 4,
+          "dep_direct_tp": 3,
+          "dep_direct_pred": 4,
+          "dep_causal_tp": 4,
+          "dep_causal_prec_hit": 3,
+          "dep_causal_pred": 4,
+          "io_complete_events": 5,
+          "io_total_events": 5,
+          "io_gate_ok": true,
+          "fc_covered": 2,
+          "fc_total": 3,
+          "has_cycle": false,
+          "matched_map": {
+            "E4": "E4",
+            "E1": "E1",
+            "E5": "E5",
+            "E2": "E2",
+            "E3": "E3"
+          },
+          "diffs": [
+            "missing_final_criteria=['conditional alert evaluated']"
+          ]
+        }
+      },
+      "CT28": {
+        "status": "PLAN_VERIFIED",
+        "revisions": 0,
+        "score": {
+          "total_req": 4,
+          "covered_req": 4,
+          "total_crit": 4,
+          "omitted_crit": 0,
+          "omitted_crit_ids": [],
+          "ref_dep_total": 3,
+          "dep_direct_tp": 2,
+          "dep_direct_pred": 2,
+          "dep_causal_tp": 3,
+          "dep_causal_prec_hit": 2,
+          "dep_causal_pred": 2,
+          "io_complete_events": 6,
+          "io_total_events": 6,
+          "io_gate_ok": true,
+          "fc_covered": 1,
+          "fc_total": 2,
+          "has_cycle": false,
+          "matched_map": {
+            "E3": "E3",
+            "E1": "E1",
+            "E2": "E2",
+            "E4": "E5"
+          },
+          "diffs": [
+            "missing_final_criteria=['0% regression enforced']"
+          ]
+        }
+      }
+    },
+    "grounded_27": {
+      "E1": {
+        "arm": "E1_pure_rule_parser",
+        "subset": "grounded_27",
+        "verified_gate_enforced": false,
+        "total_tasks": 27,
+        "plan_verified_count": 27,
+        "plan_verified_rate": 100.0,
+        "unsupported_environment_count": 0,
+        "unverified_goal_substitutions": 0,
+        "unverified_plans_executed": 0,
+        "illegal_dependency_cycles": 0,
+        "necessary_event_coverage_rate": 6.06,
+        "necessary_event_hits": "8/132",
+        "critical_event_omission_rate": 93.89,
+        "critical_event_omitted": "123/131",
+        "dependency_causal_recall": 0.0,
+        "dependency_causal_precision": 0.0,
+        "dependency_causal_f1": 0.0,
+        "dependency_direct_f1": 0.0,
+        "dependency_causal_hits": "0/110",
+        "dependency_direct_hits": "0/110",
+        "io_contract_completeness_rate": 6.06,
+        "io_contract_hits": "8/132",
+        "final_goal_coverage_rate": 1.69,
+        "final_goal_hits": "1/59",
+        "verifier_confusion": {
+          "true_accept": 0,
+          "false_accept": 27,
+          "true_reject": 0,
+          "false_reject": 0
+        },
+        "revisions_total": 0,
+        "revisions_distribution": {
+          "0": 27
+        },
+        "usage": {
+          "calls": 0,
+          "total_tokens": 0,
+          "wall_sec": 0.006
+        },
+        "failure_count": 27
+      },
+      "E2": {
+        "arm": "E2_two_stage_9b_direct",
+        "subset": "grounded_27",
+        "verified_gate_enforced": false,
+        "total_tasks": 27,
+        "plan_verified_count": 19,
+        "plan_verified_rate": 70.37,
+        "unsupported_environment_count": 0,
+        "unverified_goal_substitutions": 0,
+        "unverified_plans_executed": 8,
+        "illegal_dependency_cycles": 0,
+        "necessary_event_coverage_rate": 93.18,
+        "necessary_event_hits": "123/132",
+        "critical_event_omission_rate": 6.87,
+        "critical_event_omitted": "9/131",
+        "dependency_causal_recall": 86.36,
+        "dependency_causal_precision": 92.31,
+        "dependency_causal_f1": 89.24,
+        "dependency_direct_f1": 82.59,
+        "dependency_causal_hits": "95/110",
+        "dependency_direct_hits": "83/110",
+        "io_contract_completeness_rate": 99.26,
+        "io_contract_hits": "135/136",
+        "final_goal_coverage_rate": 89.83,
+        "final_goal_hits": "53/59",
+        "verifier_confusion": {
+          "true_accept": 12,
+          "false_accept": 7,
+          "true_reject": 7,
+          "false_reject": 1
+        },
+        "revisions_total": 0,
+        "revisions_distribution": {
+          "0": 27
+        },
+        "usage": {
+          "calls": 75,
+          "prompt_tokens": 113187,
+          "completion_tokens": 53530,
+          "total_tokens": 166717,
+          "sum_request_sec": 633.493
+        },
+        "failure_count": 14
+      },
+      "E3_strict": {
+        "arm": "E3_two_stage_9b_verifier_strict",
+        "subset": "grounded_27",
+        "verified_gate_enforced": true,
+        "total_tasks": 27,
+        "plan_verified_count": 19,
+        "plan_verified_rate": 70.37,
+        "unsupported_environment_count": 0,
+        "unverified_goal_substitutions": 0,
+        "unverified_plans_executed": 0,
+        "illegal_dependency_cycles": 0,
+        "necessary_event_coverage_rate": 68.94,
+        "necessary_event_hits": "91/132",
+        "critical_event_omission_rate": 31.3,
+        "critical_event_omitted": "41/131",
+        "dependency_causal_recall": 62.73,
+        "dependency_causal_precision": 92.65,
+        "dependency_causal_f1": 74.81,
+        "dependency_direct_f1": 69.66,
+        "dependency_causal_hits": "69/110",
+        "dependency_direct_hits": "62/110",
+        "io_contract_completeness_rate": 71.94,
+        "io_contract_hits": "100/139",
+        "final_goal_coverage_rate": 61.02,
+        "final_goal_hits": "36/59",
+        "verifier_confusion": {
+          "true_accept": 12,
+          "false_accept": 7,
+          "true_reject": 7,
+          "false_reject": 1
+        },
+        "revisions_total": 0,
+        "revisions_distribution": {
+          "0": 27
+        },
+        "usage": {
+          "calls": 75,
+          "prompt_tokens": 113187,
+          "completion_tokens": 53530,
+          "total_tokens": 166717,
+          "sum_request_sec": 633.493
+        },
+        "failure_count": 15
+      },
+      "E4_strict": {
+        "arm": "E4_two_stage_9b_feedback_strict",
+        "subset": "grounded_27",
+        "verified_gate_enforced": true,
+        "total_tasks": 27,
+        "plan_verified_count": 24,
+        "plan_verified_rate": 88.89,
+        "unsupported_environment_count": 0,
+        "unverified_goal_substitutions": 0,
+        "unverified_plans_executed": 0,
+        "illegal_dependency_cycles": 0,
+        "necessary_event_coverage_rate": 87.88,
+        "necessary_event_hits": "116/132",
+        "critical_event_omission_rate": 12.21,
+        "critical_event_omitted": "16/131",
+        "dependency_causal_recall": 81.82,
+        "dependency_causal_precision": 93.26,
+        "dependency_causal_f1": 87.16,
+        "dependency_direct_f1": 81.41,
+        "dependency_causal_hits": "90/110",
+        "dependency_direct_hits": "81/110",
+        "io_contract_completeness_rate": 90.65,
+        "io_contract_hits": "126/139",
+        "final_goal_coverage_rate": 76.27,
+        "final_goal_hits": "45/59",
+        "verifier_confusion": {
+          "true_accept": 13,
+          "false_accept": 11,
+          "true_reject": 2,
+          "false_reject": 1
+        },
+        "revisions_total": 14,
+        "revisions_distribution": {
+          "0": 19,
+          "1": 5,
+          "3": 3
+        },
+        "usage": {
+          "calls": 89,
+          "prompt_tokens": 145538,
+          "completion_tokens": 81532,
+          "total_tokens": 227070,
+          "sum_request_sec": 910.964
+        },
+        "failure_count": 14
+      },
+      "E4_all": {
+        "arm": "E4_two_stage_9b_feedback_all",
+        "subset": "grounded_27",
+        "verified_gate_enforced": false,
+        "total_tasks": 27,
+        "plan_verified_count": 24,
+        "plan_verified_rate": 88.89,
+        "unsupported_environment_count": 0,
+        "unverified_goal_substitutions": 0,
+        "unverified_plans_executed": 3,
+        "illegal_dependency_cycles": 0,
+        "necessary_event_coverage_rate": 95.45,
+        "necessary_event_hits": "126/132",
+        "critical_event_omission_rate": 4.58,
+        "critical_event_omitted": "6/131",
+        "dependency_causal_recall": 89.09,
+        "dependency_causal_precision": 92.55,
+        "dependency_causal_f1": 90.79,
+        "dependency_direct_f1": 83.33,
+        "dependency_causal_hits": "98/110",
+        "dependency_direct_hits": "85/110",
+        "io_contract_completeness_rate": 100.0,
+        "io_contract_hits": "141/141",
+        "final_goal_coverage_rate": 89.83,
+        "final_goal_hits": "53/59",
+        "verifier_confusion": {
+          "true_accept": 13,
+          "false_accept": 11,
+          "true_reject": 2,
+          "false_reject": 1
+        },
+        "revisions_total": 14,
+        "revisions_distribution": {
+          "0": 19,
+          "1": 5,
+          "3": 3
+        },
+        "usage": {
+          "calls": 89,
+          "prompt_tokens": 145538,
+          "completion_tokens": 81532,
+          "total_tokens": 227070,
+          "sum_request_sec": 910.964
+        },
+        "failure_count": 13
+      }
+    },
+    "full_30": {
+      "E4_strict": {
+        "arm": "E4_two_stage_9b_feedback_strict",
+        "subset": "full_30",
+        "verified_gate_enforced": true,
+        "total_tasks": 30,
+        "plan_verified_count": 24,
+        "plan_verified_rate": 80.0,
+        "unsupported_environment_count": 3,
+        "unverified_goal_substitutions": 0,
+        "unverified_plans_executed": 0,
+        "illegal_dependency_cycles": 0,
+        "necessary_event_coverage_rate": 80.56,
+        "necessary_event_hits": "116/144",
+        "critical_event_omission_rate": 19.58,
+        "critical_event_omitted": "28/143",
+        "dependency_causal_recall": 75.63,
+        "dependency_causal_precision": 93.26,
+        "dependency_causal_f1": 83.52,
+        "dependency_direct_f1": 77.88,
+        "dependency_causal_hits": "90/119",
+        "dependency_direct_hits": "81/119",
+        "io_contract_completeness_rate": 83.44,
+        "io_contract_hits": "126/151",
+        "final_goal_coverage_rate": 69.23,
+        "final_goal_hits": "45/65",
+        "verifier_confusion": {
+          "true_accept": 13,
+          "false_accept": 11,
+          "true_reject": 5,
+          "false_reject": 1
+        },
+        "revisions_total": 14,
+        "revisions_distribution": {
+          "0": 22,
+          "1": 5,
+          "3": 3
+        },
+        "usage": {
+          "calls": 89,
+          "prompt_tokens": 145538,
+          "completion_tokens": 81532,
+          "total_tokens": 227070,
+          "sum_request_sec": 910.964,
+          "parallel_wall_sec": 218.248
+        },
+        "failure_count": 17
+      }
+    }
+  }
+}
