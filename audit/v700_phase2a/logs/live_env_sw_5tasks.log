@@ -1,0 +1,7 @@
+================ [PHASE 2A LIVE VERIFICATION: 5 SCIENCEWORLD TASKS] ================
+  [SW LIVE] scienceworld-grow-fruit-53                                 | status=PLAN_VERIFIED ev=11 dep=12 rev=1 T7=True unmapped=['complete']
+  [SW LIVE] scienceworld-test-conductivity-of-unknown-substances-262   | status=PLAN_VERIFIED ev=4 dep=3 rev=0 T7=True unmapped=[]
+  [SW LIVE] scienceworld-use-thermometer-141                           | status=PLAN_UNVERIFIED ev=6 dep=5 rev=3 T7=True unmapped=[]
+  [SW LIVE] scienceworld-find-animal-0                                 | status=PLAN_VERIFIED ev=2 dep=1 rev=0 T7=True unmapped=[]
+  [SW LIVE] scienceworld-lifespan-longest-lived-then-shortest-lived-52 | status=PLAN_VERIFIED ev=6 dep=6 rev=0 T7=True unmapped=['complete']
+Saved SW live verification -> /media/jph/dddfd381-f301-4b03-8307-54916e94bc03/Applications/ResearchWorkbench/projects/skill-evolution/skill_evolution_review_repo/audit/v700_phase2a/logs/live_env_sw_5tasks.json

@@ -1,0 +1,31 @@
+[SHA256 VERIFIED] 200-sample=4eb79456283efa46... | 30-task=509082b1d25d83d1...
+
+================ [PART A] 200-SAMPLE EVENT SEMANTICS (E1–E4) ================
+[2A-A E1] pred=51.5% roleF1=32.79% cRec=54.7% quant=75.5% brPos=43.33% exact=10.0% wall=0.033s
+  [2A-A 9B progress] 25/200 elapsed=21.0s
+  [2A-A 9B progress] 50/200 elapsed=36.9s
+  [2A-A 9B progress] 75/200 elapsed=53.0s
+  [2A-A 9B progress] 100/200 elapsed=74.0s
+  [2A-A 9B progress] 125/200 elapsed=91.2s
+  [2A-A 9B progress] 150/200 elapsed=110.8s
+  [2A-A 9B progress] 175/200 elapsed=132.3s
+  [2A-A 9B progress] 200/200 elapsed=155.0s
+[2A-A E2       ] ver=180/200 | pred=77.0% roleF1=69.69% cRec=88.89% quant=90.0% brPos=90.0% exact=30.0% (60/200) | FA=121 FR=1 rev=0
+[2A-A E3_strict] ver=180/200 | pred=72.0% roleF1=66.49% cRec=81.2% quant=85.5% brPos=90.0% exact=29.5% (59/200) | FA=121 FR=1 rev=0
+[2A-A E4_strict] ver=200/200 | pred=77.0% roleF1=69.77% cRec=89.74% quant=92.5% brPos=93.33% exact=31.5% (63/200) | FA=137 FR=0 rev=21
+[2A-A E4_all   ] ver=200/200 | pred=77.0% roleF1=69.77% cRec=89.74% quant=92.5% brPos=93.33% exact=31.5% (63/200) | FA=137 FR=0 rev=21
+
+================ [PART B] 30 COMPLEX LONG-HORIZON TASKS (E1–E4) ================
+  [2A-B 9B progress] 5/30 latest=CT09 PLAN_VERIFIED->PLAN_VERIFIED ev=5 rev=0 elapsed=30.0s
+  [2A-B 9B progress] 10/30 latest=CT11 PLAN_VERIFIED->PLAN_VERIFIED ev=6 rev=0 elapsed=44.7s
+  [2A-B 9B progress] 15/30 latest=CT15 PLAN_VERIFIED->PLAN_VERIFIED ev=7 rev=0 elapsed=58.3s
+  [2A-B 9B progress] 20/30 latest=CT19 PLAN_UNVERIFIED->PLAN_VERIFIED ev=5 rev=1 elapsed=83.4s
+  [2A-B 9B progress] 25/30 latest=CT27 PLAN_VERIFIED->PLAN_VERIFIED ev=6 rev=0 elapsed=102.2s
+  [2A-B 9B progress] 30/30 latest=CT28 PLAN_UNVERIFIED->PLAN_UNVERIFIED ev=7 rev=3 elapsed=169.2s
+[2A-B 27-E1       ] ver=27/27 | nec=6.06% critOmit=93.89% (123/131) | depCausalF1=0.0% (directF1=0.0%) | io=6.06% | goal=1.69% | cyc=0 unvExec=0 rev=0
+[2A-B 27-E2       ] ver=20/27 | nec=95.45% critOmit=4.58% (6/131) | depCausalF1=86.35% (directF1=67.42%) | io=98.92% | goal=86.44% | cyc=0 unvExec=7 rev=0
+[2A-B 27-E3       ] ver=20/27 | nec=71.97% critOmit=27.48% (36/131) | depCausalF1=77.84% (directF1=59.63%) | io=80.72% | goal=69.49% | cyc=0 unvExec=0 rev=0
+[2A-B 27-E4_strict] ver=25/27 | nec=88.64% critOmit=11.45% (15/131) | depCausalF1=84.94% (directF1=67.05%) | io=95.0% | goal=83.05% | cyc=0 unvExec=0 rev=13
+[2A-B 30-E4_strict] ver=28/30 | nec=88.89% critOmit=11.19% (16/143) | depCausalF1=84.9% (directF1=65.61%) | io=95.48% | goal=83.08% | cyc=0 unvExec=0 rev=15
+
+Saved full E1–E4 benchmark results -> /media/jph/dddfd381-f301-4b03-8307-54916e94bc03/Applications/ResearchWorkbench/projects/skill-evolution/skill_evolution_review_repo/audit/v700_phase2a/phase2a_e1_e4_results_raw.json

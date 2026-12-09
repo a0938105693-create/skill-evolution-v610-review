@@ -1,0 +1,554 @@
+{
+  "env": "appworld",
+  "python": "/media/jph/dddfd381-f301-4b03-8307-54916e94bc03/anaconda3/envs/appworld/bin/python",
+  "appworld_root": "/media/jph/dddfd381-f301-4b03-8307-54916e94bc03/下载/benchmarks/appworld",
+  "total_tasks": 5,
+  "plan_verified_count": 3,
+  "io_chain_verified_count": 5,
+  "dag_acyclic_count": 5,
+  "affordance_verified_count": 5,
+  "all_apps_live_api_grounded": true,
+  "records": [
+    {
+      "task_id": "302c169_3",
+      "instruction": "I am going on a vacation. Move my go-to-sleep phone alarm to 20 minutes later and disable the rest.",
+      "plan_status": "PLAN_UNVERIFIED",
+      "executable": false,
+      "revisions_performed": 3,
+      "event_count": 7,
+      "dependency_count": 8,
+      "events_summary": [
+        {
+          "event_id": "E1",
+          "predicate": "locate",
+          "object": "phone app",
+          "inputs": [
+            "env"
+          ],
+          "outputs": [
+            "phone_app_location"
+          ],
+          "intermediate_state": "S_mid_1: phone app icon found in home screen or app drawer"
+        },
+        {
+          "event_id": "E2",
+          "predicate": "open",
+          "object": "phone app",
+          "inputs": [
+            "phone_app_location"
+          ],
+          "outputs": [
+            "phone_app_open"
+          ],
+          "intermediate_state": "S_mid_2: phone app main screen displayed"
+        },
+        {
+          "event_id": "E3",
+          "predicate": "locate",
+          "object": "go-to-sleep alarm",
+          "inputs": [
+            "phone_app_open"
+          ],
+          "outputs": [
+            "go_to_sleep_alarm_id"
+          ],
+          "intermediate_state": "S_mid_3: alarm list displayed, target alarm identified by name or time"
+        },
+        {
+          "event_id": "E4",
+          "predicate": "move",
+          "object": "go-to-sleep alarm",
+          "inputs": [
+            "go_to_sleep_alarm_id"
+          ],
+          "outputs": [
+            "go_to_sleep_alarm_modified"
+          ],
+          "intermediate_state": "S_mid_4: alarm time updated from original to new time"
+        },
+        {
+          "event_id": "E5",
+          "predicate": "locate",
+          "object": "other alarms",
+          "inputs": [
+            "phone_app_open",
+            "go_to_sleep_alarm_id"
+          ],
+          "outputs": [
+            "other_alarms_list"
+          ],
+          "intermediate_state": "S_mid_5: full alarm list retrieved, go-to-sleep alarm excluded from selection"
+        },
+        {
+          "event_id": "E6",
+          "predicate": "deactivate",
+          "object": "other alarms",
+          "inputs": [
+            "other_alarms_list"
+          ],
+          "outputs": [
+            "other_alarms_disabled"
+          ],
+          "intermediate_state": "S_mid_6: each alarm in the list is switched to off state"
+        },
+        {
+          "event_id": "E7",
+          "predicate": "verify",
+          "object": "alarm configuration",
+          "inputs": [
+            "go_to_sleep_alarm_modified",
+            "other_alarms_disabled"
+          ],
+          "outputs": [
+            "alarm_config_verified"
+          ],
+          "intermediate_state": "S_mid_7: final state checked, go-to-sleep alarm active, others inactive"
+        }
+      ],
+      "mentioned_official_apps": [
+        "phone",
+        "supervisor"
+      ],
+      "live_api_counts_per_app": {
+        "phone": 30,
+        "supervisor": 6
+      },
+      "all_referenced_apps_have_live_apis": true,
+      "io_chain_verified": true,
+      "dag_acyclic_verified": true,
+      "affordance_gate_verified": true,
+      "security_no_secret_leak": true,
+      "live_probes": [
+        {
+          "probe": "show_app_descriptions",
+          "obs": "Execution failed. Traceback:\n  File \"<python-input>\", line 1, in <module>\n    print(list(apis.api_docs.show_app_descriptions().keys()))\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAttributeError: 'list' object has no attribute 'keys'",
+          "is_error": true
+        },
+        {
+          "probe": "supervisor_profile_keys",
+          "obs": "profile_keys: ['birthday', 'email', 'first_name', 'last_name', 'phone_number', 'sex']\n",
+          "is_error": false
+        },
+        {
+          "probe": "account_names",
+          "obs": "[\n \"amazon\",\n \"file_system\",\n \"gmail\",\n \"phone\",\n \"simple_note\",\n \"splitwise\",\n \"spotify\",\n \"todoist\",\n \"venmo\"\n]\n",
+          "is_error": false
+        }
+      ],
+      "usage": {
+        "calls": 4,
+        "prompt_tokens": 8557,
+        "completion_tokens": 7216,
+        "total_tokens": 15773,
+        "wall_sec": 0.0
+      },
+      "wall_sec": 69.18
+    },
+    {
+      "task_id": "60d0b5b_1",
+      "instruction": "The last Venmo payment request I sent to Robert was an accident and they approved it. Send them the money back.",
+      "plan_status": "PLAN_VERIFIED",
+      "executable": true,
+      "revisions_performed": 0,
+      "event_count": 6,
+      "dependency_count": 5,
+      "events_summary": [
+        {
+          "event_id": "E1",
+          "predicate": "locate",
+          "object": "venmo",
+          "inputs": [
+            "env"
+          ],
+          "outputs": [
+            "venmo_app"
+          ],
+          "intermediate_state": "S_mid_1: Agent identifies 'venmo' in available apps list"
+        },
+        {
+          "event_id": "E2",
+          "predicate": "open",
+          "object": "venmo_app",
+          "inputs": [
+            "venmo_app"
+          ],
+          "outputs": [
+            "venmo_interface"
+          ],
+          "intermediate_state": "S_mid_2: Venmo application window is displayed"
+        },
+        {
+          "event_id": "E3",
+          "predicate": "search",
+          "object": "robert",
+          "inputs": [
+            "venmo_interface"
+          ],
+          "outputs": [
+            "robert_contact"
+          ],
+          "intermediate_state": "S_mid_3: Agent searches contacts for 'Robert'"
+        },
+        {
+          "event_id": "E4",
+          "predicate": "list",
+          "object": "robert_contact",
+          "inputs": [
+            "robert_contact"
+          ],
+          "outputs": [
+            "last_payment_record"
+          ],
+          "intermediate_state": "S_mid_4: Agent reviews transaction history and isolates the most recent payment"
+        },
+        {
+          "event_id": "E5",
+          "predicate": "refund",
+          "object": "last_payment_record",
+          "inputs": [
+            "last_payment_record"
+          ],
+          "outputs": [
+            "refund_request"
+          ],
+          "intermediate_state": "S_mid_5: Agent initiates the 'send money back' action for the specific transaction"
+        },
+        {
+          "event_id": "E6",
+          "predicate": "verify",
+          "object": "refund_request",
+          "inputs": [
+            "refund_request"
+          ],
+          "outputs": [
+            "refund_confirmed"
+          ],
+          "intermediate_state": "S_mid_6: Agent checks transaction status to ensure money was sent back"
+        }
+      ],
+      "mentioned_official_apps": [
+        "venmo"
+      ],
+      "live_api_counts_per_app": {
+        "venmo": 54
+      },
+      "all_referenced_apps_have_live_apis": true,
+      "io_chain_verified": true,
+      "dag_acyclic_verified": true,
+      "affordance_gate_verified": true,
+      "security_no_secret_leak": true,
+      "live_probes": [
+        {
+          "probe": "show_app_descriptions",
+          "obs": "Execution failed. Traceback:\n  File \"<python-input>\", line 1, in <module>\n    print(list(apis.api_docs.show_app_descriptions().keys()))\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAttributeError: 'list' object has no attribute 'keys'",
+          "is_error": true
+        },
+        {
+          "probe": "supervisor_profile_keys",
+          "obs": "profile_keys: ['birthday', 'email', 'first_name', 'last_name', 'phone_number', 'sex']\n",
+          "is_error": false
+        },
+        {
+          "probe": "account_names",
+          "obs": "[\n \"amazon\",\n \"file_system\",\n \"gmail\",\n \"phone\",\n \"simple_note\",\n \"splitwise\",\n \"spotify\",\n \"todoist\",\n \"venmo\"\n]\n",
+          "is_error": false
+        }
+      ],
+      "usage": {
+        "calls": 1,
+        "prompt_tokens": 1456,
+        "completion_tokens": 1356,
+        "total_tokens": 2812,
+        "wall_sec": 0.0
+      },
+      "wall_sec": 12.883
+    },
+    {
+      "task_id": "07b42fd_1",
+      "instruction": "Follow all the classical artists on Spotify that have at least 22 followers.",
+      "plan_status": "PLAN_VERIFIED",
+      "executable": true,
+      "revisions_performed": 0,
+      "event_count": 6,
+      "dependency_count": 5,
+      "events_summary": [
+        {
+          "event_id": "E1",
+          "predicate": "open",
+          "object": "spotify",
+          "inputs": [
+            "env"
+          ],
+          "outputs": [
+            "spotify_session"
+          ],
+          "intermediate_state": "S_mid_1: spotify app launched successfully"
+        },
+        {
+          "event_id": "E2",
+          "predicate": "search",
+          "object": "classical artists",
+          "inputs": [
+            "spotify_session"
+          ],
+          "outputs": [
+            "classical_artists_list"
+          ],
+          "intermediate_state": "S_mid_2: search query executed for 'classical'"
+        },
+        {
+          "event_id": "E3",
+          "predicate": "filter",
+          "object": "classical_artists_list",
+          "inputs": [
+            "classical_artists_list"
+          ],
+          "outputs": [
+            "qualified_artists_list"
+          ],
+          "intermediate_state": "S_mid_3: follower count checked for each artist"
+        },
+        {
+          "event_id": "E4",
+          "predicate": "follow",
+          "object": "qualified_artists_list",
+          "inputs": [
+            "qualified_artists_list"
+          ],
+          "outputs": [
+            "followed_artists_list"
+          ],
+          "intermediate_state": "S_mid_4: follow action executed for each artist"
+        },
+        {
+          "event_id": "E5",
+          "predicate": "verify",
+          "object": "followed_artists_list",
+          "inputs": [
+            "followed_artists_list"
+          ],
+          "outputs": [
+            "verification_report"
+          ],
+          "intermediate_state": "S_mid_5: follow status checked for each artist"
+        },
+        {
+          "event_id": "E6",
+          "predicate": "complete",
+          "object": "verification_report",
+          "inputs": [
+            "verification_report"
+          ],
+          "outputs": [
+            "task_complete"
+          ],
+          "intermediate_state": "S_mid_6: task completion confirmed"
+        }
+      ],
+      "mentioned_official_apps": [
+        "spotify"
+      ],
+      "live_api_counts_per_app": {
+        "spotify": 91
+      },
+      "all_referenced_apps_have_live_apis": true,
+      "io_chain_verified": true,
+      "dag_acyclic_verified": true,
+      "affordance_gate_verified": true,
+      "security_no_secret_leak": true,
+      "live_probes": [
+        {
+          "probe": "show_app_descriptions",
+          "obs": "Execution failed. Traceback:\n  File \"<python-input>\", line 1, in <module>\n    print(list(apis.api_docs.show_app_descriptions().keys()))\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAttributeError: 'list' object has no attribute 'keys'",
+          "is_error": true
+        },
+        {
+          "probe": "supervisor_profile_keys",
+          "obs": "profile_keys: ['birthday', 'email', 'first_name', 'last_name', 'phone_number', 'sex']\n",
+          "is_error": false
+        },
+        {
+          "probe": "account_names",
+          "obs": "[\n \"amazon\",\n \"file_system\",\n \"gmail\",\n \"phone\",\n \"simple_note\",\n \"splitwise\",\n \"spotify\",\n \"todoist\",\n \"venmo\"\n]\n",
+          "is_error": false
+        }
+      ],
+      "usage": {
+        "calls": 1,
+        "prompt_tokens": 1438,
+        "completion_tokens": 1288,
+        "total_tokens": 2726,
+        "wall_sec": 0.0
+      },
+      "wall_sec": 13.213
+    },
+    {
+      "task_id": "6104387_2",
+      "instruction": "Export a unique list of all the songs in my song and album library and all playlists in my Spotify account into \"~/backups/spotify_library.csv\" file in my file system. The file should have headers, \"Title\" and \"Artists\" and artists should be separated by \"|\". Terminate my account after this backup is complete.",
+      "plan_status": "PLAN_UNVERIFIED",
+      "executable": false,
+      "revisions_performed": 3,
+      "event_count": 0,
+      "dependency_count": 0,
+      "events_summary": [],
+      "mentioned_official_apps": [
+        "spotify"
+      ],
+      "live_api_counts_per_app": {
+        "spotify": 91
+      },
+      "all_referenced_apps_have_live_apis": true,
+      "io_chain_verified": true,
+      "dag_acyclic_verified": true,
+      "affordance_gate_verified": true,
+      "security_no_secret_leak": true,
+      "live_probes": [
+        {
+          "probe": "show_app_descriptions",
+          "obs": "Execution failed. Traceback:\n  File \"<python-input>\", line 1, in <module>\n    print(list(apis.api_docs.show_app_descriptions().keys()))\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAttributeError: 'list' object has no attribute 'keys'",
+          "is_error": true
+        },
+        {
+          "probe": "supervisor_profile_keys",
+          "obs": "profile_keys: ['birthday', 'email', 'first_name', 'last_name', 'phone_number', 'sex']\n",
+          "is_error": false
+        },
+        {
+          "probe": "account_names",
+          "obs": "[\n \"amazon\",\n \"file_system\",\n \"gmail\",\n \"phone\",\n \"simple_note\",\n \"splitwise\",\n \"spotify\",\n \"todoist\",\n \"venmo\"\n]\n",
+          "is_error": false
+        }
+      ],
+      "usage": {
+        "calls": 4,
+        "prompt_tokens": 4111,
+        "completion_tokens": 2658,
+        "total_tokens": 6769,
+        "wall_sec": 0.0
+      },
+      "wall_sec": 27.853
+    },
+    {
+      "task_id": "e3d6c94_3",
+      "instruction": "Add all spotify-recommended R&B songs released in this year to a new \"R&B Recommendation\" playlist.",
+      "plan_status": "PLAN_VERIFIED",
+      "executable": true,
+      "revisions_performed": 2,
+      "event_count": 6,
+      "dependency_count": 6,
+      "events_summary": [
+        {
+          "event_id": "E1",
+          "predicate": "locate",
+          "object": "spotify",
+          "inputs": [
+            "env"
+          ],
+          "outputs": [
+            "spotify_app_ref"
+          ],
+          "intermediate_state": "S_mid_1: spotify app identified in available apps list"
+        },
+        {
+          "event_id": "E2",
+          "predicate": "query",
+          "object": "spotify-recommended R&B songs released in this year",
+          "inputs": [
+            "spotify_app_ref"
+          ],
+          "outputs": [
+            "rnb_songs_list"
+          ],
+          "intermediate_state": "S_mid_2: query executed on spotify for R&B genre and current year"
+        },
+        {
+          "event_id": "E3",
+          "predicate": "create",
+          "object": "R&B Recommendation playlist",
+          "inputs": [
+            "spotify_app_ref"
+          ],
+          "outputs": [
+            "rnb_playlist_ref"
+          ],
+          "intermediate_state": "S_mid_3: new playlist instance created with name 'R&B Recommendation'"
+        },
+        {
+          "event_id": "E4",
+          "predicate": "add",
+          "object": "rnb_songs_list",
+          "inputs": [
+            "spotify_app_ref",
+            "rnb_songs_list",
+            "rnb_playlist_ref"
+          ],
+          "outputs": [
+            "updated_rnb_playlist_ref"
+          ],
+          "intermediate_state": "S_mid_4: each song from rnb_songs_list sequentially added to rnb_playlist_ref"
+        },
+        {
+          "event_id": "E5",
+          "predicate": "verify",
+          "object": "updated_rnb_playlist_ref",
+          "inputs": [
+            "spotify_app_ref",
+            "updated_rnb_playlist_ref"
+          ],
+          "outputs": [
+            "playlist_verification_result"
+          ],
+          "intermediate_state": "S_mid_5: playlist contents inspected and compared against rnb_songs_list"
+        },
+        {
+          "event_id": "E6",
+          "predicate": "complete",
+          "object": "task",
+          "inputs": [
+            "playlist_verification_result"
+          ],
+          "outputs": [
+            "task_complete"
+          ],
+          "intermediate_state": "S_mid_6: task status updated to complete"
+        }
+      ],
+      "mentioned_official_apps": [
+        "spotify"
+      ],
+      "live_api_counts_per_app": {
+        "spotify": 91
+      },
+      "all_referenced_apps_have_live_apis": true,
+      "io_chain_verified": true,
+      "dag_acyclic_verified": true,
+      "affordance_gate_verified": true,
+      "security_no_secret_leak": true,
+      "live_probes": [
+        {
+          "probe": "show_app_descriptions",
+          "obs": "Execution failed. Traceback:\n  File \"<python-input>\", line 1, in <module>\n    print(list(apis.api_docs.show_app_descriptions().keys()))\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAttributeError: 'list' object has no attribute 'keys'",
+          "is_error": true
+        },
+        {
+          "probe": "supervisor_profile_keys",
+          "obs": "profile_keys: ['birthday', 'email', 'first_name', 'last_name', 'phone_number', 'sex']\n",
+          "is_error": false
+        },
+        {
+          "probe": "account_names",
+          "obs": "[\n \"amazon\",\n \"file_system\",\n \"gmail\",\n \"phone\",\n \"simple_note\",\n \"splitwise\",\n \"spotify\",\n \"todoist\",\n \"venmo\"\n]\n",
+          "is_error": false
+        }
+      ],
+      "usage": {
+        "calls": 3,
+        "prompt_tokens": 5643,
+        "completion_tokens": 4720,
+        "total_tokens": 10363,
+        "wall_sec": 0.0
+      },
+      "wall_sec": 43.332
+    }
+  ]
+}

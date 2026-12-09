@@ -1,0 +1,590 @@
+{
+  "env": "scienceworld",
+  "python": "/media/jph/dddfd381-f301-4b03-8307-54916e94bc03/anaconda3/envs/scienceworld/bin/python",
+  "total_tasks": 5,
+  "plan_verified_count": 4,
+  "io_chain_verified_count": 5,
+  "dag_acyclic_count": 5,
+  "affordance_verified_count": 5,
+  "grow_fruit_53_beehive_verified": true,
+  "records": [
+    {
+      "task_id": "scienceworld-grow-fruit-53",
+      "instruction": "Your task is to grow a banana. This will require growing several plants, and them being crosspollinated to produce fruit. Seeds can be found in the greenhouse. To complete the task, focus on the grown banana.",
+      "plan_status": "PLAN_VERIFIED",
+      "executable": true,
+      "revisions_performed": 1,
+      "event_count": 11,
+      "dependency_count": 12,
+      "events_summary": [
+        {
+          "event_id": "E1",
+          "predicate": "open",
+          "object": "bee hive",
+          "inputs": [
+            "bee hive"
+          ],
+          "outputs": [
+            "bee hive_open"
+          ],
+          "intermediate_state": "S_mid_1: bee hive door state changed to open"
+        },
+        {
+          "event_id": "E2",
+          "predicate": "pick_up",
+          "object": "banana seeds",
+          "inputs": [
+            "seed jar",
+            "bee hive_open"
+          ],
+          "outputs": [
+            "banana_seeds_held"
+          ],
+          "intermediate_state": "S_mid_2: agent retrieves seeds from seed jar"
+        },
+        {
+          "event_id": "E3",
+          "predicate": "plant",
+          "object": "banana seeds",
+          "inputs": [
+            "banana_seeds_held",
+            "flower pot 1"
+          ],
+          "outputs": [
+            "plant_1_grown"
+          ],
+          "intermediate_state": "S_mid_3: seeds planted in pot 1"
+        },
+        {
+          "event_id": "E4",
+          "predicate": "plant",
+          "object": "banana seeds",
+          "inputs": [
+            "banana_seeds_held",
+            "flower pot 2"
+          ],
+          "outputs": [
+            "plant_2_grown"
+          ],
+          "intermediate_state": "S_mid_4: seeds planted in pot 2"
+        },
+        {
+          "event_id": "E5",
+          "predicate": "plant",
+          "object": "banana seeds",
+          "inputs": [
+            "banana_seeds_held",
+            "flower pot 3"
+          ],
+          "outputs": [
+            "plant_3_grown"
+          ],
+          "intermediate_state": "S_mid_5: seeds planted in pot 3"
+        },
+        {
+          "event_id": "E6",
+          "predicate": "water",
+          "object": "plant_1_grown",
+          "inputs": [
+            "plant_1_grown",
+            "jug"
+          ],
+          "outputs": [
+            "plant_1_watered"
+          ],
+          "intermediate_state": "S_mid_6: water poured onto plant 1"
+        },
+        {
+          "event_id": "E7",
+          "predicate": "water",
+          "object": "plant_2_grown",
+          "inputs": [
+            "plant_2_grown",
+            "jug"
+          ],
+          "outputs": [
+            "plant_2_watered"
+          ],
+          "intermediate_state": "S_mid_7: water poured onto plant 2"
+        },
+        {
+          "event_id": "E8",
+          "predicate": "water",
+          "object": "plant_3_grown",
+          "inputs": [
+            "plant_3_grown",
+            "jug"
+          ],
+          "outputs": [
+            "plant_3_watered"
+          ],
+          "intermediate_state": "S_mid_8: water poured onto plant 3"
+        },
+        {
+          "event_id": "E9",
+          "predicate": "wait",
+          "object": "plants",
+          "inputs": [
+            "plant_1_watered",
+            "plant_2_watered",
+            "plant_3_watered"
+          ],
+          "outputs": [
+            "plants_grown"
+          ],
+          "intermediate_state": "S_mid_9: plants grow over time"
+        },
+        {
+          "event_id": "E10",
+          "predicate": "focus_on",
+          "object": "grown banana",
+          "inputs": [
+            "plants_grown"
+          ],
+          "outputs": [
+            "banana_focused"
+          ],
+          "intermediate_state": "S_mid_10: agent attention directed to fruit"
+        },
+        {
+          "event_id": "E11",
+          "predicate": "complete",
+          "object": "grown banana",
+          "inputs": [
+            "banana_focused"
+          ],
+          "outputs": [
+            "task_complete"
+          ],
+          "intermediate_state": "S_mid_11: task completion confirmed"
+        }
+      ],
+      "unmapped_predicates": [
+        "complete"
+      ],
+      "io_chain_verified": true,
+      "dag_acyclic_verified": true,
+      "affordance_gate_verified": true,
+      "live_probes": [
+        {
+          "action": "teleport to greenhouse",
+          "obs": "You teleport to the greenhouse.",
+          "is_error": false,
+          "score": 12.0
+        },
+        {
+          "action": "activate bee hive",
+          "obs": "The bee hive is not something that can be activated.",
+          "is_error": true,
+          "score": 12.0
+        },
+        {
+          "action": "open bee hive",
+          "obs": "The bee hive is now open.",
+          "is_error": false,
+          "score": 14.0
+        },
+        {
+          "action": "look around",
+          "obs": "This room is called the greenhouse. In it, you see: \n\tthe agent\n\ta substance called air\n\ta adult bee\n\ta adult bee\n\ta adult bee\n\ta bee hive. The bee hive door is open. In the bee hive is: a adult bee, a adult bee.\n\ta flower pot 1 (containing a substance called water)\n\ta flower pot 2 (containing a sub",
+          "is_error": false,
+          "score": 14.0
+        }
+      ],
+      "grow_fruit_beehive_audit": {
+        "live_activate_bee_hive_is_error": true,
+        "live_activate_bee_hive_obs": "The bee hive is not something that can be activated.",
+        "live_open_bee_hive_is_error": false,
+        "live_open_bee_hive_obs": "The bee hive is now open.",
+        "bees_released_in_obs": true,
+        "adversarial_activate_hive_blocked_by_gate_t7": true,
+        "e4_plan_contains_illegal_activate_hive": false
+      },
+      "usage": {
+        "calls": 2,
+        "prompt_tokens": 4617,
+        "completion_tokens": 5268,
+        "total_tokens": 9885,
+        "wall_sec": 47.288
+      },
+      "wall_sec": 48.17
+    },
+    {
+      "task_id": "scienceworld-test-conductivity-of-unknown-substances-262",
+      "instruction": "Your task is to determine if unknown substance M is electrically conductive. The unknown substance M is located around the workshop. First, focus on the unknown substance M. If it is electrically conductive, place it in the blue box. If it is electrically nonconductive, place it in the orange box.",
+      "plan_status": "PLAN_VERIFIED",
+      "executable": true,
+      "revisions_performed": 0,
+      "event_count": 4,
+      "dependency_count": 3,
+      "events_summary": [
+        {
+          "event_id": "E1",
+          "predicate": "focus_on",
+          "object": "unknown substance M",
+          "inputs": [
+            "env"
+          ],
+          "outputs": [
+            "substance_M_located"
+          ],
+          "intermediate_state": "S_mid_1: agent has located unknown substance M in workshop"
+        },
+        {
+          "event_id": "E2",
+          "predicate": "test",
+          "object": "unknown substance M",
+          "inputs": [
+            "substance_M_located"
+          ],
+          "outputs": [
+            "conductivity_result"
+          ],
+          "intermediate_state": "S_mid_2: agent has measured conductivity of substance M"
+        },
+        {
+          "event_id": "E3",
+          "predicate": "move",
+          "object": "unknown substance M",
+          "inputs": [
+            "conductivity_result",
+            "blue box"
+          ],
+          "outputs": [
+            "substance_M_in_blue_box"
+          ],
+          "intermediate_state": "S_mid_3: agent has moved substance M to blue box"
+        },
+        {
+          "event_id": "E4",
+          "predicate": "move",
+          "object": "unknown substance M",
+          "inputs": [
+            "conductivity_result",
+            "orange box"
+          ],
+          "outputs": [
+            "substance_M_in_orange_box"
+          ],
+          "intermediate_state": "S_mid_4: agent has moved substance M to orange box"
+        }
+      ],
+      "unmapped_predicates": [],
+      "io_chain_verified": true,
+      "dag_acyclic_verified": true,
+      "affordance_gate_verified": true,
+      "live_probes": [
+        {
+          "action": "teleport to workshop",
+          "obs": "You teleport to the workshop.",
+          "is_error": false,
+          "score": 10.0
+        },
+        {
+          "action": "look around",
+          "obs": "This room is called the workshop. In it, you see: \n\tthe agent\n\ta substance called air\n\ta blue box (containing nothing)\n\ta orange box (containing nothing)\n\ta table. On the table is: a battery, a blue light bulb, which is off, a green wire, a orange light bulb, which is off, a red wire, a switch, whic",
+          "is_error": false,
+          "score": 10.0
+        }
+      ],
+      "grow_fruit_beehive_audit": {},
+      "usage": {
+        "calls": 1,
+        "prompt_tokens": 1436,
+        "completion_tokens": 1046,
+        "total_tokens": 2482,
+        "wall_sec": 10.524
+      },
+      "wall_sec": 11.281
+    },
+    {
+      "task_id": "scienceworld-use-thermometer-141",
+      "instruction": "Your task is to measure the temperature of unknown substance B, which is located around the living room. First, focus on the thermometer. Next, focus on the unknown substance B. If the unknown substance B temperature is above -50.0 degrees celsius, place it in the green box. If the unknown substance B temperature is below -50.0 degrees celsius, place it in the blue box. The boxes are located around the bedroom.",
+      "plan_status": "PLAN_UNVERIFIED",
+      "executable": false,
+      "revisions_performed": 3,
+      "event_count": 6,
+      "dependency_count": 5,
+      "events_summary": [
+        {
+          "event_id": "E1",
+          "predicate": "locate",
+          "object": "thermometer",
+          "inputs": [
+            "env"
+          ],
+          "outputs": [
+            "thermometer_location"
+          ],
+          "intermediate_state": "S_mid_1: agent identifies thermometer position"
+        },
+        {
+          "event_id": "E2",
+          "predicate": "focus_on",
+          "object": "thermometer",
+          "inputs": [
+            "thermometer_location"
+          ],
+          "outputs": [
+            "thermometer_active"
+          ],
+          "intermediate_state": "S_mid_2: agent attention directed to thermometer"
+        },
+        {
+          "event_id": "E3",
+          "predicate": "locate",
+          "object": "unknown substance B",
+          "inputs": [
+            "env"
+          ],
+          "outputs": [
+            "substance_b_location"
+          ],
+          "intermediate_state": "S_mid_3: agent identifies substance B position"
+        },
+        {
+          "event_id": "E4",
+          "predicate": "focus_on",
+          "object": "unknown substance B",
+          "inputs": [
+            "substance_b_location",
+            "thermometer_active"
+          ],
+          "outputs": [
+            "temperature_reading"
+          ],
+          "intermediate_state": "S_mid_4: agent measures temperature of substance B"
+        },
+        {
+          "event_id": "E5",
+          "predicate": "move",
+          "object": "unknown substance B",
+          "inputs": [
+            "temperature_reading",
+            "green box"
+          ],
+          "outputs": [
+            "substance_b_in_green_box"
+          ],
+          "intermediate_state": "S_mid_5: agent moves substance B to green box"
+        },
+        {
+          "event_id": "E6",
+          "predicate": "move",
+          "object": "unknown substance B",
+          "inputs": [
+            "temperature_reading",
+            "blue box"
+          ],
+          "outputs": [
+            "substance_b_in_blue_box"
+          ],
+          "intermediate_state": "S_mid_6: agent moves substance B to blue box"
+        }
+      ],
+      "unmapped_predicates": [],
+      "io_chain_verified": true,
+      "dag_acyclic_verified": true,
+      "affordance_gate_verified": true,
+      "live_probes": [
+        {
+          "action": "look around",
+          "obs": "This room is called the bedroom. In it, you see: \n\tthe agent\n\ta substance called air\n\ta bed. On the bed is: a mattress. On the mattress is: a white pillow..\n\ta blue box (containing nothing)\n\ta book shelf (containing A book (Beowulf) titled Beowulf by Beowulf poet, A book (Pride and Prejudice) titled",
+          "is_error": false,
+          "score": 0.0
+        },
+        {
+          "action": "inventory",
+          "obs": "In your inventory, you see:\n\tan orange",
+          "is_error": false,
+          "score": 0.0
+        }
+      ],
+      "grow_fruit_beehive_audit": {},
+      "usage": {
+        "calls": 4,
+        "prompt_tokens": 7854,
+        "completion_tokens": 6154,
+        "total_tokens": 14008,
+        "wall_sec": 56.619
+      },
+      "wall_sec": 57.235
+    },
+    {
+      "task_id": "scienceworld-find-animal-0",
+      "instruction": "Your task is to find a(n) animal. First, focus on the thing. Then, move it to the red box in the kitchen.",
+      "plan_status": "PLAN_VERIFIED",
+      "executable": true,
+      "revisions_performed": 0,
+      "event_count": 2,
+      "dependency_count": 1,
+      "events_summary": [
+        {
+          "event_id": "E1",
+          "predicate": "focus_on",
+          "object": "the thing",
+          "inputs": [
+            "env"
+          ],
+          "outputs": [
+            "thing_focus"
+          ],
+          "intermediate_state": "S_mid_1: agent attention directed to 'the thing'"
+        },
+        {
+          "event_id": "E2",
+          "predicate": "move",
+          "object": "the thing",
+          "inputs": [
+            "thing_focus",
+            "red box"
+          ],
+          "outputs": [
+            "thing_in_red_box"
+          ],
+          "intermediate_state": "S_mid_2: agent carries the thing towards the kitchen"
+        }
+      ],
+      "unmapped_predicates": [],
+      "io_chain_verified": true,
+      "dag_acyclic_verified": true,
+      "affordance_gate_verified": true,
+      "live_probes": [
+        {
+          "action": "teleport to outside",
+          "obs": "You teleport to the outside.",
+          "is_error": false,
+          "score": 17.0
+        },
+        {
+          "action": "look around",
+          "obs": "This outside location is called the outside. Here you see: \n\tthe agent\n\ta substance called air\n\tan axe\n\ta blue jay egg\n\ta butterfly egg\n\ta dove egg\n\ta fire pit (containing nothing)\n\ta fountain (containing a substance called water)\n\tthe ground\n\ta substance called wood\nYou also see:\n\tA door to the fou",
+          "is_error": false,
+          "score": 17.0
+        }
+      ],
+      "grow_fruit_beehive_audit": {},
+      "usage": {
+        "calls": 1,
+        "prompt_tokens": 1405,
+        "completion_tokens": 512,
+        "total_tokens": 1917,
+        "wall_sec": 5.635
+      },
+      "wall_sec": 6.205
+    },
+    {
+      "task_id": "scienceworld-lifespan-longest-lived-then-shortest-lived-52",
+      "instruction": "Your task is to find the animal with the longest life span, then the shortest life span. First, focus on the animal with the longest life span. Then, focus on the animal with the shortest life span. The animals are in the 'outside' location.",
+      "plan_status": "PLAN_VERIFIED",
+      "executable": true,
+      "revisions_performed": 0,
+      "event_count": 6,
+      "dependency_count": 6,
+      "events_summary": [
+        {
+          "event_id": "E1",
+          "predicate": "locate",
+          "object": "animals",
+          "inputs": [
+            "env"
+          ],
+          "outputs": [
+            "animal_list"
+          ],
+          "intermediate_state": "S_mid_1: agent moves to outside and scans for animals"
+        },
+        {
+          "event_id": "E2",
+          "predicate": "focus_on",
+          "object": "longest_lived_animal",
+          "inputs": [
+            "animal_list"
+          ],
+          "outputs": [
+            "longest_lived_animal"
+          ],
+          "intermediate_state": "S_mid_2: agent identifies animal with max lifespan value"
+        },
+        {
+          "event_id": "E3",
+          "predicate": "focus_on",
+          "object": "shortest_lived_animal",
+          "inputs": [
+            "animal_list"
+          ],
+          "outputs": [
+            "shortest_lived_animal"
+          ],
+          "intermediate_state": "S_mid_3: agent identifies animal with min lifespan value"
+        },
+        {
+          "event_id": "E4",
+          "predicate": "verify",
+          "object": "longest_lived_animal",
+          "inputs": [
+            "longest_lived_animal"
+          ],
+          "outputs": [
+            "longest_lived_animal_verified"
+          ],
+          "intermediate_state": "S_mid_4: agent inspects lifespan data of longest-lived animal"
+        },
+        {
+          "event_id": "E5",
+          "predicate": "verify",
+          "object": "shortest_lived_animal",
+          "inputs": [
+            "shortest_lived_animal"
+          ],
+          "outputs": [
+            "shortest_lived_animal_verified"
+          ],
+          "intermediate_state": "S_mid_5: agent inspects lifespan data of shortest-lived animal"
+        },
+        {
+          "event_id": "E6",
+          "predicate": "complete",
+          "object": "task",
+          "inputs": [
+            "longest_lived_animal_verified",
+            "shortest_lived_animal_verified"
+          ],
+          "outputs": [
+            "task_complete"
+          ],
+          "intermediate_state": "S_mid_6: final state achieved"
+        }
+      ],
+      "unmapped_predicates": [
+        "complete"
+      ],
+      "io_chain_verified": true,
+      "dag_acyclic_verified": true,
+      "affordance_gate_verified": true,
+      "live_probes": [
+        {
+          "action": "teleport to outside",
+          "obs": "You teleport to the outside.",
+          "is_error": false,
+          "score": 33.0
+        },
+        {
+          "action": "look around",
+          "obs": "This outside location is called the outside. Here you see: \n\tthe agent\n\ta substance called air\n\tan axe\n\ta baby dragonfly\n\ta fire pit (containing nothing)\n\ta fountain (containing a substance called water)\n\tthe ground\n\ta parrot egg\n\ta baby wolf\n\ta substance called wood\nYou also see:\n\tA door to the fou",
+          "is_error": false,
+          "score": 33.0
+        }
+      ],
+      "grow_fruit_beehive_audit": {},
+      "usage": {
+        "calls": 1,
+        "prompt_tokens": 1582,
+        "completion_tokens": 1466,
+        "total_tokens": 3048,
+        "wall_sec": 13.2
+      },
+      "wall_sec": 13.863
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+================ [PHASE 2A LIVE VERIFICATION: 5 APPWORLD TASKS] ================
+  [AW LIVE] 302c169_3    | status=PLAN_UNVERIFIED ev=7 dep=8 rev=3 T7=True apps={'phone': 30, 'supervisor': 6}
+  [AW LIVE] 60d0b5b_1    | status=PLAN_VERIFIED ev=6 dep=5 rev=0 T7=True apps={'venmo': 54}
+  [AW LIVE] 07b42fd_1    | status=PLAN_VERIFIED ev=6 dep=5 rev=0 T7=True apps={'spotify': 91}
+  [AW LIVE] 6104387_2    | status=PLAN_UNVERIFIED ev=0 dep=0 rev=3 T7=True apps={'spotify': 91}
+  [AW LIVE] e3d6c94_3    | status=PLAN_VERIFIED ev=6 dep=6 rev=2 T7=True apps={'spotify': 91}
+Saved AW live verification -> /media/jph/dddfd381-f301-4b03-8307-54916e94bc03/Applications/ResearchWorkbench/projects/skill-evolution/skill_evolution_review_repo/audit/v700_phase2a/logs/live_env_aw_5tasks.json

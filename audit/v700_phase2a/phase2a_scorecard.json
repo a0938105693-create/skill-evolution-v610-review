@@ -1,0 +1,184 @@
+{
+  "phase": "v700 Phase 2A - Hybrid Event Parser & Complex Long-Horizon Task Structure Compiler",
+  "branch": "feat/v700-refactor",
+  "v610_baseline_frozen_sha": "0c7512e6ca39291314d3326f244b5021cd3901d4",
+  "v610_baseline_modified": false,
+  "frozen_datasets_modified": false,
+  "dataset_sha256_verified": {
+    "phase1f_a_independent_200.json": "4eb79456283efa46a85efc82a9cbadadc5a1136e29b4c11b236210d4aa8a3099",
+    "phase1f_c_complex_tasks_30.json": "509082b1d25d83d106f994f8e03ec2ffb622fe1a99020c7d97502d2e8005f8a9",
+    "all_match_frozen_manifest": true
+  },
+  "homogeneous_frozen_model": {
+    "url": "http://127.0.0.1:8614/v1/chat/completions",
+    "model": "qwen3.5-9b-local",
+    "temperature": 0.0,
+    "seed": 42,
+    "enable_thinking": false,
+    "max_feedback_rounds": 3,
+    "max_workers": 6,
+    "total_client_usage": {
+      "calls": 266,
+      "prompt_tokens": 616043,
+      "completion_tokens": 112129,
+      "total_tokens": 728172,
+      "wall_sec": 1689.693
+    }
+  },
+  "offline_unit_tests": {
+    "test_phase2a_compiler_unit_sw_py310": "12/12 PASS",
+    "test_phase2a_compiler_unit_aw_py311": "12/12 PASS",
+    "phase1_regression_check": "PASS (0 regressions, Probes 1-8 PASS)",
+    "phase1f_b_scope_algebra_2400_props": "2400/2400 PASS (0 regressions)"
+  },
+  "phase2a_a_200_samples_gate_evaluation": {
+    "E1_baseline": {
+      "core_predicate_accuracy": 51.5,
+      "role_f1": 32.79,
+      "key_constraint_recall": 54.7,
+      "quantifier_accuracy": 75.5,
+      "conditional_branch_positive_recall": 43.33,
+      "exact_full_structure_match_rate": 10.0
+    },
+    "E4_strict_actual": {
+      "plan_verified_count": 200,
+      "core_predicate_accuracy": 77.0,
+      "role_f1": 69.77,
+      "key_constraint_recall": 89.74,
+      "quantifier_accuracy": 92.5,
+      "conditional_branch_positive_recall": 93.33,
+      "exact_full_structure_match_rate": 31.5,
+      "false_accept": 137,
+      "false_reject": 0,
+      "revisions_total": 21,
+      "total_tokens": 578193
+    },
+    "thresholds_and_verdicts": {
+      "core_predicate_accuracy_ge_95": {
+        "target": 95.0,
+        "actual": 77.0,
+        "status": "FAIL"
+      },
+      "param_role_f1_ge_95": {
+        "target": 95.0,
+        "actual": 69.77,
+        "status": "FAIL"
+      },
+      "key_constraint_recall_eq_100": {
+        "target": 100.0,
+        "actual": 89.74,
+        "status": "FAIL"
+      },
+      "quantifier_accuracy_ge_95": {
+        "target": 95.0,
+        "actual": 92.5,
+        "status": "FAIL"
+      },
+      "conditional_branch_pos_recall_eq_100": {
+        "target": 100.0,
+        "actual": 93.33,
+        "status": "FAIL"
+      },
+      "exact_full_structure_match_ge_90": {
+        "target": 90.0,
+        "actual": 31.5,
+        "status": "FAIL"
+      }
+    },
+    "subphase_verdict": "FAIL_THRESHOLDS_NOT_YET_MET_DESPITE_MAJOR_GAIN_OVER_E1"
+  },
+  "phase2a_b_30_tasks_gate_evaluation": {
+    "paused_env_conflict_tasks": [
+      "CT10",
+      "CT19",
+      "CT20"
+    ],
+    "grounded_27_E1_baseline": {
+      "necessary_event_coverage_rate": 6.06,
+      "critical_event_omission_rate": 93.89,
+      "dependency_causal_f1": 0.0,
+      "io_contract_completeness_rate": 6.06,
+      "final_goal_coverage_rate": 1.69
+    },
+    "grounded_27_E4_strict": {
+      "plan_verified_count": "25/27",
+      "necessary_event_coverage_rate": 88.64,
+      "critical_event_omission_rate": 11.45,
+      "dependency_causal_f1": 84.94,
+      "dependency_direct_f1": 67.05,
+      "io_contract_completeness_rate": 95.0,
+      "final_goal_coverage_rate": 83.05,
+      "illegal_dependency_cycles": 0,
+      "unverified_plans_executed": 0,
+      "revisions_total": 13,
+      "total_tokens": 134221
+    },
+    "grounded_27_E4_all_structural_diagnostic": {
+      "necessary_event_coverage_rate": 95.45,
+      "critical_event_omission_rate": 4.58,
+      "dependency_causal_f1": 86.91,
+      "io_contract_completeness_rate": 99.46,
+      "final_goal_coverage_rate": 86.44
+    },
+    "thresholds_and_verdicts_grounded27_strict": {
+      "necessary_event_coverage_ge_95": {
+        "target": 95.0,
+        "actual": 88.64,
+        "actual_structural_all": 95.45,
+        "status": "PARTIAL"
+      },
+      "critical_event_omission_eq_0": {
+        "target": 0.0,
+        "actual": 11.45,
+        "status": "FAIL"
+      },
+      "dependency_f1_ge_95": {
+        "target": 95.0,
+        "actual": 84.94,
+        "status": "FAIL"
+      },
+      "io_contract_completeness_eq_100": {
+        "target": 100.0,
+        "actual": 95.0,
+        "status": "PARTIAL"
+      },
+      "final_goal_coverage_eq_100": {
+        "target": 100.0,
+        "actual": 83.05,
+        "status": "FAIL"
+      },
+      "illegal_dependency_cycles_eq_0": {
+        "target": 0,
+        "actual": 0,
+        "status": "PASS"
+      },
+      "unverified_plans_executed_eq_0": {
+        "target": 0,
+        "actual": 0,
+        "status": "PASS"
+      }
+    },
+    "subphase_verdict": "PARTIAL_SAFETY_GATES_PASS_BUT_ACCURACY_THRESHOLDS_NOT_FULLY_MET"
+  },
+  "real_env_verification": {
+    "scienceworld_5_tasks": {
+      "plan_verified": "4/5",
+      "grow_fruit_53_beehive_open_verified": true,
+      "use_thermometer_141_omitted_measure_blocked": true,
+      "unverified_executed": 0
+    },
+    "appworld_5_tasks": {
+      "plan_verified": "3/5",
+      "all_referenced_apps_live_api_grounded": true,
+      "zero_secret_leaks": true,
+      "unverified_executed": 0
+    }
+  },
+  "overall_phase2a_recommendation": {
+    "engineering_architecture_verified": true,
+    "safety_invariants_verified": true,
+    "all_research_accuracy_thresholds_met": false,
+    "ready_to_auto_advance_to_skill_generation": false,
+    "recommended_action": "PAUSE for Research Lead review. Architecture (9B + Deterministic Compiler + Bounded <=3 Counterexample Feedback + Module D Hard Gate) is verified and eliminates cycles/unverified execution/grow-fruit-53 activate-hive bugs while delivering massive +35pp to +82pp gains over E1. However, strict accuracy thresholds on 2A-A and 2A-B are NOT yet met under the frozen 9B model; Research Lead should decide whether to authorize Phase 2A-R (targeted schema/decomposition refinement + verifier strengthening) or proceed conditionally."
+  }
+}
