@@ -1,0 +1,121 @@
+=== RE-VERIFY PHASE 1A-1E + PROBE 1-8 (scienceworld env) ===
+================ PHASE 1 MASTER VERIFICATION ================
+PASS test_1a_slot_scope_invariants_and_traceability
+PASS test_1a_event_semantic_frame_completeness_and_roundtrip
+PASS test_1a_strict_fail_closed_gates
+PASS test_1a_secret_detection_and_redaction
+PASS test_1a_migrate_all_51_legacy_skills (total=51, trusted=0, lossless_failures=0, legacy_with_defects=19)
+ALL PHASE 1A TESTS PASSED (5/5)!
+PASS test_1b_llm_candidate_validation_fail_closed
+GOLDEN 66 METRICS: pred=100.0% (66/66), role=100.0% (343/343), constraints=100.0% (24/24), schema=100.0% (66/66), failures=0
+ALL PHASE 1B TESTS & 66-CASE GOLDEN THRESHOLDS PASSED!
+PASS test_1c_probe1_no_same_type_over_subsumption (Probe 1A & 1B FIXED)
+PASS test_1c_probe6_bottom_up_l0_before_l1_and_legacy_blocked (Probe 6 FIXED)
+PASS test_1c_zero_cross_domain_and_zero_exclusion_leaks (cross_domain_err=0/66, exclusion_err=0, swap_err=0/8, antisym_err=0)
+ALL PHASE 1C TESTS PASSED (3/3)!
+PASS test_1d_probe2_safe_parameterization (Probe 2 FIXED)
+PASS test_1d_probe3_strict_workflow_parser_no_silent_downgrade (Probe 3 FIXED)
+PASS test_1d_probe4_infoflow_and_infinite_loop_hard_reject (Probe 4 FIXED)
+PASS test_1d_probe5_range_hardcoding_and_matcher_integration (Probe 5 FIXED)
+ALL PHASE 1D TESTS PASSED (4/4)!
+PASS test_1c_probe1_no_same_type_over_subsumption (Probe 1A & 1B FIXED)
+PASS test_1d_probe2_safe_parameterization (Probe 2 FIXED)
+PASS test_1d_probe3_strict_workflow_parser_no_silent_downgrade (Probe 3 FIXED)
+PASS test_1d_probe4_infoflow_and_infinite_loop_hard_reject (Probe 4 FIXED)
+PASS test_1d_probe5_range_hardcoding_and_matcher_integration (Probe 5 FIXED)
+PASS test_1c_probe6_bottom_up_l0_before_l1_and_legacy_blocked (Probe 6 FIXED)
+PASS test_1e_probe7_aw_ast_guard_and_strict_extract (Probe 7 FIXED)
+PASS test_1e_probe8_sw_error_detection_and_syntax_fix (Probe 8 FIXED)
+ALL 8 PERMANENT REGRESSION PROBES (Probe 1-8) PASSED (8/8)!
+
+================ PHASE 1 QUANTITATIVE SUMMARY ================
+{
+  "python_executable": "/media/jph/dddfd381-f301-4b03-8307-54916e94bc03/anaconda3/envs/scienceworld/bin/python",
+  "phase": "Phase 1 (S1: Event Semantics, Scope Algebra, Strict Workflow IR, Env Adapters)",
+  "acceptance_criteria": {
+    "golden_cases_count": {
+      "actual": 66,
+      "threshold": ">=60",
+      "passed": true
+    },
+    "probes_1_to_8_passed": {
+      "actual": "8/8",
+      "threshold": "8/8",
+      "passed": true
+    },
+    "core_predicate_accuracy": {
+      "actual": 100.0,
+      "threshold": ">=95.0%",
+      "passed": true
+    },
+    "param_semantic_role_accuracy": {
+      "actual": 100.0,
+      "threshold": ">=95.0%",
+      "passed": true
+    },
+    "key_constraint_retention_rate": {
+      "actual": 100.0,
+      "threshold": "100.0%",
+      "passed": true
+    },
+    "cross_domain_false_matches": {
+      "actual": 0,
+      "threshold": "0",
+      "passed": true
+    },
+    "exclusion_false_accepts": {
+      "actual": 0,
+      "threshold": "0",
+      "passed": true
+    },
+    "schema_completeness_rate": {
+      "actual": 100.0,
+      "threshold": "100.0%",
+      "passed": true
+    },
+    "legacy_51_migrated_to_unverified": {
+      "actual": "51/51 (trusted=0, lossless_fail=0)",
+      "threshold": "51/51 LEGACY_UNVERIFIED & 0 trusted & 0 lossless_fail",
+      "passed": true
+    }
+  },
+  "subphase_results": {
+    "1A": {
+      "subphase": "1A",
+      "tests_passed": 5,
+      "tests_total": 5,
+      "legacy_skills_migrated": 51,
+      "legacy_trusted_formal": 0,
+      "lossless_failures": 0,
+      "schema_completeness_rate": 100.0
+    },
+    "1B": {
+      "total_cases": 66,
+      "predicate_accuracy": 100.0,
+      "predicate_hits": "66/66",
+      "role_accuracy": 100.0,
+      "role_hits": "343/343",
+      "constraint_retention_rate": 100.0,
+      "constraint_hits": "24/24",
+      "schema_completeness_rate": 100.0,
+      "schema_hits": "66/66"
+    },
+    "1C": {
+      "cross_domain_false_matches": 0,
+      "cross_domain_pairs_tested": 66,
+      "exclusion_false_accepts": 0,
+      "role_swap_false_matches": 0,
+      "antisymmetry_failures": 0
+    },
+    "1D": {
+      "subphase": "1D",
+      "tests_passed": 4,
+      "tests_total": 4
+    },
+    "1E": {
+      "probes_passed": 8,
+      "probes_total": 8
+    }
+  },
+  "phase1_all_gates_passed": true
+}

@@ -1,0 +1,119 @@
+{
+  "phase": "Phase 1F - Independent Verification & Mathematical Property Audit",
+  "branch": "feat/v700-refactor",
+  "baseline_commit_before_fix": "4f3d7c420f072d061911015b8de4fd076a10e008",
+  "v610_frozen_tag": "v610-baseline-frozen",
+  "v610_frozen_sha": "0c7512e6ca39291314d3326f244b5021cd3901d4",
+  "datasets_frozen_before_testing": {
+    "phase1f_a_independent_200.json": {
+      "count": 200,
+      "overlap_with_golden_66": 0,
+      "sha256": "4eb79456283efa46a85efc82a9cbadadc5a1136e29b4c11b236210d4aa8a3099"
+    },
+    "phase1f_c_complex_tasks_30.json": {
+      "count": 30,
+      "required_events": 144,
+      "critical_events": 143,
+      "dependencies": 119,
+      "sha256": "509082b1d25d83d106f994f8e03ec2ffb622fe1a99020c7d97502d2e8005f8a9"
+    }
+  },
+  "phase1f_a_independent_event_semantics": {
+    "module_evaluated": "v700_clean/core/semantic_parser.py (unmodified 4f3d7c4)",
+    "total_samples": 200,
+    "core_predicate_accuracy": 51.5,
+    "core_predicate_hits": "103/200",
+    "param_role_accuracy": 61.31,
+    "param_role_hits": "542/884",
+    "role_precision": 34.66,
+    "role_recall": 31.12,
+    "role_f1": 32.79,
+    "key_constraint_recall": 54.7,
+    "key_constraint_omission_rate": 45.3,
+    "key_constraint_hits": "128/234",
+    "quantifier_accuracy": 75.5,
+    "quantifier_hits": "151/200",
+    "conditional_branch_accuracy": 91.5,
+    "conditional_branch_positive_recall": 43.33,
+    "conditional_branch_pos_hits": "13/30",
+    "exact_full_structure_match_rate": 10.0,
+    "exact_match_hits": "20/200",
+    "verdict": "FAIL_GENERALIZATION_GAP_CONFIRMED",
+    "scientific_finding": "Rule-based semantic_parser.py is valid only as a deterministic validator/simple-command parser and CANNOT generalize to unseen complex/nested NL (10.0% exact match). Complex NL parsing requires LLM candidate generation + fail-closed program verification."
+  },
+  "phase1f_b_scope_algebra_properties": {
+    "module_evaluated": "v700_clean/core/scope_algebra.py",
+    "before_fix_4f3d7c4": {
+      "total_cases": 2000,
+      "passed": 1786,
+      "failed": 214,
+      "pass_rate": 89.3,
+      "failed_properties": {
+        "P4_direction_and_semantic_inclusion_soundness": {"failed": 74, "total": 200},
+        "P9_interaction_and_pre_post_constraints": {"failed": 140, "total": 200}
+      }
+    },
+    "after_deterministic_bug_fix": {
+      "total_cases": 2400,
+      "passed": 2400,
+      "failed": 0,
+      "pass_rate": 100.0,
+      "properties": {
+        "P1_reflexivity": "200/200 (100.0%)",
+        "P2_antisymmetry_and_symmetry": "300/300 (100.0%)",
+        "P3_transitivity": "400/400 (100.0%)",
+        "P4_direction_and_semantic_inclusion_soundness": "200/200 (100.0%)",
+        "P5_exclusion_priority": "200/200 (100.0%)",
+        "P6_unverified_member_rejection": "200/200 (100.0%)",
+        "P7_variable_role_preservation": "150/150 (100.0%)",
+        "P8_env_domain_isolation": "150/150 (100.0%)",
+        "P9_interaction_and_pre_post_constraints": "200/200 (100.0%)",
+        "P10_bridge_postcond_and_joint_transitivity": "400/400 (100.0%)"
+      },
+      "phase1_a_to_e_and_probes_1_to_8_regression": "0 regressions (SW & AW 100% PASS)"
+    },
+    "formal_domain_scope_condition": "Partial-order (up to extensional equivalence) holds strictly under: (1) closed-world controlled taxonomy + exclusion inheritance; (2) decidable explicit key=value pre/post propositions & set-based interaction constraints; (3) arbitrary unprovable FOL formulas conservatively return DISJOINT/CONFLICT rather than guessing inclusion.",
+    "verdict": "PASS_AFTER_DETERMINISTIC_BUG_FIX"
+  },
+  "phase1f_c_complex_long_horizon_tasks": {
+    "module_evaluated": "v700_clean/core/semantic_parser.py (single-event parser only; no task-level DAG compiler in Phase 1)",
+    "total_tasks": 30,
+    "necessary_event_coverage_rate": 6.25,
+    "necessary_event_hits": "9/144",
+    "critical_event_omission_rate": 93.71,
+    "critical_event_omitted": "134/143",
+    "critical_omission_threshold": 0.0,
+    "dependency_accuracy": 0.0,
+    "dependency_hits": "0/119",
+    "io_contract_completeness_rate": 6.25,
+    "io_contract_hits": "9/144",
+    "final_goal_coverage_rate": 1.54,
+    "final_goal_hits": "1/65",
+    "verdict": "FAIL_TASK_COMPILER_REQUIRED_BEFORE_SKILL_GEN"
+  },
+  "phase1f_d_failure_attribution": {
+    "before_fix_counts": {
+      "lexical_syntactic_parse_failure": 37,
+      "event_role_identification_failure": 33,
+      "logical_constraint_loss": 69,
+      "scope_algebra_error": 20,
+      "task_structure_omission": 71,
+      "reference_annotation_ambiguity": 0
+    },
+    "after_scope_algebra_fix_counts": {
+      "lexical_syntactic_parse_failure": 37,
+      "event_role_identification_failure": 33,
+      "logical_constraint_loss": 69,
+      "scope_algebra_error": 0,
+      "task_structure_omission": 71,
+      "reference_annotation_ambiguity": 0
+    }
+  },
+  "overall_phase1f_conclusion": {
+    "scope_algebra_verified": true,
+    "rule_parser_unseen_generalization_verified": false,
+    "task_level_completeness_verified": false,
+    "ready_to_jump_directly_to_skill_generation": false,
+    "recommended_next_gate": "Authorize Phase 2A (Hybrid LLM-Candidate Event/Task-DAG Compiler + Fail-Closed S1 Program Verifier) evaluated directly on the frozen 200-sample (1F-A) and 30-task (1F-C) benchmarks before activating skill distillation."
+  }
+}

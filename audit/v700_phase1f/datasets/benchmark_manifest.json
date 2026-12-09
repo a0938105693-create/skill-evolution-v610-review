@@ -1,0 +1,14 @@
+{
+  "frozen_before_testing": true,
+  "baseline_commit_evaluated": "4f3d7c420f072d061911015b8de4fd076a10e008",
+  "files": {
+    "phase1f_a_independent_200.json": {
+      "bytes": 166645,
+      "sha256": "4eb79456283efa46a85efc82a9cbadadc5a1136e29b4c11b236210d4aa8a3099"
+    },
+    "phase1f_c_complex_tasks_30.json": {
+      "bytes": 102263,
+      "sha256": "509082b1d25d83d106f994f8e03ec2ffb622fe1a99020c7d97502d2e8005f8a9"
+    }
+  }
+}

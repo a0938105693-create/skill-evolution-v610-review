@@ -1,0 +1,197 @@
+{
+  "evaluation_tag": "post_scope_algebra_fix",
+  "python_executable": "/media/jph/dddfd381-f301-4b03-8307-54916e94bc03/anaconda3/envs/appworld/bin/python",
+  "dataset_sha256": {
+    "phase1f_a_independent_200.json": "4eb79456283efa46a85efc82a9cbadadc5a1136e29b4c11b236210d4aa8a3099",
+    "phase1f_c_complex_tasks_30.json": "509082b1d25d83d106f994f8e03ec2ffb622fe1a99020c7d97502d2e8005f8a9"
+  },
+  "phase1f_a": {
+    "total_samples": 200,
+    "core_predicate_accuracy": 51.5,
+    "core_predicate_hits": "103/200",
+    "param_role_accuracy": 61.31,
+    "param_role_hits": "542/884",
+    "role_precision": 34.66,
+    "role_recall": 31.12,
+    "role_f1": 32.79,
+    "key_constraint_recall": 54.7,
+    "key_constraint_omission_rate": 45.3,
+    "key_constraint_hits": "128/234",
+    "quantifier_accuracy": 75.5,
+    "quantifier_hits": "151/200",
+    "conditional_branch_accuracy": 91.5,
+    "conditional_branch_positive_recall": 43.33,
+    "conditional_branch_pos_hits": "13/30",
+    "exact_full_structure_match_rate": 10.0,
+    "exact_match_hits": "20/200",
+    "failure_count": 180,
+    "by_phenomenon": {
+      "complex_svo": {
+        "total": 25,
+        "pred_acc": 48.0,
+        "exact_match_rate": 20.0
+      },
+      "conditional_branch": {
+        "total": 28,
+        "pred_acc": 53.57,
+        "exact_match_rate": 7.14
+      },
+      "multi_adverbial": {
+        "total": 23,
+        "pred_acc": 60.87,
+        "exact_match_rate": 4.35
+      },
+      "multi_attributive": {
+        "total": 22,
+        "pred_acc": 68.18,
+        "exact_match_rate": 4.55
+      },
+      "multi_complement": {
+        "total": 30,
+        "pred_acc": 46.67,
+        "exact_match_rate": 16.67
+      },
+      "multi_event_nesting": {
+        "total": 25,
+        "pred_acc": 4.0,
+        "exact_match_rate": 0.0
+      },
+      "multi_param_interaction": {
+        "total": 24,
+        "pred_acc": 41.67,
+        "exact_match_rate": 0.0
+      },
+      "negative_condition": {
+        "total": 39,
+        "pred_acc": 58.97,
+        "exact_match_rate": 10.26
+      },
+      "numeric_quantifier": {
+        "total": 30,
+        "pred_acc": 60.0,
+        "exact_match_rate": 10.0
+      },
+      "state_vs_action_confusion": {
+        "total": 27,
+        "pred_acc": 55.56,
+        "exact_match_rate": 3.7
+      },
+      "temporal_dependency": {
+        "total": 27,
+        "pred_acc": 51.85,
+        "exact_match_rate": 3.7
+      },
+      "universal_quantifier": {
+        "total": 30,
+        "pred_acc": 53.33,
+        "exact_match_rate": 13.33
+      }
+    }
+  },
+  "phase1f_b": {
+    "seed": 20261209,
+    "total_property_cases": 2400,
+    "total_passed": 2400,
+    "total_failed": 0,
+    "overall_pass_rate": 100.0,
+    "properties": {
+      "P1_reflexivity": {
+        "total_cases": 200,
+        "passed": 200,
+        "failed": 0,
+        "pass_rate": 100.0,
+        "sample_counterexamples": []
+      },
+      "P2_antisymmetry_and_symmetry": {
+        "total_cases": 300,
+        "passed": 300,
+        "failed": 0,
+        "pass_rate": 100.0,
+        "sample_counterexamples": []
+      },
+      "P3_transitivity": {
+        "total_cases": 400,
+        "passed": 400,
+        "failed": 0,
+        "pass_rate": 100.0,
+        "sample_counterexamples": [],
+        "applicable_chains_checked": 135
+      },
+      "P4_direction_and_semantic_inclusion_soundness": {
+        "total_cases": 200,
+        "passed": 200,
+        "failed": 0,
+        "pass_rate": 100.0,
+        "sample_counterexamples": [],
+        "subsumption_pairs_checked": 126
+      },
+      "P5_exclusion_priority": {
+        "total_cases": 200,
+        "passed": 200,
+        "failed": 0,
+        "pass_rate": 100.0,
+        "sample_counterexamples": []
+      },
+      "P6_unverified_member_rejection": {
+        "total_cases": 200,
+        "passed": 200,
+        "failed": 0,
+        "pass_rate": 100.0,
+        "sample_counterexamples": []
+      },
+      "P7_variable_role_preservation": {
+        "total_cases": 150,
+        "passed": 150,
+        "failed": 0,
+        "pass_rate": 100.0,
+        "sample_counterexamples": []
+      },
+      "P8_env_domain_isolation": {
+        "total_cases": 150,
+        "passed": 150,
+        "failed": 0,
+        "pass_rate": 100.0,
+        "sample_counterexamples": []
+      },
+      "P9_interaction_and_pre_post_constraints": {
+        "total_cases": 200,
+        "passed": 200,
+        "failed": 0,
+        "pass_rate": 100.0,
+        "sample_counterexamples": []
+      },
+      "P10_bridge_postcond_and_joint_transitivity": {
+        "total_cases": 400,
+        "passed": 400,
+        "failed": 0,
+        "pass_rate": 100.0,
+        "sample_counterexamples": []
+      }
+    }
+  },
+  "phase1f_c": {
+    "total_tasks": 30,
+    "necessary_event_coverage_rate": 6.25,
+    "necessary_event_hits": "9/144",
+    "critical_event_omission_rate": 93.71,
+    "critical_event_omitted": "134/143",
+    "dependency_accuracy": 0.0,
+    "dependency_hits": "0/119",
+    "io_contract_completeness_rate": 6.25,
+    "io_contract_hits": "9/144",
+    "final_goal_coverage_rate": 1.54,
+    "final_goal_hits": "1/65",
+    "failure_count": 30
+  },
+  "phase1f_d_failure_attribution": {
+    "total_recorded_failures": 210,
+    "counts_by_category": {
+      "lexical_syntactic_parse_failure": 37,
+      "event_role_identification_failure": 33,
+      "logical_constraint_loss": 69,
+      "scope_algebra_error": 0,
+      "task_structure_omission": 71,
+      "reference_annotation_ambiguity": 0
+    }
+  }
+}

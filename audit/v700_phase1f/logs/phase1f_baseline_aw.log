@@ -1,0 +1,26 @@
+=== PHASE 1F BASELINE EVAL (UNMODIFIED 4f3d7c4, appworld env) ===
+
+================ PHASE 1F EVALUATION [baseline_unmodified_4f3d7c4] ================
+1F-A (200 Independent Complex Event Samples):
+  pred_acc=51.5% (103/200) | role_acc=61.31% (542/884) | P=34.66% R=31.12% F1=32.79%
+  constraint_recall=54.7% (omission=45.3%, 128/234) | quant_acc=75.5% (151/200) | branch_acc=91.5% (pos_recall=43.33%, 13/30) | exact_match=10.0% (20/200)
+
+1F-B (2,000 Automated Scope Algebra Property Tests):
+  overall=1786/2000 (89.3%) | failed=214
+    P1_reflexivity                                :  200/200  (100.00%) fails=0
+    P2_antisymmetry_and_symmetry                  :  300/300  (100.00%) fails=0
+    P3_transitivity                               :  400/400  (100.00%) fails=0
+    P4_direction_and_semantic_inclusion_soundness :  126/200  ( 63.00%) fails=74
+    P5_exclusion_priority                         :  200/200  (100.00%) fails=0
+    P6_unverified_member_rejection                :  200/200  (100.00%) fails=0
+    P7_variable_role_preservation                 :  150/150  (100.00%) fails=0
+    P8_env_domain_isolation                       :  150/150  (100.00%) fails=0
+    P9_interaction_and_pre_post_constraints       :   60/200  ( 30.00%) fails=140
+
+1F-C (30 Independent Complex Long-Horizon Tasks):
+  nec_event_cov=6.25% (9/144) | crit_omission=93.71% (134/143) | dep_acc=0.0% (0/119) | io_complete=6.25% (9/144) | final_goal_cov=1.54% (1/65)
+
+1F-D Failure Attribution (6 Categories):
+  {"lexical_syntactic_parse_failure": 37, "event_role_identification_failure": 33, "logical_constraint_loss": 69, "scope_algebra_error": 20, "task_structure_omission": 71, "reference_annotation_ambiguity": 0}
+
+Saved scorecard -> /media/jph/dddfd381-f301-4b03-8307-54916e94bc03/Applications/ResearchWorkbench/projects/skill-evolution/skill_evolution_review_repo/audit/v700_phase1f/scorecard_baseline_unmodified_4f3d7c4.json

@@ -1,0 +1,6025 @@
+{
+  "version": "phase1f-a-v1-frozen",
+  "count": 200,
+  "phenomenon_counts": {
+    "complex_svo": 25,
+    "conditional_branch": 28,
+    "multi_adverbial": 23,
+    "multi_attributive": 22,
+    "multi_complement": 30,
+    "multi_event_nesting": 25,
+    "multi_param_interaction": 24,
+    "negative_condition": 39,
+    "numeric_quantifier": 30,
+    "state_vs_action_confusion": 27,
+    "temporal_dependency": 27,
+    "universal_quantifier": 30
+  },
+  "samples": [
+    {
+      "id": "S001",
+      "env_domain": "appworld",
+      "phenomena": [
+        "complex_svo"
+      ],
+      "text": "The billing department reimbursed Dr. Rivera for the duplicate charge",
+      "reference": {
+        "primary_predicate": "refund",
+        "subject": "billing department",
+        "object": "Dr. Rivera",
+        "obj_attrs": [],
+        "instrument": "default_in_env",
+        "destination": "default_in_env",
+        "quantifier": "exists_1",
+        "quant_count": null,
+        "constraints": [
+          "for the duplicate charge"
+        ],
+        "exclusions": [],
+        "has_conditional_branch": false,
+        "min_branches": 0,
+        "nested_predicates": [
+          "refund"
+        ],
+        "stage_kind": "state_change"
+      }
+    },
+    {
+      "id": "S002",
+      "env_domain": "appworld",
+      "phenomena": [
+        "complex_svo"
+      ],
+      "text": "The duplicate invoice was disputed by the corporate client",
+      "reference": {
+        "primary_predicate": "dispute",
+        "subject": "corporate client",
+        "object": "invoice",
+        "obj_attrs": [
+          "duplicate"
+        ],
+        "instrument": "default_in_env",
+        "destination": "default_in_env",
+        "quantifier": "exists_1",
+        "quant_count": null,
+        "constraints": [],
+        "exclusions": [],
+        "has_conditional_branch": false,
+        "min_branches": 0,
+        "nested_predicates": [
+          "dispute"
+        ],
+        "stage_kind": "state_change"
+      }
+    },
+    {
+      "id": "S003",
+      "env_domain": "appworld",
+      "phenomena": [
+        "complex_svo"
+      ],
+      "text": "The corporate client was refunded by the billing system",
+      "reference": {
+        "primary_predicate": "refund",
+        "subject": "billing system",
+        "object": "corporate client",
+        "obj_attrs": [],
+        "instrument": "default_in_env",
+        "destination": "default_in_env",
+        "quantifier": "exists_1",
+        "quant_count": null,
+        "constraints": [],
+        "exclusions": [],
+        "has_conditional_branch": false,
+        "min_branches": 0,
+        "nested_predicates": [
+          "refund"
+        ],
+        "stage_kind": "state_change"
+      }
+    },
+    {
+      "id": "S004",
+      "env_domain": "scienceworld",
+      "phenomena": [
+        "complex_svo"
+      ],
+      "text": "Lab Technician Lin delivered the thermal probe to Professor Gomez",
+      "reference": {
+        "primary_predicate": "deliver",
+        "subject": "Lab Technician Lin",
+        "object": "thermal probe",
+        "obj_attrs": [],
+        "instrument": "default_in_env",
+        "destination": "Professor Gomez",
+        "quantifier": "exists_1",
+        "quant_count": null,
+        "constraints": [],
+        "exclusions": [],
+        "has_conditional_branch": false,
+        "min_branches": 0,
+        "nested_predicates": [
+          "deliver"
+        ],
+        "stage_kind": "state_change"
+      }
+    },
+    {
+      "id": "S005",
+      "env_domain": "scienceworld",
+      "phenomena": [
+        "complex_svo"
+      ],
+      "text": "Professor Gomez received the thermal probe from Lab Technician Lin",
+      "reference": {
+        "primary_predicate": "retrieve",
+        "subject": "Professor Gomez",
+        "object": "thermal probe",
+        "obj_attrs": [],
+        "instrument": "default_in_env",
+        "destination": "default_in_env",
+        "quantifier": "exists_1",
+        "quant_count": null,
+        "constraints": [
+          "from Lab Technician Lin"
+        ],
+        "exclusions": [],
+        "has_conditional_branch": false,
+        "min_branches": 0,
+        "nested_predicates": [
+          "retrieve"
+        ],
+        "stage_kind": "state_change"
+      }
+    },
+    {
+      "id": "S006",
+      "env_domain": "appworld",
+      "phenomena": [
+        "complex_svo"
+      ],
+      "text": "The security daemon locked Maya's Venmo wallet after three failed attempts",
+      "reference": {
+        "primary_predicate": "lock",
+        "subject": "security daemon",
+        "object": "Maya's Venmo wallet",
+        "obj_attrs": [],
+        "instrument": "default_in_env",
+        "destination": "default_in_env",
+        "quantifier": "exists_1",
+        "quant_count": null,
+        "constraints": [
+          "after three failed attempts"
+        ],
+        "exclusions": [],
+        "has_conditional_branch": false,
+        "min_branches": 0,
+        "nested_predicates": [
+          "lock"
+        ],
+        "stage_kind": "state_change"
+      }
+    },
+    {
+      "id": "S007",
+      "env_domain": "appworld",
+      "phenomena": [
+        "complex_svo"
+      ],
+      "text": "Clara forwarded the quarterly audit spreadsheet to the external reviewer",
+      "reference": {
+        "primary_predicate": "send",
+        "subject": "Clara",
+        "object": "audit spreadsheet",
+        "obj_attrs": [
+          "quarterly"
+        ],
+        "instrument": "default_in_env",
+        "destination": "external reviewer",
+        "quantifier": "exists_1",
+        "quant_count": null,
+        "constraints": [],
+        "exclusions": [],
+        "has_conditional_branch": false,
+        "min_branches": 0,
+        "nested_predicates": [
+          "send"
+        ],
+        "stage_kind": "state_change"
+      }
+    },
+    {
+      "id": "S008",
+      "env_domain": "appworld",
+      "phenomena": [
+        "complex_svo"
+      ],
+      "text": "The external reviewer rejected the quarterly audit spreadsheet sent by Clara",
+      "reference": {
+        "primary_predicate": "reject",
+        "subject": "external reviewer",
+        "object": "audit spreadsheet",
+        "obj_attrs": [
+          "quarterly"
+        ],
+        "instrument": "default_in_env",
+        "destination": "default_in_env",
+        "quantifier": "exists_1",
+        "quant_count": null,
+        "constraints": [],
+        "exclusions": [],
+        "has_conditional_branch": false,
+        "min_branches": 0,
+        "nested_predicates": [
+          "reject"
+        ],
+        "stage_kind": "state_change"
+      }
+    },
+    {
+      "id": "S009",
+      "env_domain": "general",
+      "phenomena": [
+        "complex_svo"
+      ],
+      "text": "The senior dispatcher assigned Route 14 to the overnight courier",
+      "reference": {
+        "primary_predicate": "assign",
+        "subject": "senior dispatcher",
+        "object": "Route 14",
+        "obj_attrs": [],
+        "instrument": "default_in_env",
+        "destination": "overnight courier",
+        "quantifier": "exists_1",
+        "quant_count": null,
+        "constraints": [],
+        "exclusions": [],
+        "has_conditional_branch": false,
+        "min_branches": 0,
+        "nested_predicates": [
+          "assign"
+        ],
+        "stage_kind": "state_change"
+      }
+    },
+    {
+      "id": "S010",
+      "env_domain": "general",
+      "phenomena": [
+        "complex_svo"
+      ],
+      "text": "The overnight courier reported a bridge closure to the senior dispatcher",
+      "reference": {
+        "primary_predicate": "report",
+        "subject": "overnight courier",
+        "object": "bridge closure",
+        "obj_attrs": [],
+        "instrument": "default_in_env",
+        "destination": "senior dispatcher",
+        "quantifier": "exists_1",
+        "quant_count": null,
+        "constraints": [],
+        "exclusions": [],
+        "has_conditional_branch": false,
+        "min_branches": 0,
+        "nested_predicates": [
+          "report"
+        ],
+        "stage_kind": "state_change"
+      }
+    },
+    {
+      "id": "S011",
+      "env_domain": "appworld",
+      "phenomena": [
+        "complex_svo"
+      ],
+      "text": "Daniela borrowed a DSLR camera from Kevin until Monday",
+      "reference": {
+        "primary_predicate": "borrow",
+        "subject": "Daniela",
+        "object": "DSLR camera",
+        "obj_attrs": [],
+        "instrument": "default_in_env",
+        "destination": "default_in_env",
+        "quantifier": "exists_1",
+        "quant_count": null,
+        "constraints": [
+          "from Kevin",
+          "until Monday"
+        ],
+        "exclusions": [],
+        "has_conditional_branch": false,
+        "min_branches": 0,
+        "nested_predicates": [
+          "borrow"
+        ],
+        "stage_kind": "state_change"
+      }
+    },
+    {
+      "id": "S012",
+      "env_domain": "appworld",
+      "phenomena": [
+        "complex_svo"
+      ],
+      "text": "Kevin lent a DSLR camera to Daniela until Monday",
+      "reference": {
+        "primary_predicate": "lend",
+        "subject": "Kevin",
+        "object": "DSLR camera",
+        "obj_attrs": [],
+        "instrument": "default_in_env",
+        "destination": "Daniela",
+        "quantifier": "exists_1",
+        "quant_count": null,
+        "constraints": [
+          "until Monday"
+        ],
+        "exclusions": [],
+        "has_conditional_branch": false,
+        "min_branches": 0,
+        "nested_predicates": [
+          "lend"
+        ],
+        "stage_kind": "state_change"
+      }
+    },
+    {
+      "id": "S013",
+      "env_domain": "scienceworld",
+      "phenomena": [
+        "complex_svo"
+      ],
+      "text": "The greenhouse misting nozzle moistened the clay soil bed",
+      "reference": {
+        "primary_predicate": "water",
+        "subject": "greenhouse misting nozzle",
+        "object": "clay soil bed",
+        "obj_attrs": [],
+        "instrument": "default_in_env",
+        "destination": "default_in_env",
+        "quantifier": "exists_1",
+        "quant_count": null,
+        "constraints": [],
+        "exclusions": [],
+        "has_conditional_branch": false,
+        "min_branches": 0,
+        "nested_predicates": [
+          "water"
+        ],
+        "stage_kind": "state_change"
+      }
+    },
+    {
+      "id": "S014",
+      "env_domain": "scienceworld",
+      "phenomena": [
+        "complex_svo"
+      ],
+      "text": "The clay soil bed was saturated by the broken irrigation pipe",
+      "reference": {
+        "primary_predicate": "water",
+        "subject": "broken irrigation pipe",
+        "object": "clay soil bed",
+        "obj_attrs": [],
+        "instrument": "default_in_env",
+        "destination": "default_in_env",
+        "quantifier": "exists_1",
+        "quant_count": null,
+        "constraints": [],
+        "exclusions": [],
+        "has_conditional_branch": false,
+        "min_branches": 0,
+        "nested_predicates": [
+          "water"
+        ],
+        "stage_kind": "state_change"
+      }
+    },
+    {
+      "id": "S015",
+      "env_domain": "appworld",
+      "phenomena": [
+        "complex_svo"
+      ],
+      "text": "The playlist curator removed three unlicensed tracks from the gym mix",
+      "reference": {
+        "primary_predicate": "remove",
+        "subject": "playlist curator",
+        "object": "tracks",
+        "obj_attrs": [
+          "unlicensed"
+        ],
+        "instrument": "default_in_env",
+        "destination": "default_in_env",
+        "quantifier": "exists_k",
+        "quant_count": 3,
+        "constraints": [
+          "from the gym mix"
+        ],
+        "exclusions": [],
+        "has_conditional_branch": false,
+        "min_branches": 0,
+        "nested_predicates": [
+          "remove"
+        ],
+        "stage_kind": "state_change"
+      }
+    },
+    {
+      "id": "S016",
+      "env_domain": "general",
+      "phenomena": [
+        "complex_svo"
+      ],
+      "text": "An automated monitor alerted the on-call engineer about disk exhaustion",
+      "reference": {
+        "primary_predicate": "notify",
+        "subject": "automated monitor",
+        "object": "on-call engineer",
+        "obj_attrs": [],
+        "instrument": "default_in_env",
+        "destination": "default_in_env",
+        "quantifier": "exists_1",
+        "quant_count": null,
+        "constraints": [
+          "about disk exhaustion"
+        ],
+        "exclusions": [],
+        "has_conditional_branch": false,
+        "min_branches": 0,
+        "nested_predicates": [
+          "notify"
+        ],
+        "stage_kind": "state_change"
+      }
+    },
+    {
+      "id": "S017",
+      "env_domain": "general",
+      "phenomena": [
+        "complex_svo"
+      ],
+      "text": "The on-call engineer silenced the noisy monitor alert",
+      "reference": {
+        "primary_predicate": "mute",
+        "subject": "on-call engineer",
+        "object": "monitor alert",
+        "obj_attrs": [
+          "noisy"
+        ],
+        "instrument": "default_in_env",
+        "destination": "default_in_env",
+        "quantifier": "exists_1",
+        "quant_count": null,
+        "constraints": [],
+        "exclusions": [],
+        "has_conditional_branch": false,
+        "min_branches": 0,
+        "nested_predicates": [
+          "mute"
+        ],
+        "stage_kind": "state_change"
+      }
+    },
+    {
+      "id": "S018",
+      "env_domain": "appworld",
+      "phenomena": [
+        "complex_svo"
+      ],
+      "text": "Priya charged Jordan 35 dollars for shared groceries via Splitwise",
+      "reference": {
+        "primary_predicate": "charge",
+        "subject": "Priya",
+        "object": "Jordan",
+        "obj_attrs": [],
+        "instrument": "Splitwise",
+        "destination": "default_in_env",
+        "quantifier": "exists_1",
+        "quant_count": null,
+        "constraints": [
+          "35 dollars",
+          "for shared groceries"
+        ],
+        "exclusions": [],
+        "has_conditional_branch": false,
+        "min_branches": 0,
+        "nested_predicates": [
+          "charge"
+        ],
+        "stage_kind": "state_change"
+      }
+    },
+    {
+      "id": "S019",
+      "env_domain": "appworld",
+      "phenomena": [
+        "complex_svo"
+      ],
+      "text": "Jordan paid Priya 35 dollars for shared groceries via Splitwise",
+      "reference": {
+        "primary_predicate": "pay",
+        "subject": "Jordan",
+        "object": "Priya",
+        "obj_attrs": [],
+        "instrument": "Splitwise",
+        "destination": "default_in_env",
+        "quantifier": "exists_1",
+        "quant_count": null,
+        "constraints": [
+          "35 dollars",
+          "for shared groceries"
+        ],
+        "exclusions": [],
+        "has_conditional_branch": false,
+        "min_branches": 0,
+        "nested_predicates": [
+          "pay"
+        ],
+        "stage_kind": "state_change"
+      }
+    },
+    {
+      "id": "S020",
+      "env_domain": "scienceworld",
+      "phenomena": [
+        "complex_svo"
+      ],
+      "text": "The copper coil was magnetized by the direct current battery",
+      "reference": {
+        "primary_predicate": "magnetize",
+        "subject": "direct current battery",
+        "object": "copper coil",
+        "obj_attrs": [],
+        "instrument": "default_in_env",
+        "destination": "default_in_env",
+        "quantifier": "exists_1",
+        "quant_count": null,
+        "constraints": [],
+        "exclusions": [],
+        "has_conditional_branch": false,
+        "min_branches": 0,
+        "nested_predicates": [
+          "magnetize"
+        ],
+        "stage_kind": "state_change"
+      }
+    },
+    {
+      "id": "S021",
+      "env_domain": "scienceworld",
+      "phenomena": [
+        "multi_attributive",
+        "state_vs_action_confusion"
+      ],
+      "text": "Inspect the cracked ceramic beaker containing frozen saline",
+      "reference": {
+        "primary_predicate": "inspect",
+        "subject": "agent",
+        "object": "beaker",
+        "obj_attrs": [
+          "cracked",
+          "ceramic"
+        ],
+        "instrument": "default_in_env",
+        "destination": "default_in_env",
+        "quantifier": "exists_1",
+        "quant_count": null,
+        "constraints": [
+          "containing frozen saline"
+        ],
+        "exclusions": [],
+        "has_conditional_branch": false,
+        "min_branches": 0,
+        "nested_predicates": [
+          "inspect"
+        ],
+        "stage_kind": "info_query"
+      }
+    },
+    {
+      "id": "S022",
+      "env_domain": "scienceworld",
+      "phenomena": [
+        "multi_attributive",
+        "state_vs_action_confusion"
+      ],
+      "text": "Transfer the freshly boiled distilled water into the insulated glass flask",
+      "reference": {
+        "primary_predicate": "transfer",
+        "subject": "agent",
+        "object": "water",
+        "obj_attrs": [
+          "boiled",
+          "distilled"
+        ],
+        "instrument": "default_in_env",
+        "destination": "insulated glass flask",
+        "quantifier": "exists_1",
+        "quant_count": null,
+        "constraints": [],
+        "exclusions": [],
+        "has_conditional_branch": false,
+        "min_branches": 0,
+        "nested_predicates": [
+          "transfer"
+        ],
+        "stage_kind": "state_change"
+      }
+    },
+    {
+      "id": "S023",
+      "env_domain": "scienceworld",
+      "phenomena": [
+        "multi_attributive",
+        "state_vs_action_confusion"
+      ],
+      "text": "The sealed copper tube has already been sterilized",
+      "reference": {
+        "primary_predicate": "assert_state",
+        "subject": "agent",
+        "object": "copper tube",
+        "obj_attrs": [
+          "sealed",
+          "sterilized"
+        ],
+        "instrument": "default_in_env",
+        "destination": "default_in_env",
+        "quantifier": "exists_1",
+        "quant_count": null,
+        "constraints": [],
+        "exclusions": [],
+        "has_conditional_branch": false,
+        "min_branches": 0,
+        "nested_predicates": [
+          "assert_state"
+        ],
+        "stage_kind": "info_query"
+      }
+    },
+    {
+      "id": "S024",
+      "env_domain": "scienceworld",
+      "phenomena": [
+        "multi_attributive",
+        "state_vs_action_confusion",
+        "negative_condition"
+      ],
+      "text": "Do not pick up the newly melted aluminum strip",
+      "reference": {
+        "primary_predicate": "pick_up",
+        "subject": "agent",
+        "object": "aluminum strip",
+        "obj_attrs": [
+          "melted"
+        ],
+        "instrument": "default_in_env",
+        "destination": "default_in_env",
+        "quantifier": "exists_1",
+        "quant_count": null,
+        "constraints": [
+          "do not pick up"
+        ],
+        "exclusions": [],
+        "has_conditional_branch": false,
+        "min_branches": 0,
+        "nested_predicates": [
+          "pick_up"
+        ],
+        "stage_kind": "state_change"
+      }
+    },
+    {
+      "id": "S025",
+      "env_domain": "appworld",
+      "phenomena": [
+        "multi_attributive",
+        "state_vs_action_confusion"
+      ],
+      "text": "Export the verified recurring monthly subscriptions to a local file",
+      "reference": {
+        "primary_predicate": "export",
+        "subject": "agent",
+        "object": "subscriptions",
+        "obj_attrs": [
+          "verified",
+          "recurring",
+          "monthly"
+        ],
+        "instrument": "default_in_env",
+        "destination": "local file",
+        "quantifier": "exists_1",
+        "quant_count": null,
+        "constraints": [],
+        "exclusions": [],
+        "has_conditional_branch": false,
+        "min_branches": 0,
+        "nested_predicates": [
+          "export"
+        ],
+        "stage_kind": "state_change"
+      }
+    },
+    {
+      "id": "S026",
+      "env_domain": "appworld",
+      "phenomena": [
+        "multi_attributive",
+        "state_vs_action_confusion"
+      ],
+      "text": "Delete the outdated draft reminder from the personal calendar",
+      "reference": {
+        "primary_predicate": "delete",
+        "subject": "agent",
+        "object": "reminder",
+        "obj_attrs": [
+          "outdated",
+          "draft"
+        ],
+        "instrument": "default_in_env",
+        "destination": "default_in_env",
+        "quantifier": "exists_1",
+        "quant_count": null,
+        "constraints": [
+          "from the personal calendar"
+        ],
+        "exclusions": [],
+        "has_conditional_branch": false,
+        "min_branches": 0,
+        "nested_predicates": [
+          "delete"
+        ],
+        "stage_kind": "state_change"
+      }
+    },
+    {
+      "id": "S027",
+      "env_domain": "appworld",
+      "phenomena": [
+        "multi_attributive",
+        "state_vs_action_confusion"
+      ],
+      "text": "Mark the overdue utility invoice as disputed",
+      "reference": {
+        "primary_predicate": "mark",
+        "subject": "agent",
+        "object": "invoice",
+        "obj_attrs": [
+          "overdue",
+          "utility"
+        ],
+        "instrument": "default_in_env",
+        "destination": "default_in_env",
+        "quantifier": "exists_1",
+        "quant_count": null,
+        "constraints": [
+          "as disputed"
+        ],
+        "exclusions": [],
+        "has_conditional_branch": false,
+        "min_branches": 0,
+        "nested_predicates": [
+          "mark"
+        ],
+        "stage_kind": "state_change"
+      }
+    },
+    {
+      "id": "S028",
+      "env_domain": "appworld",
+      "phenomena": [
+        "multi_attributive",
+        "state_vs_action_confusion"
+      ],
+      "text": "The archived promotional email remains unread",
+      "reference": {
+        "primary_predicate": "assert_state",
+        "subject": "agent",
+        "object": "email",
+        "obj_attrs": [
+          "archived",
+          "promotional",
+          "unread"
+        ],
+        "instrument": "default_in_env",
+        "destination": "default_in_env",
+        "quantifier": "exists_1",
+        "quant_count": null,
+        "constraints": [],
+        "exclusions": [],
+        "has_conditional_branch": false,
+        "min_branches": 0,
+        "nested_predicates": [
+          "assert_state"
+        ],
+        "stage_kind": "info_query"
+      }
+    },
+    {
+      "id": "S029",
+      "env_domain": "scienceworld",
+      "phenomena": [
+        "multi_attributive",
+        "state_vs_action_confusion"
+      ],
+      "text": "Weigh the dried roasted coffee beans on the digital scale",
+      "reference": {
+        "primary_predicate": "measure",
+        "subject": "agent",
+        "object": "coffee beans",
+        "obj_attrs": [
+          "dried",
+          "roasted"
+        ],
+        "instrument": "default_in_env",
+        "destination": "digital scale",
+        "quantifier": "exists_1",
+        "quant_count": null,
+        "constraints": [],
+        "exclusions": [],
+        "has_conditional_branch": false,
+        "min_branches": 0,
+        "nested_predicates": [
+          "measure"
+        ],
+        "stage_kind": "state_change"
+      }
+    },
+    {
+      "id": "S030",
+      "env_domain": "scienceworld",
+      "phenomena": [
+        "multi_attributive",
+        "state_vs_action_confusion"
+      ],
+      "text": "Cool the overheated stainless steel crucible in the cold water bath",
+      "reference": {
+        "primary_predicate": "cool",
+        "subject": "agent",
+        "object": "crucible",
+        "obj_attrs": [
+          "overheated",
+          "stainless",
+          "steel"
+        ],
+        "instrument": "default_in_env",
+        "destination": "cold water bath",
+        "quantifier": "exists_1",
+        "quant_count": null,
+        "constraints": [],
+        "exclusions": [],
+        "has_conditional_branch": false,
+        "min_branches": 0,
+        "nested_predicates": [
+          "cool"
+        ],
+        "stage_kind": "state_change"
+      }
+    },
+    {
+      "id": "S031",
+      "env_domain": "scienceworld",
+      "phenomena": [
+        "multi_attributive",
+        "state_vs_action_confusion"
+      ],
+      "text": "Focus on the mature ripened apple hanging in the greenhouse",
+      "reference": {
+        "primary_predicate": "focus_on",
+        "subject": "agent",
+        "object": "apple",
+        "obj_attrs": [
+          "mature",
+          "ripened"
+        ],
+        "instrument": "default_in_env",
+        "destination": "greenhouse",
+        "quantifier": "exists_1",
+        "quant_count": null,
+        "constraints": [],
+        "exclusions": [],
+        "has_conditional_branch": false,
+        "min_branches": 0,
+        "nested_predicates": [
+          "focus_on"
+        ],
+        "stage_kind": "state_change"
+      }
+    },
+    {
+      "id": "S032",
+      "env_domain": "scienceworld",
+      "phenomena": [
+        "multi_attributive",
+        "state_vs_action_confusion"
+      ],
+      "text": "Melt the solid waxy candle inside the tin pan",
+      "reference": {
+        "primary_predicate": "melt",
+        "subject": "agent",
+        "object": "candle",
+        "obj_attrs": [
+          "solid",
+          "waxy"
+        ],
+        "instrument": "default_in_env",
+        "destination": "tin pan",
+        "quantifier": "exists_1",
+        "quant_count": null,
+        "constraints": [],
+        "exclusions": [],
+        "has_conditional_branch": false,
+        "min_branches": 0,
+        "nested_predicates": [
+          "melt"
+        ],
+        "stage_kind": "state_change"
+      }
+    },
+    {
+      "id": "S033",
+      "env_domain": "appworld",
+      "phenomena": [
+        "multi_attributive",
+        "state_vs_action_confusion"
+      ],
+      "text": "Unfollow every inactive verified sponsor account",
+      "reference": {
+        "primary_predicate": "unfollow",
+        "subject": "agent",
+        "object": "sponsor account",
+        "obj_attrs": [
+          "inactive",
+          "verified"
+        ],
+        "instrument": "default_in_env",
+        "destination": "default_in_env",
+        "quantifier": "forall",
+        "quant_count": null,
+        "constraints": [],
+        "exclusions": [],
+        "has_conditional_branch": false,
+        "min_branches": 0,
+        "nested_predicates": [
+          "unfollow"
+        ],
+        "stage_kind": "state_change"
+      }
+    },
+    {
+      "id": "S034",
+      "env_domain": "appworld",
+      "phenomena": [
+        "multi_attributive",
+        "state_vs_action_confusion"
+      ],
+      "text": "Enable the muted weekday morning alarm",
+      "reference": {
+        "primary_predicate": "enable",
+        "subject": "agent",
+        "object": "alarm",
+        "obj_attrs": [
+          "muted",
+          "weekday",
+          "morning"
+        ],
+        "instrument": "default_in_env",
+        "destination": "default_in_env",
+        "quantifier": "exists_1",
+        "quant_count": null,
+        "constraints": [],
+        "exclusions": [],
+        "has_conditional_branch": false,
+        "min_branches": 0,
+        "nested_predicates": [
+          "enable"
+        ],
+        "stage_kind": "state_change"
+      }
+    },
+    {
+      "id": "S035",
+      "env_domain": "appworld",
+      "phenomena": [
+        "multi_attributive",
+        "state_vs_action_confusion"
+      ],
+      "text": "The shared public playlist is currently empty",
+      "reference": {
+        "primary_predicate": "assert_state",
+        "subject": "agent",
+        "object": "playlist",
+        "obj_attrs": [
+          "shared",
+          "public",
+          "empty"
+        ],
+        "instrument": "default_in_env",
+        "destination": "default_in_env",
+        "quantifier": "exists_1",
+        "quant_count": null,
+        "constraints": [],
+        "exclusions": [],
+        "has_conditional_branch": false,
+        "min_branches": 0,
+        "nested_predicates": [
+          "assert_state"
+        ],
+        "stage_kind": "info_query"
+      }
+    },
+    {
+      "id": "S036",
+      "env_domain": "general",
+      "phenomena": [
+        "multi_attributive",
+        "state_vs_action_confusion"
+      ],
+      "text": "Quarantine the corrupted compressed backup archive",
+      "reference": {
+        "primary_predicate": "quarantine",
+        "subject": "agent",
+        "object": "backup archive",
+        "obj_attrs": [
+          "corrupted",
+          "compressed"
+        ],
+        "instrument": "default_in_env",
+        "destination": "default_in_env",
+        "quantifier": "exists_1",
+        "quant_count": null,
+        "constraints": [],
+        "exclusions": [],
+        "has_conditional_branch": false,
+        "min_branches": 0,
+        "nested_predicates": [
+          "quarantine"
+        ],
+        "stage_kind": "state_change"
+      }
+    },
+    {
+      "id": "S037",
+      "env_domain": "general",
+      "phenomena": [
+        "multi_attributive",
+        "state_vs_action_confusion"
+      ],
+      "text": "Compress the raw unindexed server logs into a tarball",
+      "reference": {
+        "primary_predicate": "compress",
+        "subject": "agent",
+        "object": "server logs",
+        "obj_attrs": [
+          "raw",
+          "unindexed"
+        ],
+        "instrument": "default_in_env",
+        "destination": "tarball",
+        "quantifier": "exists_1",
+        "quant_count": null,
+        "constraints": [],
+        "exclusions": [],
+        "has_conditional_branch": false,
+        "min_branches": 0,
+        "nested_predicates": [
+          "compress"
+        ],
+        "stage_kind": "state_change"
+      }
+    },
+    {
+      "id": "S038",
+      "env_domain": "scienceworld",
+      "phenomena": [
+        "multi_attributive",
+        "state_vs_action_confusion"
+      ],
+      "text": "Discard the contaminated murky solution down the laboratory sink",
+      "reference": {
+        "primary_predicate": "discard",
+        "subject": "agent",
+        "object": "solution",
+        "obj_attrs": [
+          "contaminated",
+          "murky"
+        ],
+        "instrument": "default_in_env",
+        "destination": "laboratory sink",
+        "quantifier": "exists_1",
+        "quant_count": null,
+        "constraints": [],
+        "exclusions": [],
+        "has_conditional_branch": false,
+        "min_branches": 0,
+        "nested_predicates": [
+          "discard"
+        ],
+        "stage_kind": "state_change"
+      }
+    },
+    {
+      "id": "S039",
+      "env_domain": "scienceworld",
+      "phenomena": [
+        "multi_attributive",
+        "state_vs_action_confusion"
+      ],
+      "text": "The polarized blue LED bulb is disconnected",
+      "reference": {
+        "primary_predicate": "assert_state",
+        "subject": "agent",
+        "object": "blue LED bulb",
+        "obj_attrs": [
+          "polarized",
+          "disconnected"
+        ],
+        "instrument": "default_in_env",
+        "destination": "default_in_env",
+        "quantifier": "exists_1",
+        "quant_count": null,
+        "constraints": [],
+        "exclusions": [],
+        "has_conditional_branch": false,
+        "min_branches": 0,
+        "nested_predicates": [
+          "assert_state"
+        ],
+        "stage_kind": "info_query"
+      }
+    },
+    {
+      "id": "S040",
+      "env_domain": "appworld",
+      "phenomena": [
+        "multi_attributive",
+        "state_vs_action_confusion"
+      ],
+      "text": "Reply to the flagged urgent customer complaint",
+      "reference": {
+        "primary_predicate": "reply",
+        "subject": "agent",
+        "object": "customer complaint",
+        "obj_attrs": [
+          "flagged",
+          "urgent"
+        ],
+        "instrument": "default_in_env",
+        "destination": "default_in_env",
+        "quantifier": "exists_1",
+        "quant_count": null,
+        "constraints": [],
+        "exclusions": [],
+        "has_conditional_branch": false,
+        "min_branches": 0,
+        "nested_predicates": [
+          "reply"
+        ],
+        "stage_kind": "state_change"
+      }
+    },
+    {
+      "id": "S041",
+      "env_domain": "scienceworld",
+      "phenomena": [
+        "multi_adverbial",
+        "temporal_dependency"
+      ],
+      "text": "Carefully calibrate the barometer before sunset without unplugging the power cable",
+      "reference": {
+        "primary_predicate": "calibrate",
+        "subject": "agent",
+        "object": "barometer",
+        "obj_attrs": [],
+        "instrument": "default_in_env",
+        "destination": "default_in_env",
+        "quantifier": "exists_1",
+        "quant_count": null,
+        "constraints": [
+          "before sunset",
+          "without unplugging the power cable"
+        ],
+        "exclusions": [],
+        "has_conditional_branch": false,
+        "min_branches": 0,
+        "nested_predicates": [
+          "calibrate"
+        ],
+        "stage_kind": "state_change"
+      }
+    },
+    {
+      "id": "S042",
+      "env_domain": "scienceworld",
+      "phenomena": [
+        "multi_adverbial",
+        "temporal_dependency"
+      ],
+      "text": "Slowly pour the warm vinegar into the baking soda flask while watching for bubbles",
+      "reference": {
+        "primary_predicate": "pour",
+        "subject": "agent",
+        "object": "vinegar",
+        "obj_attrs": [
+          "warm"
+        ],
+        "instrument": "default_in_env",
+        "destination": "baking soda flask",
+        "quantifier": "exists_1",
+        "quant_count": null,
+        "constraints": [
+          "while watching for bubbles"
+        ],
+        "exclusions": [],
+        "has_conditional_branch": false,
+        "min_branches": 0,
+        "nested_predicates": [
+          "pour"
+        ],
+        "stage_kind": "state_change"
+      }
+    },
+    {
+      "id": "S043",
+      "env_domain": "appworld",
+      "phenomena": [
+        "multi_adverbial",
+        "temporal_dependency"
+      ],
+      "text": "Immediately after logging in, export all receipts in chronological order",
+      "reference": {
+        "primary_predicate": "export",
+        "subject": "agent",
+        "object": "receipts",
+        "obj_attrs": [],
+        "instrument": "default_in_env",
+        "destination": "default_in_env",
+        "quantifier": "forall",
+        "quant_count": null,
+        "constraints": [
+          "after logging in",
+          "in chronological order"
+        ],
+        "exclusions": [],
+        "has_conditional_branch": false,
+        "min_branches": 0,
+        "nested_predicates": [
+          "login",
+          "export"
+        ],
+        "stage_kind": "state_change"
+      }
+    },
+    {
+      "id": "S044",
+      "env_domain": "appworld",
+      "phenomena": [
+        "multi_adverbial",
+        "temporal_dependency"
+      ],
+      "text": "Quietly archive all finished reminders before 2024-01-01 without sending notifications",
+      "reference": {
+        "primary_predicate": "archive",
+        "subject": "agent",
+        "object": "reminders",
+        "obj_attrs": [
+          "finished"
+        ],
+        "instrument": "default_in_env",
+        "destination": "default_in_env",
+        "quantifier": "forall",
+        "quant_count": null,
+        "constraints": [
+          "before 2024-01-01",
+          "without sending notifications"
+        ],
+        "exclusions": [],
+        "has_conditional_branch": false,
+        "min_branches": 0,
+        "nested_predicates": [
+          "archive"
+        ],
+        "stage_kind": "state_change"
+      }
+    },
+    {
+      "id": "S045",
+      "env_domain": "scienceworld",
+      "phenomena": [
+        "multi_adverbial",
+        "temporal_dependency"
+      ],
+      "text": "Wait patiently for 20 steps until the thermometer reading stabilizes",
+      "reference": {
+        "primary_predicate": "wait",
+        "subject": "agent",
+        "object": "default_in_env",
+        "obj_attrs": [],
+        "instrument": "default_in_env",
+        "destination": "default_in_env",
+        "quantifier": "exists_1",
+        "quant_count": null,
+        "constraints": [
+          "for 20 steps",
+          "until the thermometer reading stabilizes"
+        ],
+        "exclusions": [],
+        "has_conditional_branch": false,
+        "min_branches": 0,
+        "nested_predicates": [
+          "wait"
+        ],
+        "stage_kind": "state_change"
+      }
+    },
+    {
+      "id": "S046",
+      "env_domain": "general",
+      "phenomena": [
+        "multi_adverbial",
+        "temporal_dependency"
+      ],
+      "text": "Automatically rotate the database snapshot every midnight after replication completes",
+      "reference": {
+        "primary_predicate": "rotate",
+        "subject": "agent",
+        "object": "database snapshot",
+        "obj_attrs": [],
+        "instrument": "default_in_env",
+        "destination": "default_in_env",
+        "quantifier": "exists_1",
+        "quant_count": null,
+        "constraints": [
+          "every midnight",
+          "after replication completes"
+        ],
+        "exclusions": [],
+        "has_conditional_branch": false,
+        "min_branches": 0,
+        "nested_predicates": [
+          "rotate"
+        ],
+        "stage_kind": "state_change"
+      }
+    },
+    {
+      "id": "S047",
+      "env_domain": "appworld",
+      "phenomena": [
+        "multi_adverbial",
+        "temporal_dependency"
+      ],
+      "text": "Verify the supervisor Venmo balance before initiating any outgoing refund",
+      "reference": {
+        "primary_predicate": "verify",
+        "subject": "agent",
+        "object": "supervisor Venmo balance",
+        "obj_attrs": [],
+        "instrument": "default_in_env",
+        "destination": "default_in_env",
+        "quantifier": "exists_1",
+        "quant_count": null,
+        "constraints": [
+          "before initiating any outgoing refund"
+        ],
+        "exclusions": [],
+        "has_conditional_branch": false,
+        "min_branches": 0,
+        "nested_predicates": [
+          "verify"
+        ],
+        "stage_kind": "info_query"
+      }
+    },
+    {
+      "id": "S048",
+      "env_domain": "scienceworld",
+      "phenomena": [
+        "multi_adverbial",
+        "temporal_dependency"
+      ],
+      "text": "Deactivate the blast furnace immediately once the iron rod turns molten",
+      "reference": {
+        "primary_predicate": "deactivate",
+        "subject": "agent",
+        "object": "blast furnace",
+        "obj_attrs": [],
+        "instrument": "default_in_env",
+        "destination": "default_in_env",
+        "quantifier": "exists_1",
+        "quant_count": null,
+        "constraints": [
+          "once the iron rod turns molten"
+        ],
+        "exclusions": [],
+        "has_conditional_branch": false,
+        "min_branches": 0,
+        "nested_predicates": [
+          "deactivate"
+        ],
+        "stage_kind": "state_change"
+      }
+    },
+    {
+      "id": "S049",
+      "env_domain": "appworld",
+      "phenomena": [
+        "multi_adverbial",
+        "temporal_dependency"
+      ],
+      "text": "Synchronize the phone contacts manually prior to filtering duplicate entries",
+      "reference": {
+        "primary_predicate": "synchronize",
+        "subject": "agent",
+        "object": "phone contacts",
+        "obj_attrs": [],
+        "instrument": "default_in_env",
+        "destination": "default_in_env",
+        "quantifier": "exists_1",
+        "quant_count": null,
+        "constraints": [
+          "prior to filtering duplicate entries"
+        ],
+        "exclusions": [],
+        "has_conditional_branch": false,
+        "min_branches": 0,
+        "nested_predicates": [
+          "synchronize"
+        ],
+        "stage_kind": "state_change"
+      }
+    },
+    {
+      "id": "S050",
+      "env_domain": "general",
+      "phenomena": [
+        "multi_adverbial",
+        "temporal_dependency"
+      ],
+      "text": "Safely unmount the external drive before physically disconnecting the USB cable",
+      "reference": {
+        "primary_predicate": "unmount",
+        "subject": "agent",
+        "object": "external drive",
+        "obj_attrs": [],
+        "instrument": "default_in_env",
+        "destination": "default_in_env",
+        "quantifier": "exists_1",
+        "quant_count": null,
+        "constraints": [
+          "before physically disconnecting the USB cable"
+        ],
+        "exclusions": [],
+        "has_conditional_branch": false,
+        "min_branches": 0,
+        "nested_predicates": [
+          "unmount"
+        ],
+        "stage_kind": "state_change"
+      }
+    },
+    {
+      "id": "S051",
+      "env_domain": "scienceworld",
+      "phenomena": [
+        "multi_adverbial",
+        "temporal_dependency"
+      ],
+      "text": "Continuously stir the sugar mixture until all crystals dissolve completely",
+      "reference": {
+        "primary_predicate": "mix",
+        "subject": "agent",
+        "object": "sugar mixture",
+        "obj_attrs": [],
+        "instrument": "default_in_env",
+        "destination": "default_in_env",
+        "quantifier": "exists_1",
+        "quant_count": null,
+        "constraints": [
+          "until all crystals dissolve completely"
+        ],
+        "exclusions": [],
+        "has_conditional_branch": false,
+        "min_branches": 0,
+        "nested_predicates": [
+          "mix"
+        ],
+        "stage_kind": "state_change"
+      }
+    },
+    {
+      "id": "S052",
+      "env_domain": "appworld",
+      "phenomena": [
+        "multi_adverbial",
+        "temporal_dependency"
+      ],
+      "text": "Fetch every page sequentially from page 0 until the API returns an empty list",
+      "reference": {
+        "primary_predicate": "retrieve",
+        "subject": "agent",
+        "object": "page",
+        "obj_attrs": [],
+        "instrument": "default_in_env",
+        "destination": "default_in_env",
+        "quantifier": "forall",
+        "quant_count": null,
+        "constraints": [
+          "from page 0",
+          "until the API returns an empty list"
+        ],
+        "exclusions": [],
+        "has_conditional_branch": false,
+        "min_branches": 0,
+        "nested_predicates": [
+          "retrieve"
+        ],
+        "stage_kind": "state_change"
+      }
+    },
+    {
+      "id": "S053",
+      "env_domain": "general",
+      "phenomena": [
+        "multi_adverbial",
+        "temporal_dependency"
+      ],
+      "text": "Periodically ping the staging server during deployment without exceeding 5 retries",
+      "reference": {
+        "primary_predicate": "ping",
+        "subject": "agent",
+        "object": "staging server",
+        "obj_attrs": [],
+        "instrument": "default_in_env",
+        "destination": "default_in_env",
+        "quantifier": "exists_1",
+        "quant_count": null,
+        "constraints": [
+          "during deployment",
+          "without exceeding 5 retries"
+        ],
+        "exclusions": [],
+        "has_conditional_branch": false,
+        "min_branches": 0,
+        "nested_predicates": [
+          "ping"
+        ],
+        "stage_kind": "state_change"
+      }
+    },
+    {
+      "id": "S054",
+      "env_domain": "scienceworld",
+      "phenomena": [
+        "multi_adverbial",
+        "temporal_dependency"
+      ],
+      "text": "Gently place the fragile glass slide onto the microscope stage after cleaning the lens",
+      "reference": {
+        "primary_predicate": "move",
+        "subject": "agent",
+        "object": "glass slide",
+        "obj_attrs": [
+          "fragile"
+        ],
+        "instrument": "default_in_env",
+        "destination": "microscope stage",
+        "quantifier": "exists_1",
+        "quant_count": null,
+        "constraints": [
+          "after cleaning the lens"
+        ],
+        "exclusions": [],
+        "has_conditional_branch": false,
+        "min_branches": 0,
+        "nested_predicates": [
+          "move"
+        ],
+        "stage_kind": "state_change"
+      }
+    },
+    {
+      "id": "S055",
+      "env_domain": "appworld",
+      "phenomena": [
+        "multi_adverbial",
+        "temporal_dependency"
+      ],
+      "text": "Promptly cancel the hotel booking before 18:00 to avoid cancellation fees",
+      "reference": {
+        "primary_predicate": "cancel",
+        "subject": "agent",
+        "object": "hotel booking",
+        "obj_attrs": [],
+        "instrument": "default_in_env",
+        "destination": "default_in_env",
+        "quantifier": "exists_1",
+        "quant_count": null,
+        "constraints": [
+          "before 18:00",
+          "to avoid cancellation fees"
+        ],
+        "exclusions": [],
+        "has_conditional_branch": false,
+        "min_branches": 0,
+        "nested_predicates": [
+          "cancel"
+        ],
+        "stage_kind": "state_change"
+      }
+    },
+    {
+      "id": "S056",
+      "env_domain": "scienceworld",
+      "phenomena": [
+        "multi_adverbial",
+        "temporal_dependency"
+      ],
+      "text": "Re-check the bulb brightness immediately after toggling the switch",
+      "reference": {
+        "primary_predicate": "inspect",
+        "subject": "agent",
+        "object": "bulb brightness",
+        "obj_attrs": [],
+        "instrument": "default_in_env",
+        "destination": "default_in_env",
+        "quantifier": "exists_1",
+        "quant_count": null,
+        "constraints": [
+          "after toggling the switch"
+        ],
+        "exclusions": [],
+        "has_conditional_branch": false,
+        "min_branches": 0,
+        "nested_predicates": [
+          "inspect"
+        ],
+        "stage_kind": "info_query"
+      }
+    },
+    {
+      "id": "S057",
+      "env_domain": "appworld",
+      "phenomena": [
+        "multi_adverbial",
+        "temporal_dependency"
+      ],
+      "text": "Log out cleanly after submitting the final task summary",
+      "reference": {
+        "primary_predicate": "logout",
+        "subject": "agent",
+        "object": "default_in_env",
+        "obj_attrs": [],
+        "instrument": "default_in_env",
+        "destination": "default_in_env",
+        "quantifier": "exists_1",
+        "quant_count": null,
+        "constraints": [
+          "after submitting the final task summary"
+        ],
+        "exclusions": [],
+        "has_conditional_branch": false,
+        "min_branches": 0,
+        "nested_predicates": [
+          "logout"
+        ],
+        "stage_kind": "state_change"
+      }
+    },
+    {
+      "id": "S058",
+      "env_domain": "general",
+      "phenomena": [
+        "multi_adverbial",
+        "temporal_dependency"
+      ],
+      "text": "Persistently store the verified checksum before deleting the temporary workspace",
+      "reference": {
+        "primary_predicate": "move",
+        "subject": "agent",
+        "object": "checksum",
+        "obj_attrs": [
+          "verified"
+        ],
+        "instrument": "default_in_env",
+        "destination": "default_in_env",
+        "quantifier": "exists_1",
+        "quant_count": null,
+        "constraints": [
+          "before deleting the temporary workspace"
+        ],
+        "exclusions": [],
+        "has_conditional_branch": false,
+        "min_branches": 0,
+        "nested_predicates": [
+          "move"
+        ],
+        "stage_kind": "state_change"
+      }
+    },
+    {
+      "id": "S059",
+      "env_domain": "scienceworld",
+      "phenomena": [
+        "multi_adverbial",
+        "temporal_dependency"
+      ],
+      "text": "Measure the ambient room temperature first before heating the sample",
+      "reference": {
+        "primary_predicate": "measure",
+        "subject": "agent",
+        "object": "room temperature",
+        "obj_attrs": [
+          "ambient"
+        ],
+        "instrument": "default_in_env",
+        "destination": "default_in_env",
+        "quantifier": "exists_1",
+        "quant_count": null,
+        "constraints": [
+          "before heating the sample"
+        ],
+        "exclusions": [],
+        "has_conditional_branch": false,
+        "min_branches": 0,
+        "nested_predicates": [
+          "measure"
+        ],
+        "stage_kind": "state_change"
+      }
+    },
+    {
+      "id": "S060",
+      "env_domain": "appworld",
+      "phenomena": [
+        "multi_adverbial",
+        "temporal_dependency"
+      ],
+      "text": "Only submit the final answer after verifying every filtered transaction on disk",
+      "reference": {
+        "primary_predicate": "submit",
+        "subject": "agent",
+        "object": "final answer",
+        "obj_attrs": [],
+        "instrument": "default_in_env",
+        "destination": "default_in_env",
+        "quantifier": "exists_1",
+        "quant_count": null,
+        "constraints": [
+          "after verifying every filtered transaction"
+        ],
+        "exclusions": [],
+        "has_conditional_branch": false,
+        "min_branches": 0,
+        "nested_predicates": [
+          "submit"
+        ],
+        "stage_kind": "final_commit"
+      }
+    },
+    {
+      "id": "S061",
+      "env_domain": "scienceworld",
+      "phenomena": [
+        "multi_complement"
+      ],
+      "text": "Siphon the distilled water from the glass carboy into the graduated cylinder using a rubber tube",
+      "reference": {
+        "primary_predicate": "pour",
+        "subject": "agent",
+        "object": "distilled water",
+        "obj_attrs": [],
+        "instrument": "rubber tube",
+        "destination": "graduated cylinder",
+        "quantifier": "exists_1",
+        "quant_count": null,
+        "constraints": [
+          "from glass carboy"
+        ],
+        "exclusions": [],
+        "has_conditional_branch": false,
+        "min_branches": 0,
+        "nested_predicates": [
+          "pour"
+        ],
+        "stage_kind": "state_change"
+      }
+    },
+    {
+      "id": "S062",
+      "env_domain": "appworld",
+      "phenomena": [
+        "multi_complement"
+      ],
+      "text": "Transmit the quarterly ledger from the finance folder to the CFO via encrypted email as a PDF attachment",
+      "reference": {
+        "primary_predicate": "send",
+        "subject": "agent",
+        "object": "ledger",
+        "obj_attrs": [
+          "quarterly"
+        ],
+        "instrument": "encrypted email",
+        "destination": "CFO",
+        "quantifier": "exists_1",
+        "quant_count": null,
+        "constraints": [
+          "from finance folder",
+          "as a PDF attachment"
+        ],
+        "exclusions": [],
+        "has_conditional_branch": false,
+        "min_branches": 0,
+        "nested_predicates": [
+          "send"
+        ],
+        "stage_kind": "state_change"
+      }
+    },
+    {
+      "id": "S063",
+      "env_domain": "scienceworld",
+      "phenomena": [
+        "multi_complement"
+      ],
+      "text": "Measure the boiling point of ethanol in the foundry using the digital thermometer",
+      "reference": {
+        "primary_predicate": "measure",
+        "subject": "agent",
+        "object": "boiling point of ethanol",
+        "obj_attrs": [],
+        "instrument": "digital thermometer",
+        "destination": "foundry",
+        "quantifier": "exists_1",
+        "quant_count": null,
+        "constraints": [],
+        "exclusions": [],
+        "has_conditional_branch": false,
+        "min_branches": 0,
+        "nested_predicates": [
+          "measure"
+        ],
+        "stage_kind": "state_change"
+      }
+    },
+    {
+      "id": "S064",
+      "env_domain": "scienceworld",
+      "phenomena": [
+        "multi_complement"
+      ],
+      "text": "Move the digital thermometer from the kitchen counter into the foam storage case using insulated tongs",
+      "reference": {
+        "primary_predicate": "move",
+        "subject": "agent",
+        "object": "digital thermometer",
+        "obj_attrs": [],
+        "instrument": "insulated tongs",
+        "destination": "foam storage case",
+        "quantifier": "exists_1",
+        "quant_count": null,
+        "constraints": [
+          "from kitchen counter"
+        ],
+        "exclusions": [],
+        "has_conditional_branch": false,
+        "min_branches": 0,
+        "nested_predicates": [
+          "move"
+        ],
+        "stage_kind": "state_change"
+      }
+    },
+    {
+      "id": "S065",
+      "env_domain": "appworld",
+      "phenomena": [
+        "multi_complement"
+      ],
+      "text": "Transfer 120 dollars from the checking account to Maya via Venmo as a rent split",
+      "reference": {
+        "primary_predicate": "transfer",
+        "subject": "agent",
+        "object": "120 dollars",
+        "obj_attrs": [],
+        "instrument": "Venmo",
+        "destination": "Maya",
+        "quantifier": "exists_1",
+        "quant_count": null,
+        "constraints": [
+          "from checking account",
+          "as a rent split"
+        ],
+        "exclusions": [],
+        "has_conditional_branch": false,
+        "min_branches": 0,
+        "nested_predicates": [
+          "transfer"
+        ],
+        "stage_kind": "state_change"
+      }
+    },
+    {
+      "id": "S066",
+      "env_domain": "appworld",
+      "phenomena": [
+        "multi_complement"
+      ],
+      "text": "Export the filtered podcast episodes from Spotify to episodes.json using the file system API",
+      "reference": {
+        "primary_predicate": "export",
+        "subject": "agent",
+        "object": "podcast episodes",
+        "obj_attrs": [
+          "filtered"
+        ],
+        "instrument": "file system API",
+        "destination": "episodes.json",
+        "quantifier": "exists_1",
+        "quant_count": null,
+        "constraints": [
+          "from Spotify"
+        ],
+        "exclusions": [],
+        "has_conditional_branch": false,
+        "min_branches": 0,
+        "nested_predicates": [
+          "export"
+        ],
+        "stage_kind": "state_change"
+      }
+    },
+    {
+      "id": "S067",
+      "env_domain": "scienceworld",
+      "phenomena": [
+        "multi_complement"
+      ],
+      "text": "Heat the saltwater solution in the porcelain bowl using the Bunsen burner until it evaporates",
+      "reference": {
+        "primary_predicate": "heat",
+        "subject": "agent",
+        "object": "saltwater solution",
+        "obj_attrs": [],
+        "instrument": "Bunsen burner",
+        "destination": "porcelain bowl",
+        "quantifier": "exists_1",
+        "quant_count": null,
+        "constraints": [
+          "until it evaporates"
+        ],
+        "exclusions": [],
+        "has_conditional_branch": false,
+        "min_branches": 0,
+        "nested_predicates": [
+          "heat"
+        ],
+        "stage_kind": "state_change"
+      }
+    },
+    {
+      "id": "S068",
+      "env_domain": "scienceworld",
+      "phenomena": [
+        "multi_complement"
+      ],
+      "text": "Connect the unknown rod to the green light bulb using copper jumper wires in the workshop",
+      "reference": {
+        "primary_predicate": "connect",
+        "subject": "agent",
+        "object": "rod",
+        "obj_attrs": [
+          "unknown"
+        ],
+        "instrument": "copper jumper wires",
+        "destination": "green light bulb",
+        "quantifier": "exists_1",
+        "quant_count": null,
+        "constraints": [
+          "in the workshop"
+        ],
+        "exclusions": [],
+        "has_conditional_branch": false,
+        "min_branches": 0,
+        "nested_predicates": [
+          "connect"
+        ],
+        "stage_kind": "state_change"
+      }
+    },
+    {
+      "id": "S069",
+      "env_domain": "general",
+      "phenomena": [
+        "multi_complement"
+      ],
+      "text": "Copy the trained weights from the scratch directory to cold storage via rsync as a compressed archive",
+      "reference": {
+        "primary_predicate": "copy",
+        "subject": "agent",
+        "object": "weights",
+        "obj_attrs": [
+          "trained"
+        ],
+        "instrument": "rsync",
+        "destination": "cold storage",
+        "quantifier": "exists_1",
+        "quant_count": null,
+        "constraints": [
+          "from scratch directory",
+          "as a compressed archive"
+        ],
+        "exclusions": [],
+        "has_conditional_branch": false,
+        "min_branches": 0,
+        "nested_predicates": [
+          "copy"
+        ],
+        "stage_kind": "state_change"
+      }
+    },
+    {
+      "id": "S070",
+      "env_domain": "appworld",
+      "phenomena": [
+        "multi_complement"
+      ],
+      "text": "Send the updated meeting agenda from Notes to all attendees via Gmail",
+      "reference": {
+        "primary_predicate": "send",
+        "subject": "agent",
+        "object": "meeting agenda",
+        "obj_attrs": [
+          "updated"
+        ],
+        "instrument": "Gmail",
+        "destination": "attendees",
+        "quantifier": "exists_1",
+        "quant_count": null,
+        "constraints": [
+          "from Notes"
+        ],
+        "exclusions": [],
+        "has_conditional_branch": false,
+        "min_branches": 0,
+        "nested_predicates": [
+          "send"
+        ],
+        "stage_kind": "state_change"
+      }
+    },
+    {
+      "id": "S071",
+      "env_domain": "scienceworld",
+      "phenomena": [
+        "multi_complement"
+      ],
+      "text": "Use the wooden spoon on the salt mixture inside the ceramic pot",
+      "reference": {
+        "primary_predicate": "use",
+        "subject": "agent",
+        "object": "salt mixture",
+        "obj_attrs": [],
+        "instrument": "wooden spoon",
+        "destination": "ceramic pot",
+        "quantifier": "exists_1",
+        "quant_count": null,
+        "constraints": [],
+        "exclusions": [],
+        "has_conditional_branch": false,
+        "min_branches": 0,
+        "nested_predicates": [
+          "use"
+        ],
+        "stage_kind": "state_change"
+      }
+    },
+    {
+      "id": "S072",
+      "env_domain": "scienceworld",
+      "phenomena": [
+        "multi_complement"
+      ],
+      "text": "Scoop wet soil from the garden bed into flower pot 2 using the steel trowel",
+      "reference": {
+        "primary_predicate": "move",
+        "subject": "agent",
+        "object": "soil",
+        "obj_attrs": [
+          "wet"
+        ],
+        "instrument": "steel trowel",
+        "destination": "flower pot 2",
+        "quantifier": "exists_1",
+        "quant_count": null,
+        "constraints": [
+          "from garden bed"
+        ],
+        "exclusions": [],
+        "has_conditional_branch": false,
+        "min_branches": 0,
+        "nested_predicates": [
+          "move"
+        ],
+        "stage_kind": "state_change"
+      }
+    },
+    {
+      "id": "S073",
+      "env_domain": "appworld",
+      "phenomena": [
+        "multi_complement"
+      ],
+      "text": "Import the contact list from contacts.csv into the phone app using the bulk parser",
+      "reference": {
+        "primary_predicate": "import",
+        "subject": "agent",
+        "object": "contact list",
+        "obj_attrs": [],
+        "instrument": "bulk parser",
+        "destination": "phone app",
+        "quantifier": "exists_1",
+        "quant_count": null,
+        "constraints": [
+          "from contacts.csv"
+        ],
+        "exclusions": [],
+        "has_conditional_branch": false,
+        "min_branches": 0,
+        "nested_predicates": [
+          "import"
+        ],
+        "stage_kind": "state_change"
+      }
+    },
+    {
+      "id": "S074",
+      "env_domain": "general",
+      "phenomena": [
+        "multi_complement"
+      ],
+      "text": "Convert the raw markdown draft into a clean PDF report using pandoc",
+      "reference": {
+        "primary_predicate": "convert",
+        "subject": "agent",
+        "object": "markdown draft",
+        "obj_attrs": [
+          "raw"
+        ],
+        "instrument": "pandoc",
+        "destination": "clean PDF report",
+        "quantifier": "exists_1",
+        "quant_count": null,
+        "constraints": [],
+        "exclusions": [],
+        "has_conditional_branch": false,
+        "min_branches": 0,
+        "nested_predicates": [
+          "convert"
+        ],
+        "stage_kind": "state_change"
+      }
+    },
+    {
+      "id": "S075",
+      "env_domain": "scienceworld",
+      "phenomena": [
+        "multi_complement"
+      ],
+      "text": "Test the wooden dowel for conductivity in the workshop using a closed battery-bulb circuit",
+      "reference": {
+        "primary_predicate": "test",
+        "subject": "agent",
+        "object": "wooden dowel",
+        "obj_attrs": [],
+        "instrument": "closed battery-bulb circuit",
+        "destination": "workshop",
+        "quantifier": "exists_1",
+        "quant_count": null,
+        "constraints": [
+          "for conductivity"
+        ],
+        "exclusions": [],
+        "has_conditional_branch": false,
+        "min_branches": 0,
+        "nested_predicates": [
+          "test"
+        ],
+        "stage_kind": "state_change"
+      }
+    },
+    {
+      "id": "S076",
+      "env_domain": "appworld",
+      "phenomena": [
+        "multi_complement"
+      ],
+      "text": "Share the expense report with the accounting team via Slack as a pinned summary",
+      "reference": {
+        "primary_predicate": "share",
+        "subject": "agent",
+        "object": "expense report",
+        "obj_attrs": [],
+        "instrument": "Slack",
+        "destination": "accounting team",
+        "quantifier": "exists_1",
+        "quant_count": null,
+        "constraints": [
+          "as a pinned summary"
+        ],
+        "exclusions": [],
+        "has_conditional_branch": false,
+        "min_branches": 0,
+        "nested_predicates": [
+          "share"
+        ],
+        "stage_kind": "state_change"
+      }
+    },
+    {
+      "id": "S077",
+      "env_domain": "scienceworld",
+      "phenomena": [
+        "multi_complement"
+      ],
+      "text": "Crush the chalk stick into fine powder inside the mortar using the pestle",
+      "reference": {
+        "primary_predicate": "crush",
+        "subject": "agent",
+        "object": "chalk stick",
+        "obj_attrs": [],
+        "instrument": "pestle",
+        "destination": "mortar",
+        "quantifier": "exists_1",
+        "quant_count": null,
+        "constraints": [
+          "into fine powder"
+        ],
+        "exclusions": [],
+        "has_conditional_branch": false,
+        "min_branches": 0,
+        "nested_predicates": [
+          "crush"
+        ],
+        "stage_kind": "state_change"
+      }
+    },
+    {
+      "id": "S078",
+      "env_domain": "appworld",
+      "phenomena": [
+        "multi_complement"
+      ],
+      "text": "Request 45 dollars from Leo via Venmo for concert tickets",
+      "reference": {
+        "primary_predicate": "request",
+        "subject": "agent",
+        "object": "45 dollars",
+        "obj_attrs": [],
+        "instrument": "Venmo",
+        "destination": "default_in_env",
+        "quantifier": "exists_1",
+        "quant_count": null,
+        "constraints": [
+          "from Leo",
+          "for concert tickets"
+        ],
+        "exclusions": [],
+        "has_conditional_branch": false,
+        "min_branches": 0,
+        "nested_predicates": [
+          "request"
+        ],
+        "stage_kind": "state_change"
+      }
+    },
+    {
+      "id": "S079",
+      "env_domain": "general",
+      "phenomena": [
+        "multi_complement"
+      ],
+      "text": "Deploy the verified container image to the staging cluster via kubectl",
+      "reference": {
+        "primary_predicate": "deploy",
+        "subject": "agent",
+        "object": "container image",
+        "obj_attrs": [
+          "verified"
+        ],
+        "instrument": "kubectl",
+        "destination": "staging cluster",
+        "quantifier": "exists_1",
+        "quant_count": null,
+        "constraints": [],
+        "exclusions": [],
+        "has_conditional_branch": false,
+        "min_branches": 0,
+        "nested_predicates": [
+          "deploy"
+        ],
+        "stage_kind": "state_change"
+      }
+    },
+    {
+      "id": "S080",
+      "env_domain": "scienceworld",
+      "phenomena": [
+        "multi_complement"
+      ],
+      "text": "Illuminate the translucent crystal on the lab bench using the handheld flashlight",
+      "reference": {
+        "primary_predicate": "illuminate",
+        "subject": "agent",
+        "object": "crystal",
+        "obj_attrs": [
+          "translucent"
+        ],
+        "instrument": "handheld flashlight",
+        "destination": "lab bench",
+        "quantifier": "exists_1",
+        "quant_count": null,
+        "constraints": [],
+        "exclusions": [],
+        "has_conditional_branch": false,
+        "min_branches": 0,
+        "nested_predicates": [
+          "illuminate"
+        ],
+        "stage_kind": "state_change"
+      }
+    },
+    {
+      "id": "S081",
+      "env_domain": "scienceworld",
+      "phenomena": [
+        "numeric_quantifier"
+      ],
+      "text": "Select exactly two unripe tomatoes from the greenhouse basket",
+      "reference": {
+        "primary_predicate": "select",
+        "subject": "agent",
+        "object": "tomatoes",
+        "obj_attrs": [
+          "unripe"
+        ],
+        "instrument": "default_in_env",
+        "destination": "default_in_env",
+        "quantifier": "exists_k",
+        "quant_count": 2,
+        "constraints": [
+          "exactly two",
+          "from greenhouse basket"
+        ],
+        "exclusions": [],
+        "has_conditional_branch": false,
+        "min_branches": 0,
+        "nested_predicates": [
+          "select"
+        ],
+        "stage_kind": "state_change"
+      }
+    },
+    {
+      "id": "S082",
+      "env_domain": "appworld",
+      "phenomena": [
+        "numeric_quantifier"
+      ],
+      "text": "Archive at most five duplicate calendar invites created before March",
+      "reference": {
+        "primary_predicate": "archive",
+        "subject": "agent",
+        "object": "calendar invites",
+        "obj_attrs": [
+          "duplicate"
+        ],
+        "instrument": "default_in_env",
+        "destination": "default_in_env",
+        "quantifier": "exists_k",
+        "quant_count": 5,
+        "constraints": [
+          "at most five",
+          "before March"
+        ],
+        "exclusions": [],
+        "has_conditional_branch": false,
+        "min_branches": 0,
+        "nested_predicates": [
+          "archive"
+        ],
+        "stage_kind": "state_change"
+      }
+    },
+    {
+      "id": "S083",
+      "env_domain": "scienceworld",
+      "phenomena": [
+        "numeric_quantifier"
+      ],
+      "text": "Plant at least three apple seeds into separate clay pots",
+      "reference": {
+        "primary_predicate": "plant",
+        "subject": "agent",
+        "object": "apple seeds",
+        "obj_attrs": [],
+        "instrument": "default_in_env",
+        "destination": "separate clay pots",
+        "quantifier": "exists_k",
+        "quant_count": 3,
+        "constraints": [
+          "at least three"
+        ],
+        "exclusions": [],
+        "has_conditional_branch": false,
+        "min_branches": 0,
+        "nested_predicates": [
+          "plant"
+        ],
+        "stage_kind": "state_change"
+      }
+    },
+    {
+      "id": "S084",
+      "env_domain": "appworld",
+      "phenomena": [
+        "numeric_quantifier"
+      ],
+      "text": "Refund no more than two disputed transactions exceeding 100 dollars",
+      "reference": {
+        "primary_predicate": "refund",
+        "subject": "agent",
+        "object": "transactions",
+        "obj_attrs": [
+          "disputed"
+        ],
+        "instrument": "default_in_env",
+        "destination": "default_in_env",
+        "quantifier": "exists_k",
+        "quant_count": 2,
+        "constraints": [
+          "no more than two",
+          "exceeding 100 dollars"
+        ],
+        "exclusions": [],
+        "has_conditional_branch": false,
+        "min_branches": 0,
+        "nested_predicates": [
+          "refund"
+        ],
+        "stage_kind": "state_change"
+      }
+    },
+    {
+      "id": "S085",
+      "env_domain": "scienceworld",
+      "phenomena": [
+        "numeric_quantifier"
+      ],
+      "text": "Place both ceramic mugs onto the kitchen counter",
+      "reference": {
+        "primary_predicate": "move",
+        "subject": "agent",
+        "object": "ceramic mugs",
+        "obj_attrs": [],
+        "instrument": "default_in_env",
+        "destination": "kitchen counter",
+        "quantifier": "exists_k",
+        "quant_count": 2,
+        "constraints": [
+          "both"
+        ],
+        "exclusions": [],
+        "has_conditional_branch": false,
+        "min_branches": 0,
+        "nested_predicates": [
+          "move"
+        ],
+        "stage_kind": "state_change"
+      }
+    },
+    {
+      "id": "S086",
+      "env_domain": "appworld",
+      "phenomena": [
+        "numeric_quantifier"
+      ],
+      "text": "Add between 3 and 5 acoustic songs to the study playlist",
+      "reference": {
+        "primary_predicate": "add",
+        "subject": "agent",
+        "object": "songs",
+        "obj_attrs": [
+          "acoustic"
+        ],
+        "instrument": "default_in_env",
+        "destination": "study playlist",
+        "quantifier": "exists_k",
+        "quant_count": 3,
+        "constraints": [
+          "between 3 and 5"
+        ],
+        "exclusions": [],
+        "has_conditional_branch": false,
+        "min_branches": 0,
+        "nested_predicates": [
+          "add"
+        ],
+        "stage_kind": "state_change"
+      }
+    },
+    {
+      "id": "S087",
+      "env_domain": "scienceworld",
+      "phenomena": [
+        "numeric_quantifier"
+      ],
+      "text": "Collect four conductive samples from the foundry shelf",
+      "reference": {
+        "primary_predicate": "pick_up",
+        "subject": "agent",
+        "object": "samples",
+        "obj_attrs": [
+          "conductive"
+        ],
+        "instrument": "default_in_env",
+        "destination": "default_in_env",
+        "quantifier": "exists_k",
+        "quant_count": 4,
+        "constraints": [
+          "from foundry shelf"
+        ],
+        "exclusions": [],
+        "has_conditional_branch": false,
+        "min_branches": 0,
+        "nested_predicates": [
+          "pick_up"
+        ],
+        "stage_kind": "state_change"
+      }
+    },
+    {
+      "id": "S088",
+      "env_domain": "appworld",
+      "phenomena": [
+        "numeric_quantifier"
+      ],
+      "text": "Follow exactly 6 independent artists with follower_count between 20 and 50",
+      "reference": {
+        "primary_predicate": "follow",
+        "subject": "agent",
+        "object": "artists",
+        "obj_attrs": [
+          "independent"
+        ],
+        "instrument": "default_in_env",
+        "destination": "default_in_env",
+        "quantifier": "exists_k",
+        "quant_count": 6,
+        "constraints": [
+          "exactly 6",
+          "between 20 and 50"
+        ],
+        "exclusions": [],
+        "has_conditional_branch": false,
+        "min_branches": 0,
+        "nested_predicates": [
+          "follow"
+        ],
+        "stage_kind": "state_change"
+      }
+    },
+    {
+      "id": "S089",
+      "env_domain": "general",
+      "phenomena": [
+        "numeric_quantifier"
+      ],
+      "text": "Keep only the 3 most recent database backups and purge older ones",
+      "reference": {
+        "primary_predicate": "keep",
+        "subject": "agent",
+        "object": "database backups",
+        "obj_attrs": [],
+        "instrument": "default_in_env",
+        "destination": "default_in_env",
+        "quantifier": "exists_k",
+        "quant_count": 3,
+        "constraints": [
+          "3 most recent"
+        ],
+        "exclusions": [],
+        "has_conditional_branch": false,
+        "min_branches": 0,
+        "nested_predicates": [
+          "keep",
+          "delete"
+        ],
+        "stage_kind": "state_change"
+      }
+    },
+    {
+      "id": "S090",
+      "env_domain": "scienceworld",
+      "phenomena": [
+        "numeric_quantifier"
+      ],
+      "text": "Pour 50 milliliters of warm water into each of the two beakers",
+      "reference": {
+        "primary_predicate": "pour",
+        "subject": "agent",
+        "object": "water",
+        "obj_attrs": [
+          "warm"
+        ],
+        "instrument": "default_in_env",
+        "destination": "beakers",
+        "quantifier": "exists_k",
+        "quant_count": 2,
+        "constraints": [
+          "50 milliliters"
+        ],
+        "exclusions": [],
+        "has_conditional_branch": false,
+        "min_branches": 0,
+        "nested_predicates": [
+          "pour"
+        ],
+        "stage_kind": "state_change"
+      }
+    },
+    {
+      "id": "S091",
+      "env_domain": "appworld",
+      "phenomena": [
+        "numeric_quantifier"
+      ],
+      "text": "Delete the 4 oldest unread newsletters from the inbox",
+      "reference": {
+        "primary_predicate": "delete",
+        "subject": "agent",
+        "object": "newsletters",
+        "obj_attrs": [
+          "unread"
+        ],
+        "instrument": "default_in_env",
+        "destination": "default_in_env",
+        "quantifier": "exists_k",
+        "quant_count": 4,
+        "constraints": [
+          "from inbox"
+        ],
+        "exclusions": [],
+        "has_conditional_branch": false,
+        "min_branches": 0,
+        "nested_predicates": [
+          "delete"
+        ],
+        "stage_kind": "state_change"
+      }
+    },
+    {
+      "id": "S092",
+      "env_domain": "scienceworld",
+      "phenomena": [
+        "numeric_quantifier"
+      ],
+      "text": "Connect two red wires to the positive battery terminal",
+      "reference": {
+        "primary_predicate": "connect",
+        "subject": "agent",
+        "object": "red wires",
+        "obj_attrs": [],
+        "instrument": "default_in_env",
+        "destination": "positive battery terminal",
+        "quantifier": "exists_k",
+        "quant_count": 2,
+        "constraints": [],
+        "exclusions": [],
+        "has_conditional_branch": false,
+        "min_branches": 0,
+        "nested_predicates": [
+          "connect"
+        ],
+        "stage_kind": "state_change"
+      }
+    },
+    {
+      "id": "S093",
+      "env_domain": "appworld",
+      "phenomena": [
+        "numeric_quantifier"
+      ],
+      "text": "Send payment reminders to at least 4 delinquent borrowers before Friday",
+      "reference": {
+        "primary_predicate": "send",
+        "subject": "agent",
+        "object": "payment reminders",
+        "obj_attrs": [],
+        "instrument": "default_in_env",
+        "destination": "delinquent borrowers",
+        "quantifier": "exists_k",
+        "quant_count": 4,
+        "constraints": [
+          "at least 4",
+          "before Friday"
+        ],
+        "exclusions": [],
+        "has_conditional_branch": false,
+        "min_branches": 0,
+        "nested_predicates": [
+          "send"
+        ],
+        "stage_kind": "state_change"
+      }
+    },
+    {
+      "id": "S094",
+      "env_domain": "general",
+      "phenomena": [
+        "numeric_quantifier"
+      ],
+      "text": "Spawn exactly 3 isolated worker containers with at most 4 GB memory each",
+      "reference": {
+        "primary_predicate": "create",
+        "subject": "agent",
+        "object": "worker containers",
+        "obj_attrs": [
+          "isolated"
+        ],
+        "instrument": "default_in_env",
+        "destination": "default_in_env",
+        "quantifier": "exists_k",
+        "quant_count": 3,
+        "constraints": [
+          "exactly 3",
+          "at most 4 GB"
+        ],
+        "exclusions": [],
+        "has_conditional_branch": false,
+        "min_branches": 0,
+        "nested_predicates": [
+          "create"
+        ],
+        "stage_kind": "state_change"
+      }
+    },
+    {
+      "id": "S095",
+      "env_domain": "scienceworld",
+      "phenomena": [
+        "numeric_quantifier"
+      ],
+      "text": "Mix three drops of blue dye into the clear beaker",
+      "reference": {
+        "primary_predicate": "mix",
+        "subject": "agent",
+        "object": "drops of blue dye",
+        "obj_attrs": [],
+        "instrument": "default_in_env",
+        "destination": "clear beaker",
+        "quantifier": "exists_k",
+        "quant_count": 3,
+        "constraints": [],
+        "exclusions": [],
+        "has_conditional_branch": false,
+        "min_branches": 0,
+        "nested_predicates": [
+          "mix"
+        ],
+        "stage_kind": "state_change"
+      }
+    },
+    {
+      "id": "S096",
+      "env_domain": "appworld",
+      "phenomena": [
+        "numeric_quantifier"
+      ],
+      "text": "Rate 5 completed Amazon orders with a score of 4 or higher",
+      "reference": {
+        "primary_predicate": "rate",
+        "subject": "agent",
+        "object": "Amazon orders",
+        "obj_attrs": [
+          "completed"
+        ],
+        "instrument": "default_in_env",
+        "destination": "default_in_env",
+        "quantifier": "exists_k",
+        "quant_count": 5,
+        "constraints": [
+          "4 or higher"
+        ],
+        "exclusions": [],
+        "has_conditional_branch": false,
+        "min_branches": 0,
+        "nested_predicates": [
+          "rate"
+        ],
+        "stage_kind": "state_change"
+      }
+    },
+    {
+      "id": "S097",
+      "env_domain": "scienceworld",
+      "phenomena": [
+        "numeric_quantifier"
+      ],
+      "text": "Gather a pair of insulating gloves from the workshop cabinet",
+      "reference": {
+        "primary_predicate": "pick_up",
+        "subject": "agent",
+        "object": "gloves",
+        "obj_attrs": [
+          "insulating"
+        ],
+        "instrument": "default_in_env",
+        "destination": "default_in_env",
+        "quantifier": "exists_k",
+        "quant_count": 2,
+        "constraints": [
+          "from workshop cabinet"
+        ],
+        "exclusions": [],
+        "has_conditional_branch": false,
+        "min_branches": 0,
+        "nested_predicates": [
+          "pick_up"
+        ],
+        "stage_kind": "state_change"
+      }
+    },
+    {
+      "id": "S098",
+      "env_domain": "appworld",
+      "phenomena": [
+        "numeric_quantifier"
+      ],
+      "text": "Invite no fewer than 3 teammates to the design review at 14:00",
+      "reference": {
+        "primary_predicate": "invite",
+        "subject": "agent",
+        "object": "teammates",
+        "obj_attrs": [],
+        "instrument": "default_in_env",
+        "destination": "design review",
+        "quantifier": "exists_k",
+        "quant_count": 3,
+        "constraints": [
+          "no fewer than 3",
+          "at 14:00"
+        ],
+        "exclusions": [],
+        "has_conditional_branch": false,
+        "min_branches": 0,
+        "nested_predicates": [
+          "invite"
+        ],
+        "stage_kind": "state_change"
+      }
+    },
+    {
+      "id": "S099",
+      "env_domain": "general",
+      "phenomena": [
+        "numeric_quantifier"
+      ],
+      "text": "Sample 10 stratified validation records with zero duplicate IDs",
+      "reference": {
+        "primary_predicate": "sample",
+        "subject": "agent",
+        "object": "validation records",
+        "obj_attrs": [
+          "stratified"
+        ],
+        "instrument": "default_in_env",
+        "destination": "default_in_env",
+        "quantifier": "exists_k",
+        "quant_count": 10,
+        "constraints": [
+          "zero duplicate IDs"
+        ],
+        "exclusions": [],
+        "has_conditional_branch": false,
+        "min_branches": 0,
+        "nested_predicates": [
+          "sample"
+        ],
+        "stage_kind": "state_change"
+      }
+    },
+    {
+      "id": "S100",
+      "env_domain": "scienceworld",
+      "phenomena": [
+        "numeric_quantifier"
+      ],
+      "text": "Leave at least one dry matchstick inside the waterproof box",
+      "reference": {
+        "primary_predicate": "leave",
+        "subject": "agent",
+        "object": "matchstick",
+        "obj_attrs": [
+          "dry"
+        ],
+        "instrument": "default_in_env",
+        "destination": "waterproof box",
+        "quantifier": "exists_1",
+        "quant_count": null,
+        "constraints": [
+          "at least one"
+        ],
+        "exclusions": [],
+        "has_conditional_branch": false,
+        "min_branches": 0,
+        "nested_predicates": [
+          "leave"
+        ],
+        "stage_kind": "state_change"
+      }
+    },
+    {
+      "id": "S101",
+      "env_domain": "appworld",
+      "phenomena": [
+        "universal_quantifier",
+        "negative_condition"
+      ],
+      "text": "Mute every group chat except 'Family' and 'Urgent Ops' without leaving any group",
+      "reference": {
+        "primary_predicate": "mute",
+        "subject": "agent",
+        "object": "group chat",
+        "obj_attrs": [],
+        "instrument": "default_in_env",
+        "destination": "default_in_env",
+        "quantifier": "forall",
+        "quant_count": null,
+        "constraints": [
+          "except 'Family' and 'Urgent Ops'",
+          "without leaving any group"
+        ],
+        "exclusions": [
+          "family",
+          "urgent ops"
+        ],
+        "has_conditional_branch": false,
+        "min_branches": 0,
+        "nested_predicates": [
+          "mute"
+        ],
+        "stage_kind": "state_change"
+      }
+    },
+    {
+      "id": "S102",
+      "env_domain": "scienceworld",
+      "phenomena": [
+        "universal_quantifier",
+        "negative_condition"
+      ],
+      "text": "Sterilize all stainless tools that have not been autoclaved yet",
+      "reference": {
+        "primary_predicate": "sterilize",
+        "subject": "agent",
+        "object": "stainless tools",
+        "obj_attrs": [],
+        "instrument": "default_in_env",
+        "destination": "default_in_env",
+        "quantifier": "forall",
+        "quant_count": null,
+        "constraints": [
+          "not been autoclaved yet"
+        ],
+        "exclusions": [],
+        "has_conditional_branch": false,
+        "min_branches": 0,
+        "nested_predicates": [
+          "sterilize"
+        ],
+        "stage_kind": "state_change"
+      }
+    },
+    {
+      "id": "S103",
+      "env_domain": "appworld",
+      "phenomena": [
+        "universal_quantifier",
+        "negative_condition"
+      ],
+      "text": "Delete all promotional messages that do not contain a receipt number",
+      "reference": {
+        "primary_predicate": "delete",
+        "subject": "agent",
+        "object": "promotional messages",
+        "obj_attrs": [],
+        "instrument": "default_in_env",
+        "destination": "default_in_env",
+        "quantifier": "forall",
+        "quant_count": null,
+        "constraints": [
+          "do not contain a receipt number"
+        ],
+        "exclusions": [],
+        "has_conditional_branch": false,
+        "min_branches": 0,
+        "nested_predicates": [
+          "delete"
+        ],
+        "stage_kind": "state_change"
+      }
+    },
+    {
+      "id": "S104",
+      "env_domain": "scienceworld",
+      "phenomena": [
+        "universal_quantifier",
+        "negative_condition"
+      ],
+      "text": "Move every non-metallic object out of the furnace except the ceramic crucible",
+      "reference": {
+        "primary_predicate": "move",
+        "subject": "agent",
+        "object": "object",
+        "obj_attrs": [
+          "non-metallic"
+        ],
+        "instrument": "default_in_env",
+        "destination": "default_in_env",
+        "quantifier": "forall",
+        "quant_count": null,
+        "constraints": [
+          "except ceramic crucible"
+        ],
+        "exclusions": [
+          "ceramic crucible"
+        ],
+        "has_conditional_branch": false,
+        "min_branches": 0,
+        "nested_predicates": [
+          "move"
+        ],
+        "stage_kind": "state_change"
+      }
+    },
+    {
+      "id": "S105",
+      "env_domain": "appworld",
+      "phenomena": [
+        "universal_quantifier",
+        "negative_condition"
+      ],
+      "text": "Neither disable nor delete the weekday medication alarm",
+      "reference": {
+        "primary_predicate": "disable",
+        "subject": "agent",
+        "object": "medication alarm",
+        "obj_attrs": [
+          "weekday"
+        ],
+        "instrument": "default_in_env",
+        "destination": "default_in_env",
+        "quantifier": "exists_1",
+        "quant_count": null,
+        "constraints": [
+          "neither disable nor delete"
+        ],
+        "exclusions": [],
+        "has_conditional_branch": false,
+        "min_branches": 0,
+        "nested_predicates": [
+          "disable"
+        ],
+        "stage_kind": "state_change"
+      }
+    },
+    {
+      "id": "S106",
+      "env_domain": "scienceworld",
+      "phenomena": [
+        "universal_quantifier",
+        "negative_condition"
+      ],
+      "text": "Water every potted seedling that has dry soil without flooding the tray",
+      "reference": {
+        "primary_predicate": "water",
+        "subject": "agent",
+        "object": "potted seedling",
+        "obj_attrs": [],
+        "instrument": "default_in_env",
+        "destination": "default_in_env",
+        "quantifier": "forall",
+        "quant_count": null,
+        "constraints": [
+          "dry soil",
+          "without flooding the tray"
+        ],
+        "exclusions": [],
+        "has_conditional_branch": false,
+        "min_branches": 0,
+        "nested_predicates": [
+          "water"
+        ],
+        "stage_kind": "state_change"
+      }
+    },
+    {
+      "id": "S107",
+      "env_domain": "appworld",
+      "phenomena": [
+        "universal_quantifier",
+        "negative_condition"
+      ],
+      "text": "Unfollow all artists whose latest album is not rated above 3 stars",
+      "reference": {
+        "primary_predicate": "unfollow",
+        "subject": "agent",
+        "object": "artists",
+        "obj_attrs": [],
+        "instrument": "default_in_env",
+        "destination": "default_in_env",
+        "quantifier": "forall",
+        "quant_count": null,
+        "constraints": [
+          "not rated above 3 stars"
+        ],
+        "exclusions": [],
+        "has_conditional_branch": false,
+        "min_branches": 0,
+        "nested_predicates": [
+          "unfollow"
+        ],
+        "stage_kind": "state_change"
+      }
+    },
+    {
+      "id": "S108",
+      "env_domain": "general",
+      "phenomena": [
+        "universal_quantifier",
+        "negative_condition"
+      ],
+      "text": "Revoke every API key other than the production key without restarting the gateway",
+      "reference": {
+        "primary_predicate": "revoke",
+        "subject": "agent",
+        "object": "API key",
+        "obj_attrs": [],
+        "instrument": "default_in_env",
+        "destination": "default_in_env",
+        "quantifier": "forall",
+        "quant_count": null,
+        "constraints": [
+          "other than production key",
+          "without restarting"
+        ],
+        "exclusions": [
+          "production key"
+        ],
+        "has_conditional_branch": false,
+        "min_branches": 0,
+        "nested_predicates": [
+          "revoke"
+        ],
+        "stage_kind": "state_change"
+      }
+    },
+    {
+      "id": "S109",
+      "env_domain": "scienceworld",
+      "phenomena": [
+        "universal_quantifier",
+        "negative_condition"
+      ],
+      "text": "Close all laboratory doors except the greenhouse entrance",
+      "reference": {
+        "primary_predicate": "close",
+        "subject": "agent",
+        "object": "laboratory doors",
+        "obj_attrs": [],
+        "instrument": "default_in_env",
+        "destination": "default_in_env",
+        "quantifier": "forall",
+        "quant_count": null,
+        "constraints": [
+          "except greenhouse entrance"
+        ],
+        "exclusions": [
+          "greenhouse entrance"
+        ],
+        "has_conditional_branch": false,
+        "min_branches": 0,
+        "nested_predicates": [
+          "close"
+        ],
+        "stage_kind": "state_change"
+      }
+    },
+    {
+      "id": "S110",
+      "env_domain": "appworld",
+      "phenomena": [
+        "universal_quantifier",
+        "negative_condition"
+      ],
+      "text": "Refund every Venmo charge from last week excluding tips and tax adjustments",
+      "reference": {
+        "primary_predicate": "refund",
+        "subject": "agent",
+        "object": "Venmo charge",
+        "obj_attrs": [],
+        "instrument": "default_in_env",
+        "destination": "default_in_env",
+        "quantifier": "forall",
+        "quant_count": null,
+        "constraints": [
+          "from last week",
+          "excluding tips and tax adjustments"
+        ],
+        "exclusions": [
+          "tips",
+          "tax adjustments"
+        ],
+        "has_conditional_branch": false,
+        "min_branches": 0,
+        "nested_predicates": [
+          "refund"
+        ],
+        "stage_kind": "state_change"
+      }
+    },
+    {
+      "id": "S111",
+      "env_domain": "scienceworld",
+      "phenomena": [
+        "universal_quantifier",
+        "negative_condition"
+      ],
+      "text": "Disconnect all electrical components that are not part of the active test loop",
+      "reference": {
+        "primary_predicate": "disconnect",
+        "subject": "agent",
+        "object": "electrical components",
+        "obj_attrs": [],
+        "instrument": "default_in_env",
+        "destination": "default_in_env",
+        "quantifier": "forall",
+        "quant_count": null,
+        "constraints": [
+          "not part of active test loop"
+        ],
+        "exclusions": [],
+        "has_conditional_branch": false,
+        "min_branches": 0,
+        "nested_predicates": [
+          "disconnect"
+        ],
+        "stage_kind": "state_change"
+      }
+    },
+    {
+      "id": "S112",
+      "env_domain": "appworld",
+      "phenomena": [
+        "universal_quantifier",
+        "negative_condition"
+      ],
+      "text": "Archive every read email older than 90 days unless it is starred",
+      "reference": {
+        "primary_predicate": "archive",
+        "subject": "agent",
+        "object": "email",
+        "obj_attrs": [
+          "read"
+        ],
+        "instrument": "default_in_env",
+        "destination": "default_in_env",
+        "quantifier": "forall",
+        "quant_count": null,
+        "constraints": [
+          "older than 90 days",
+          "unless it is starred"
+        ],
+        "exclusions": [],
+        "has_conditional_branch": true,
+        "min_branches": 2,
+        "nested_predicates": [
+          "archive"
+        ],
+        "stage_kind": "state_change"
+      }
+    },
+    {
+      "id": "S113",
+      "env_domain": "general",
+      "phenomena": [
+        "universal_quantifier",
+        "negative_condition"
+      ],
+      "text": "Clean all temporary caches besides the model weights cache",
+      "reference": {
+        "primary_predicate": "clean",
+        "subject": "agent",
+        "object": "temporary caches",
+        "obj_attrs": [],
+        "instrument": "default_in_env",
+        "destination": "default_in_env",
+        "quantifier": "forall",
+        "quant_count": null,
+        "constraints": [
+          "besides model weights cache"
+        ],
+        "exclusions": [
+          "model weights cache"
+        ],
+        "has_conditional_branch": false,
+        "min_branches": 0,
+        "nested_predicates": [
+          "clean"
+        ],
+        "stage_kind": "state_change"
+      }
+    },
+    {
+      "id": "S114",
+      "env_domain": "scienceworld",
+      "phenomena": [
+        "universal_quantifier",
+        "negative_condition"
+      ],
+      "text": "Verify that none of the glass beakers contain flammable liquids",
+      "reference": {
+        "primary_predicate": "verify",
+        "subject": "agent",
+        "object": "glass beakers",
+        "obj_attrs": [],
+        "instrument": "default_in_env",
+        "destination": "default_in_env",
+        "quantifier": "forall",
+        "quant_count": null,
+        "constraints": [
+          "none contain flammable liquids"
+        ],
+        "exclusions": [],
+        "has_conditional_branch": false,
+        "min_branches": 0,
+        "nested_predicates": [
+          "verify"
+        ],
+        "stage_kind": "info_query"
+      }
+    },
+    {
+      "id": "S115",
+      "env_domain": "appworld",
+      "phenomena": [
+        "universal_quantifier",
+        "negative_condition"
+      ],
+      "text": "Cancel every recurring subscription costing more than 15 dollars except cloud storage",
+      "reference": {
+        "primary_predicate": "cancel",
+        "subject": "agent",
+        "object": "subscription",
+        "obj_attrs": [
+          "recurring"
+        ],
+        "instrument": "default_in_env",
+        "destination": "default_in_env",
+        "quantifier": "forall",
+        "quant_count": null,
+        "constraints": [
+          "more than 15 dollars",
+          "except cloud storage"
+        ],
+        "exclusions": [
+          "cloud storage"
+        ],
+        "has_conditional_branch": false,
+        "min_branches": 0,
+        "nested_predicates": [
+          "cancel"
+        ],
+        "stage_kind": "state_change"
+      }
+    },
+    {
+      "id": "S116",
+      "env_domain": "scienceworld",
+      "phenomena": [
+        "universal_quantifier",
+        "negative_condition"
+      ],
+      "text": "Label every unknown liquid sample without tasting or inhaling it",
+      "reference": {
+        "primary_predicate": "label",
+        "subject": "agent",
+        "object": "liquid sample",
+        "obj_attrs": [
+          "unknown"
+        ],
+        "instrument": "default_in_env",
+        "destination": "default_in_env",
+        "quantifier": "forall",
+        "quant_count": null,
+        "constraints": [
+          "without tasting or inhaling"
+        ],
+        "exclusions": [],
+        "has_conditional_branch": false,
+        "min_branches": 0,
+        "nested_predicates": [
+          "label"
+        ],
+        "stage_kind": "state_change"
+      }
+    },
+    {
+      "id": "S117",
+      "env_domain": "appworld",
+      "phenomena": [
+        "universal_quantifier",
+        "negative_condition"
+      ],
+      "text": "Block all unrecognized callers excluding emergency services",
+      "reference": {
+        "primary_predicate": "block",
+        "subject": "agent",
+        "object": "callers",
+        "obj_attrs": [
+          "unrecognized"
+        ],
+        "instrument": "default_in_env",
+        "destination": "default_in_env",
+        "quantifier": "forall",
+        "quant_count": null,
+        "constraints": [
+          "excluding emergency services"
+        ],
+        "exclusions": [
+          "emergency services"
+        ],
+        "has_conditional_branch": false,
+        "min_branches": 0,
+        "nested_predicates": [
+          "block"
+        ],
+        "stage_kind": "state_change"
+      }
+    },
+    {
+      "id": "S118",
+      "env_domain": "general",
+      "phenomena": [
+        "universal_quantifier",
+        "negative_condition"
+      ],
+      "text": "Encrypt every customer record that has never been anonymized",
+      "reference": {
+        "primary_predicate": "encrypt",
+        "subject": "agent",
+        "object": "customer record",
+        "obj_attrs": [],
+        "instrument": "default_in_env",
+        "destination": "default_in_env",
+        "quantifier": "forall",
+        "quant_count": null,
+        "constraints": [
+          "never been anonymized"
+        ],
+        "exclusions": [],
+        "has_conditional_branch": false,
+        "min_branches": 0,
+        "nested_predicates": [
+          "encrypt"
+        ],
+        "stage_kind": "state_change"
+      }
+    },
+    {
+      "id": "S119",
+      "env_domain": "scienceworld",
+      "phenomena": [
+        "universal_quantifier",
+        "negative_condition"
+      ],
+      "text": "Ensure no living organism is placed inside the heated oven",
+      "reference": {
+        "primary_predicate": "verify",
+        "subject": "agent",
+        "object": "living organism",
+        "obj_attrs": [],
+        "instrument": "default_in_env",
+        "destination": "heated oven",
+        "quantifier": "forall",
+        "quant_count": null,
+        "constraints": [
+          "no living organism inside heated oven"
+        ],
+        "exclusions": [],
+        "has_conditional_branch": false,
+        "min_branches": 0,
+        "nested_predicates": [
+          "verify"
+        ],
+        "stage_kind": "info_query"
+      }
+    },
+    {
+      "id": "S120",
+      "env_domain": "appworld",
+      "phenomena": [
+        "universal_quantifier",
+        "negative_condition"
+      ],
+      "text": "Export all songs by classical composers excluding remixes and live recordings",
+      "reference": {
+        "primary_predicate": "export",
+        "subject": "agent",
+        "object": "songs",
+        "obj_attrs": [],
+        "instrument": "default_in_env",
+        "destination": "default_in_env",
+        "quantifier": "forall",
+        "quant_count": null,
+        "constraints": [
+          "excluding remixes and live recordings"
+        ],
+        "exclusions": [
+          "remixes",
+          "live recordings"
+        ],
+        "has_conditional_branch": false,
+        "min_branches": 0,
+        "nested_predicates": [
+          "export"
+        ],
+        "stage_kind": "state_change"
+      }
+    },
+    {
+      "id": "S121",
+      "env_domain": "scienceworld",
+      "phenomena": [
+        "conditional_branch"
+      ],
+      "text": "If the sample conducts electricity, place it in the green bin; otherwise return it to the wooden tray",
+      "reference": {
+        "primary_predicate": "move",
+        "subject": "agent",
+        "object": "sample",
+        "obj_attrs": [],
+        "instrument": "default_in_env",
+        "destination": "green bin",
+        "quantifier": "exists_1",
+        "quant_count": null,
+        "constraints": [
+          "if the sample conducts electricity"
+        ],
+        "exclusions": [],
+        "has_conditional_branch": true,
+        "min_branches": 2,
+        "nested_predicates": [
+          "move"
+        ],
+        "stage_kind": "conditional_branch"
+      }
+    },
+    {
+      "id": "S122",
+      "env_domain": "scienceworld",
+      "phenomena": [
+        "conditional_branch",
+        "negative_condition"
+      ],
+      "text": "Keep the greenhouse vent closed unless the indoor temperature exceeds 32 degrees",
+      "reference": {
+        "primary_predicate": "close",
+        "subject": "agent",
+        "object": "greenhouse vent",
+        "obj_attrs": [],
+        "instrument": "default_in_env",
+        "destination": "default_in_env",
+        "quantifier": "exists_1",
+        "quant_count": null,
+        "constraints": [
+          "unless indoor temperature exceeds 32 degrees"
+        ],
+        "exclusions": [],
+        "has_conditional_branch": true,
+        "min_branches": 2,
+        "nested_predicates": [
+          "close"
+        ],
+        "stage_kind": "conditional_branch"
+      }
+    },
+    {
+      "id": "S123",
+      "env_domain": "appworld",
+      "phenomena": [
+        "conditional_branch"
+      ],
+      "text": "Retry the refund via PayPal in case the Venmo balance is insufficient",
+      "reference": {
+        "primary_predicate": "refund",
+        "subject": "agent",
+        "object": "default_in_env",
+        "obj_attrs": [],
+        "instrument": "PayPal",
+        "destination": "default_in_env",
+        "quantifier": "exists_1",
+        "quant_count": null,
+        "constraints": [
+          "in case Venmo balance is insufficient"
+        ],
+        "exclusions": [],
+        "has_conditional_branch": true,
+        "min_branches": 2,
+        "nested_predicates": [
+          "refund"
+        ],
+        "stage_kind": "conditional_branch"
+      }
+    },
+    {
+      "id": "S124",
+      "env_domain": "scienceworld",
+      "phenomena": [
+        "conditional_branch"
+      ],
+      "text": "If the melting point is below 0 degrees then move the substance to the blue box else move it to the red box",
+      "reference": {
+        "primary_predicate": "move",
+        "subject": "agent",
+        "object": "substance",
+        "obj_attrs": [],
+        "instrument": "default_in_env",
+        "destination": "blue box",
+        "quantifier": "exists_1",
+        "quant_count": null,
+        "constraints": [
+          "if melting point is below 0 degrees"
+        ],
+        "exclusions": [],
+        "has_conditional_branch": true,
+        "min_branches": 2,
+        "nested_predicates": [
+          "move"
+        ],
+        "stage_kind": "conditional_branch"
+      }
+    },
+    {
+      "id": "S125",
+      "env_domain": "appworld",
+      "phenomena": [
+        "conditional_branch"
+      ],
+      "text": "If the playlist already exists, append only missing tracks; otherwise create a new private playlist",
+      "reference": {
+        "primary_predicate": "add",
+        "subject": "agent",
+        "object": "missing tracks",
+        "obj_attrs": [],
+        "instrument": "default_in_env",
+        "destination": "default_in_env",
+        "quantifier": "exists_1",
+        "quant_count": null,
+        "constraints": [
+          "if playlist already exists"
+        ],
+        "exclusions": [],
+        "has_conditional_branch": true,
+        "min_branches": 2,
+        "nested_predicates": [
+          "add",
+          "create"
+        ],
+        "stage_kind": "conditional_branch"
+      }
+    },
+    {
+      "id": "S126",
+      "env_domain": "general",
+      "phenomena": [
+        "conditional_branch"
+      ],
+      "text": "Rollback the release immediately if the canary error rate exceeds 1 percent, else promote to 100 percent",
+      "reference": {
+        "primary_predicate": "rollback",
+        "subject": "agent",
+        "object": "release",
+        "obj_attrs": [],
+        "instrument": "default_in_env",
+        "destination": "default_in_env",
+        "quantifier": "exists_1",
+        "quant_count": null,
+        "constraints": [
+          "if canary error rate exceeds 1 percent"
+        ],
+        "exclusions": [],
+        "has_conditional_branch": true,
+        "min_branches": 2,
+        "nested_predicates": [
+          "rollback",
+          "promote"
+        ],
+        "stage_kind": "conditional_branch"
+      }
+    },
+    {
+      "id": "S127",
+      "env_domain": "scienceworld",
+      "phenomena": [
+        "conditional_branch"
+      ],
+      "text": "When the litmus paper turns red, classify the liquid as acidic; if it turns blue, classify it as basic",
+      "reference": {
+        "primary_predicate": "classify",
+        "subject": "agent",
+        "object": "liquid",
+        "obj_attrs": [],
+        "instrument": "default_in_env",
+        "destination": "default_in_env",
+        "quantifier": "exists_1",
+        "quant_count": null,
+        "constraints": [
+          "when litmus paper turns red"
+        ],
+        "exclusions": [],
+        "has_conditional_branch": true,
+        "min_branches": 2,
+        "nested_predicates": [
+          "classify"
+        ],
+        "stage_kind": "conditional_branch"
+      }
+    },
+    {
+      "id": "S128",
+      "env_domain": "appworld",
+      "phenomena": [
+        "conditional_branch"
+      ],
+      "text": "Notify the supervisor by SMS if the email bounces; otherwise mark the notice as delivered",
+      "reference": {
+        "primary_predicate": "notify",
+        "subject": "agent",
+        "object": "supervisor",
+        "obj_attrs": [],
+        "instrument": "SMS",
+        "destination": "default_in_env",
+        "quantifier": "exists_1",
+        "quant_count": null,
+        "constraints": [
+          "if email bounces"
+        ],
+        "exclusions": [],
+        "has_conditional_branch": true,
+        "min_branches": 2,
+        "nested_predicates": [
+          "notify",
+          "mark"
+        ],
+        "stage_kind": "conditional_branch"
+      }
+    },
+    {
+      "id": "S129",
+      "env_domain": "scienceworld",
+      "phenomena": [
+        "conditional_branch"
+      ],
+      "text": "Open the incubator door only if the timer reads zero, otherwise wait 10 more steps",
+      "reference": {
+        "primary_predicate": "open",
+        "subject": "agent",
+        "object": "incubator door",
+        "obj_attrs": [],
+        "instrument": "default_in_env",
+        "destination": "default_in_env",
+        "quantifier": "exists_1",
+        "quant_count": null,
+        "constraints": [
+          "only if timer reads zero"
+        ],
+        "exclusions": [],
+        "has_conditional_branch": true,
+        "min_branches": 2,
+        "nested_predicates": [
+          "open",
+          "wait"
+        ],
+        "stage_kind": "conditional_branch"
+      }
+    },
+    {
+      "id": "S130",
+      "env_domain": "appworld",
+      "phenomena": [
+        "conditional_branch"
+      ],
+      "text": "Use the cached access token unless the API returns HTTP 401, in which case log in again",
+      "reference": {
+        "primary_predicate": "use",
+        "subject": "agent",
+        "object": "access token",
+        "obj_attrs": [
+          "cached"
+        ],
+        "instrument": "default_in_env",
+        "destination": "default_in_env",
+        "quantifier": "exists_1",
+        "quant_count": null,
+        "constraints": [
+          "unless API returns HTTP 401"
+        ],
+        "exclusions": [],
+        "has_conditional_branch": true,
+        "min_branches": 2,
+        "nested_predicates": [
+          "use",
+          "login"
+        ],
+        "stage_kind": "conditional_branch"
+      }
+    },
+    {
+      "id": "S131",
+      "env_domain": "scienceworld",
+      "phenomena": [
+        "conditional_branch"
+      ],
+      "text": "If the animal is a vertebrate, focus on the blue container; otherwise focus on the yellow container",
+      "reference": {
+        "primary_predicate": "focus_on",
+        "subject": "agent",
+        "object": "blue container",
+        "obj_attrs": [],
+        "instrument": "default_in_env",
+        "destination": "default_in_env",
+        "quantifier": "exists_1",
+        "quant_count": null,
+        "constraints": [
+          "if animal is a vertebrate"
+        ],
+        "exclusions": [],
+        "has_conditional_branch": true,
+        "min_branches": 2,
+        "nested_predicates": [
+          "focus_on"
+        ],
+        "stage_kind": "conditional_branch"
+      }
+    },
+    {
+      "id": "S132",
+      "env_domain": "appworld",
+      "phenomena": [
+        "conditional_branch"
+      ],
+      "text": "Approve the expense automatically if the amount is under 25 dollars; otherwise escalate to finance",
+      "reference": {
+        "primary_predicate": "approve",
+        "subject": "agent",
+        "object": "expense",
+        "obj_attrs": [],
+        "instrument": "default_in_env",
+        "destination": "default_in_env",
+        "quantifier": "exists_1",
+        "quant_count": null,
+        "constraints": [
+          "if amount is under 25 dollars"
+        ],
+        "exclusions": [],
+        "has_conditional_branch": true,
+        "min_branches": 2,
+        "nested_predicates": [
+          "approve",
+          "escalate"
+        ],
+        "stage_kind": "conditional_branch"
+      }
+    },
+    {
+      "id": "S133",
+      "env_domain": "general",
+      "phenomena": [
+        "conditional_branch"
+      ],
+      "text": "Skip rebuilding the Docker image unless requirements.txt has changed",
+      "reference": {
+        "primary_predicate": "skip",
+        "subject": "agent",
+        "object": "Docker image",
+        "obj_attrs": [],
+        "instrument": "default_in_env",
+        "destination": "default_in_env",
+        "quantifier": "exists_1",
+        "quant_count": null,
+        "constraints": [
+          "unless requirements.txt has changed"
+        ],
+        "exclusions": [],
+        "has_conditional_branch": true,
+        "min_branches": 2,
+        "nested_predicates": [
+          "skip"
+        ],
+        "stage_kind": "conditional_branch"
+      }
+    },
+    {
+      "id": "S134",
+      "env_domain": "scienceworld",
+      "phenomena": [
+        "conditional_branch"
+      ],
+      "text": "If the plant pot lacks soil, add soil first; otherwise proceed directly to planting the seed",
+      "reference": {
+        "primary_predicate": "add",
+        "subject": "agent",
+        "object": "soil",
+        "obj_attrs": [],
+        "instrument": "default_in_env",
+        "destination": "default_in_env",
+        "quantifier": "exists_1",
+        "quant_count": null,
+        "constraints": [
+          "if plant pot lacks soil"
+        ],
+        "exclusions": [],
+        "has_conditional_branch": true,
+        "min_branches": 2,
+        "nested_predicates": [
+          "add",
+          "plant"
+        ],
+        "stage_kind": "conditional_branch"
+      }
+    },
+    {
+      "id": "S135",
+      "env_domain": "appworld",
+      "phenomena": [
+        "conditional_branch"
+      ],
+      "text": "If the contact has two phone numbers, text the mobile number; else text the primary number",
+      "reference": {
+        "primary_predicate": "message",
+        "subject": "agent",
+        "object": "mobile number",
+        "obj_attrs": [],
+        "instrument": "default_in_env",
+        "destination": "default_in_env",
+        "quantifier": "exists_1",
+        "quant_count": null,
+        "constraints": [
+          "if contact has two phone numbers"
+        ],
+        "exclusions": [],
+        "has_conditional_branch": true,
+        "min_branches": 2,
+        "nested_predicates": [
+          "message"
+        ],
+        "stage_kind": "conditional_branch"
+      }
+    },
+    {
+      "id": "S136",
+      "env_domain": "scienceworld",
+      "phenomena": [
+        "conditional_branch"
+      ],
+      "text": "Deactivate the stove if the water reaches 100 degrees; otherwise continue heating",
+      "reference": {
+        "primary_predicate": "deactivate",
+        "subject": "agent",
+        "object": "stove",
+        "obj_attrs": [],
+        "instrument": "default_in_env",
+        "destination": "default_in_env",
+        "quantifier": "exists_1",
+        "quant_count": null,
+        "constraints": [
+          "if water reaches 100 degrees"
+        ],
+        "exclusions": [],
+        "has_conditional_branch": true,
+        "min_branches": 2,
+        "nested_predicates": [
+          "deactivate",
+          "heat"
+        ],
+        "stage_kind": "conditional_branch"
+      }
+    },
+    {
+      "id": "S137",
+      "env_domain": "appworld",
+      "phenomena": [
+        "conditional_branch"
+      ],
+      "text": "If a second page of results is non-empty, keep paginating; otherwise stop and sort the list",
+      "reference": {
+        "primary_predicate": "retrieve",
+        "subject": "agent",
+        "object": "results",
+        "obj_attrs": [],
+        "instrument": "default_in_env",
+        "destination": "default_in_env",
+        "quantifier": "exists_1",
+        "quant_count": null,
+        "constraints": [
+          "if second page is non-empty"
+        ],
+        "exclusions": [],
+        "has_conditional_branch": true,
+        "min_branches": 2,
+        "nested_predicates": [
+          "retrieve",
+          "sort"
+        ],
+        "stage_kind": "conditional_branch"
+      }
+    },
+    {
+      "id": "S138",
+      "env_domain": "general",
+      "phenomena": [
+        "conditional_branch"
+      ],
+      "text": "Send a warning digest if any checksum mismatches; otherwise finalize the archive",
+      "reference": {
+        "primary_predicate": "send",
+        "subject": "agent",
+        "object": "warning digest",
+        "obj_attrs": [],
+        "instrument": "default_in_env",
+        "destination": "default_in_env",
+        "quantifier": "exists_1",
+        "quant_count": null,
+        "constraints": [
+          "if any checksum mismatches"
+        ],
+        "exclusions": [],
+        "has_conditional_branch": true,
+        "min_branches": 2,
+        "nested_predicates": [
+          "send",
+          "complete"
+        ],
+        "stage_kind": "conditional_branch"
+      }
+    },
+    {
+      "id": "S139",
+      "env_domain": "scienceworld",
+      "phenomena": [
+        "conditional_branch"
+      ],
+      "text": "If the battery is depleted, replace it with a fresh battery before testing; otherwise test immediately",
+      "reference": {
+        "primary_predicate": "replace",
+        "subject": "agent",
+        "object": "battery",
+        "obj_attrs": [],
+        "instrument": "default_in_env",
+        "destination": "default_in_env",
+        "quantifier": "exists_1",
+        "quant_count": null,
+        "constraints": [
+          "if battery is depleted"
+        ],
+        "exclusions": [],
+        "has_conditional_branch": true,
+        "min_branches": 2,
+        "nested_predicates": [
+          "replace",
+          "test"
+        ],
+        "stage_kind": "conditional_branch"
+      }
+    },
+    {
+      "id": "S140",
+      "env_domain": "appworld",
+      "phenomena": [
+        "conditional_branch"
+      ],
+      "text": "Do not delete the draft unless the sent copy is confirmed in the Outbox",
+      "reference": {
+        "primary_predicate": "delete",
+        "subject": "agent",
+        "object": "draft",
+        "obj_attrs": [],
+        "instrument": "default_in_env",
+        "destination": "default_in_env",
+        "quantifier": "exists_1",
+        "quant_count": null,
+        "constraints": [
+          "do not delete",
+          "unless sent copy is confirmed"
+        ],
+        "exclusions": [],
+        "has_conditional_branch": true,
+        "min_branches": 2,
+        "nested_predicates": [
+          "delete"
+        ],
+        "stage_kind": "conditional_branch"
+      }
+    },
+    {
+      "id": "S141",
+      "env_domain": "scienceworld",
+      "phenomena": [
+        "multi_event_nesting",
+        "universal_quantifier",
+        "numeric_quantifier",
+        "negative_condition",
+        "conditional_branch",
+        "state_vs_action_confusion"
+      ],
+      "text": "Find all metallic containers that have been heated but not yet cooled, place exactly two of them into the designated zone unless the zone is already occupied",
+      "reference": {
+        "primary_predicate": "move",
+        "subject": "agent",
+        "object": "containers",
+        "obj_attrs": [
+          "metallic",
+          "heated"
+        ],
+        "instrument": "default_in_env",
+        "destination": "designated zone",
+        "quantifier": "exists_k",
+        "quant_count": 2,
+        "constraints": [
+          "not yet cooled",
+          "exactly two",
+          "unless the zone is already occupied"
+        ],
+        "exclusions": [],
+        "has_conditional_branch": true,
+        "min_branches": 2,
+        "nested_predicates": [
+          "locate",
+          "move"
+        ],
+        "stage_kind": "conditional_branch"
+      }
+    },
+    {
+      "id": "S142",
+      "env_domain": "appworld",
+      "phenomena": [
+        "multi_event_nesting",
+        "universal_quantifier"
+      ],
+      "text": "Retrieve all unread messages from Maya, extract every invoice total, and refund any overcharged transaction above 40 dollars",
+      "reference": {
+        "primary_predicate": "refund",
+        "subject": "agent",
+        "object": "transaction",
+        "obj_attrs": [
+          "overcharged"
+        ],
+        "instrument": "default_in_env",
+        "destination": "default_in_env",
+        "quantifier": "forall",
+        "quant_count": null,
+        "constraints": [
+          "from Maya",
+          "above 40 dollars"
+        ],
+        "exclusions": [],
+        "has_conditional_branch": false,
+        "min_branches": 0,
+        "nested_predicates": [
+          "retrieve",
+          "extract",
+          "refund"
+        ],
+        "stage_kind": "state_change"
+      }
+    },
+    {
+      "id": "S143",
+      "env_domain": "scienceworld",
+      "phenomena": [
+        "multi_event_nesting",
+        "temporal_dependency"
+      ],
+      "text": "Teleport to the kitchen, pick up the thermometer, measure the liquid mercury, and move it into the blue box if its temperature is under 50 degrees",
+      "reference": {
+        "primary_predicate": "move",
+        "subject": "agent",
+        "object": "mercury",
+        "obj_attrs": [
+          "liquid"
+        ],
+        "instrument": "thermometer",
+        "destination": "blue box",
+        "quantifier": "exists_1",
+        "quant_count": null,
+        "constraints": [
+          "if temperature is under 50 degrees"
+        ],
+        "exclusions": [],
+        "has_conditional_branch": true,
+        "min_branches": 2,
+        "nested_predicates": [
+          "teleport",
+          "pick_up",
+          "measure",
+          "move"
+        ],
+        "stage_kind": "conditional_branch"
+      }
+    },
+    {
+      "id": "S144",
+      "env_domain": "appworld",
+      "phenomena": [
+        "multi_event_nesting",
+        "universal_quantifier"
+      ],
+      "text": "Log into Spotify, fetch every page of classical artists, filter those with at least 22 followers, and follow each qualified artist",
+      "reference": {
+        "primary_predicate": "follow",
+        "subject": "agent",
+        "object": "artist",
+        "obj_attrs": [
+          "qualified"
+        ],
+        "instrument": "default_in_env",
+        "destination": "default_in_env",
+        "quantifier": "forall",
+        "quant_count": null,
+        "constraints": [
+          "at least 22 followers"
+        ],
+        "exclusions": [],
+        "has_conditional_branch": false,
+        "min_branches": 0,
+        "nested_predicates": [
+          "login",
+          "retrieve",
+          "filter",
+          "follow"
+        ],
+        "stage_kind": "state_change"
+      }
+    },
+    {
+      "id": "S145",
+      "env_domain": "scienceworld",
+      "phenomena": [
+        "multi_event_nesting",
+        "numeric_quantifier"
+      ],
+      "text": "Fill two flower pots with soil, plant one banana seed in each pot, water both pots, and wait until fruit grows",
+      "reference": {
+        "primary_predicate": "grow",
+        "subject": "agent",
+        "object": "fruit",
+        "obj_attrs": [],
+        "instrument": "default_in_env",
+        "destination": "default_in_env",
+        "quantifier": "exists_k",
+        "quant_count": 2,
+        "constraints": [
+          "two flower pots",
+          "until fruit grows"
+        ],
+        "exclusions": [],
+        "has_conditional_branch": false,
+        "min_branches": 0,
+        "nested_predicates": [
+          "move",
+          "plant",
+          "water",
+          "wait"
+        ],
+        "stage_kind": "state_change"
+      }
+    },
+    {
+      "id": "S146",
+      "env_domain": "appworld",
+      "phenomena": [
+        "multi_event_nesting",
+        "negative_condition"
+      ],
+      "text": "Find the Go-to-sleep alarm, shift its time 20 minutes later, and disable all other alarms without deleting any alarm",
+      "reference": {
+        "primary_predicate": "disable",
+        "subject": "agent",
+        "object": "alarms",
+        "obj_attrs": [],
+        "instrument": "default_in_env",
+        "destination": "default_in_env",
+        "quantifier": "forall",
+        "quant_count": null,
+        "constraints": [
+          "20 minutes later",
+          "without deleting any alarm"
+        ],
+        "exclusions": [
+          "go-to-sleep"
+        ],
+        "has_conditional_branch": false,
+        "min_branches": 0,
+        "nested_predicates": [
+          "locate",
+          "shift",
+          "disable"
+        ],
+        "stage_kind": "state_change"
+      }
+    },
+    {
+      "id": "S147",
+      "env_domain": "scienceworld",
+      "phenomena": [
+        "multi_event_nesting",
+        "multi_complement"
+      ],
+      "text": "Pick up the metal pot, bring it to the workshop, connect it between the battery and light bulb, and verify whether the bulb lights up",
+      "reference": {
+        "primary_predicate": "verify",
+        "subject": "agent",
+        "object": "bulb",
+        "obj_attrs": [],
+        "instrument": "battery",
+        "destination": "workshop",
+        "quantifier": "exists_1",
+        "quant_count": null,
+        "constraints": [],
+        "exclusions": [],
+        "has_conditional_branch": false,
+        "min_branches": 0,
+        "nested_predicates": [
+          "pick_up",
+          "move",
+          "connect",
+          "verify"
+        ],
+        "stage_kind": "info_query"
+      }
+    },
+    {
+      "id": "S148",
+      "env_domain": "appworld",
+      "phenomena": [
+        "multi_event_nesting",
+        "temporal_dependency"
+      ],
+      "text": "Search phone contacts for Robert, query all sent Venmo payment requests to his email, and refund the most recent payment",
+      "reference": {
+        "primary_predicate": "refund",
+        "subject": "agent",
+        "object": "payment",
+        "obj_attrs": [],
+        "instrument": "default_in_env",
+        "destination": "Robert",
+        "quantifier": "exists_1",
+        "quant_count": null,
+        "constraints": [
+          "most recent"
+        ],
+        "exclusions": [],
+        "has_conditional_branch": false,
+        "min_branches": 0,
+        "nested_predicates": [
+          "search",
+          "query",
+          "refund"
+        ],
+        "stage_kind": "state_change"
+      }
+    },
+    {
+      "id": "S149",
+      "env_domain": "general",
+      "phenomena": [
+        "multi_event_nesting",
+        "conditional_branch"
+      ],
+      "text": "Parse the incoming CSV file, validate every row schema, quarantine malformed rows, and load valid rows into PostgreSQL",
+      "reference": {
+        "primary_predicate": "load",
+        "subject": "agent",
+        "object": "rows",
+        "obj_attrs": [
+          "valid"
+        ],
+        "instrument": "default_in_env",
+        "destination": "PostgreSQL",
+        "quantifier": "forall",
+        "quant_count": null,
+        "constraints": [],
+        "exclusions": [],
+        "has_conditional_branch": true,
+        "min_branches": 2,
+        "nested_predicates": [
+          "parse",
+          "verify",
+          "quarantine",
+          "load"
+        ],
+        "stage_kind": "conditional_branch"
+      }
+    },
+    {
+      "id": "S150",
+      "env_domain": "scienceworld",
+      "phenomena": [
+        "multi_event_nesting",
+        "state_vs_action_confusion"
+      ],
+      "text": "Examine all animals outside, identify the longest-lived species and shortest-lived species, and focus on them in that exact order",
+      "reference": {
+        "primary_predicate": "focus_on",
+        "subject": "agent",
+        "object": "species",
+        "obj_attrs": [],
+        "instrument": "default_in_env",
+        "destination": "default_in_env",
+        "quantifier": "exists_k",
+        "quant_count": 2,
+        "constraints": [
+          "in that exact order"
+        ],
+        "exclusions": [],
+        "has_conditional_branch": false,
+        "min_branches": 0,
+        "nested_predicates": [
+          "examine",
+          "identify",
+          "focus_on"
+        ],
+        "stage_kind": "state_change"
+      }
+    },
+    {
+      "id": "S151",
+      "env_domain": "appworld",
+      "phenomena": [
+        "multi_event_nesting",
+        "universal_quantifier"
+      ],
+      "text": "List all playlists owned by the supervisor, export their songs to backups/library.csv, and email the file path to the assistant",
+      "reference": {
+        "primary_predicate": "email",
+        "subject": "agent",
+        "object": "file path",
+        "obj_attrs": [],
+        "instrument": "default_in_env",
+        "destination": "assistant",
+        "quantifier": "forall",
+        "quant_count": null,
+        "constraints": [],
+        "exclusions": [],
+        "has_conditional_branch": false,
+        "min_branches": 0,
+        "nested_predicates": [
+          "list",
+          "export",
+          "email"
+        ],
+        "stage_kind": "state_change"
+      }
+    },
+    {
+      "id": "S152",
+      "env_domain": "scienceworld",
+      "phenomena": [
+        "multi_event_nesting",
+        "multi_complement"
+      ],
+      "text": "Open the greenhouse refrigerator, retrieve the ice cube, place it into a metal pot on the stove, and activate the stove until it melts",
+      "reference": {
+        "primary_predicate": "activate",
+        "subject": "agent",
+        "object": "stove",
+        "obj_attrs": [],
+        "instrument": "default_in_env",
+        "destination": "default_in_env",
+        "quantifier": "exists_1",
+        "quant_count": null,
+        "constraints": [
+          "until it melts"
+        ],
+        "exclusions": [],
+        "has_conditional_branch": false,
+        "min_branches": 0,
+        "nested_predicates": [
+          "open",
+          "retrieve",
+          "move",
+          "activate"
+        ],
+        "stage_kind": "state_change"
+      }
+    },
+    {
+      "id": "S153",
+      "env_domain": "appworld",
+      "phenomena": [
+        "multi_event_nesting",
+        "numeric_quantifier"
+      ],
+      "text": "Find all R&B songs released in 2023, create a playlist named 'R&B 2023', and add every matching track without duplicates",
+      "reference": {
+        "primary_predicate": "add",
+        "subject": "agent",
+        "object": "track",
+        "obj_attrs": [],
+        "instrument": "default_in_env",
+        "destination": "R&B 2023",
+        "quantifier": "forall",
+        "quant_count": null,
+        "constraints": [
+          "in 2023",
+          "without duplicates"
+        ],
+        "exclusions": [],
+        "has_conditional_branch": false,
+        "min_branches": 0,
+        "nested_predicates": [
+          "locate",
+          "create",
+          "add"
+        ],
+        "stage_kind": "state_change"
+      }
+    },
+    {
+      "id": "S154",
+      "env_domain": "general",
+      "phenomena": [
+        "multi_event_nesting",
+        "negative_condition"
+      ],
+      "text": "Snapshot the production volume, verify the snapshot digest, and delete snapshots older than 30 days except monthly milestones",
+      "reference": {
+        "primary_predicate": "delete",
+        "subject": "agent",
+        "object": "snapshots",
+        "obj_attrs": [],
+        "instrument": "default_in_env",
+        "destination": "default_in_env",
+        "quantifier": "forall",
+        "quant_count": null,
+        "constraints": [
+          "older than 30 days",
+          "except monthly milestones"
+        ],
+        "exclusions": [
+          "monthly milestones"
+        ],
+        "has_conditional_branch": false,
+        "min_branches": 0,
+        "nested_predicates": [
+          "snapshot",
+          "verify",
+          "delete"
+        ],
+        "stage_kind": "state_change"
+      }
+    },
+    {
+      "id": "S155",
+      "env_domain": "scienceworld",
+      "phenomena": [
+        "multi_event_nesting",
+        "temporal_dependency"
+      ],
+      "text": "Collect red paint and yellow paint from the art studio, pour both into the empty jug, and mix them to create orange paint",
+      "reference": {
+        "primary_predicate": "mix",
+        "subject": "agent",
+        "object": "paint",
+        "obj_attrs": [],
+        "instrument": "default_in_env",
+        "destination": "empty jug",
+        "quantifier": "exists_k",
+        "quant_count": 2,
+        "constraints": [
+          "to create orange paint"
+        ],
+        "exclusions": [],
+        "has_conditional_branch": false,
+        "min_branches": 0,
+        "nested_predicates": [
+          "pick_up",
+          "pour",
+          "mix"
+        ],
+        "stage_kind": "state_change"
+      }
+    },
+    {
+      "id": "S156",
+      "env_domain": "appworld",
+      "phenomena": [
+        "multi_event_nesting",
+        "conditional_branch"
+      ],
+      "text": "Check all pending Amazon deliveries, cancel any order delayed past Friday, and request a refund for cancelled orders",
+      "reference": {
+        "primary_predicate": "request",
+        "subject": "agent",
+        "object": "refund",
+        "obj_attrs": [],
+        "instrument": "default_in_env",
+        "destination": "default_in_env",
+        "quantifier": "forall",
+        "quant_count": null,
+        "constraints": [
+          "delayed past Friday"
+        ],
+        "exclusions": [],
+        "has_conditional_branch": true,
+        "min_branches": 2,
+        "nested_predicates": [
+          "inspect",
+          "cancel",
+          "request"
+        ],
+        "stage_kind": "conditional_branch"
+      }
+    },
+    {
+      "id": "S157",
+      "env_domain": "scienceworld",
+      "phenomena": [
+        "multi_event_nesting",
+        "multi_complement"
+      ],
+      "text": "Locate the unknown substance M in the workshop, test its conductivity with a wire-battery-bulb circuit, and place it into the matching box",
+      "reference": {
+        "primary_predicate": "move",
+        "subject": "agent",
+        "object": "substance M",
+        "obj_attrs": [
+          "unknown"
+        ],
+        "instrument": "wire-battery-bulb circuit",
+        "destination": "matching box",
+        "quantifier": "exists_1",
+        "quant_count": null,
+        "constraints": [],
+        "exclusions": [],
+        "has_conditional_branch": false,
+        "min_branches": 0,
+        "nested_predicates": [
+          "locate",
+          "test",
+          "move"
+        ],
+        "stage_kind": "state_change"
+      }
+    },
+    {
+      "id": "S158",
+      "env_domain": "appworld",
+      "phenomena": [
+        "multi_event_nesting",
+        "negative_condition"
+      ],
+      "text": "Download all unread attachments from the accountant, scan them for passwords, and redact any credentials before archiving",
+      "reference": {
+        "primary_predicate": "archive",
+        "subject": "agent",
+        "object": "attachments",
+        "obj_attrs": [
+          "unread"
+        ],
+        "instrument": "default_in_env",
+        "destination": "default_in_env",
+        "quantifier": "forall",
+        "quant_count": null,
+        "constraints": [
+          "from accountant",
+          "redact any credentials"
+        ],
+        "exclusions": [],
+        "has_conditional_branch": false,
+        "min_branches": 0,
+        "nested_predicates": [
+          "download",
+          "scan",
+          "redact",
+          "archive"
+        ],
+        "stage_kind": "state_change"
+      }
+    },
+    {
+      "id": "S159",
+      "env_domain": "general",
+      "phenomena": [
+        "multi_event_nesting",
+        "temporal_dependency"
+      ],
+      "text": "Clone the repository, checkout the frozen tag, run the offline unit suite, and upload the JSON scorecard",
+      "reference": {
+        "primary_predicate": "upload",
+        "subject": "agent",
+        "object": "JSON scorecard",
+        "obj_attrs": [],
+        "instrument": "default_in_env",
+        "destination": "default_in_env",
+        "quantifier": "exists_1",
+        "quant_count": null,
+        "constraints": [],
+        "exclusions": [],
+        "has_conditional_branch": false,
+        "min_branches": 0,
+        "nested_predicates": [
+          "clone",
+          "checkout",
+          "run",
+          "upload"
+        ],
+        "stage_kind": "state_change"
+      }
+    },
+    {
+      "id": "S160",
+      "env_domain": "scienceworld",
+      "phenomena": [
+        "multi_event_nesting",
+        "numeric_quantifier"
+      ],
+      "text": "Harvest two ripe lemons from the greenhouse tree, weigh each lemon on the balance scale, and record the heavier one",
+      "reference": {
+        "primary_predicate": "record",
+        "subject": "agent",
+        "object": "lemon",
+        "obj_attrs": [],
+        "instrument": "balance scale",
+        "destination": "default_in_env",
+        "quantifier": "exists_k",
+        "quant_count": 2,
+        "constraints": [],
+        "exclusions": [],
+        "has_conditional_branch": false,
+        "min_branches": 0,
+        "nested_predicates": [
+          "pick_up",
+          "measure",
+          "record"
+        ],
+        "stage_kind": "state_change"
+      }
+    },
+    {
+      "id": "S161",
+      "env_domain": "scienceworld",
+      "phenomena": [
+        "multi_param_interaction"
+      ],
+      "text": "Connect the copper cathode to the positive battery terminal using an insulated wire matched to the bulb voltage",
+      "reference": {
+        "primary_predicate": "connect",
+        "subject": "agent",
+        "object": "copper cathode",
+        "obj_attrs": [],
+        "instrument": "insulated wire",
+        "destination": "positive battery terminal",
+        "quantifier": "exists_1",
+        "quant_count": null,
+        "constraints": [
+          "matched to bulb voltage"
+        ],
+        "exclusions": [],
+        "has_conditional_branch": false,
+        "min_branches": 0,
+        "nested_predicates": [
+          "connect"
+        ],
+        "stage_kind": "state_change"
+      }
+    },
+    {
+      "id": "S162",
+      "env_domain": "appworld",
+      "phenomena": [
+        "multi_param_interaction"
+      ],
+      "text": "Match each Venmo reimbursement amount to the corresponding receipt issued on the same date",
+      "reference": {
+        "primary_predicate": "match",
+        "subject": "agent",
+        "object": "Venmo reimbursement amount",
+        "obj_attrs": [],
+        "instrument": "default_in_env",
+        "destination": "corresponding receipt",
+        "quantifier": "forall",
+        "quant_count": null,
+        "constraints": [
+          "issued on the same date"
+        ],
+        "exclusions": [],
+        "has_conditional_branch": false,
+        "min_branches": 0,
+        "nested_predicates": [
+          "match"
+        ],
+        "stage_kind": "state_change"
+      }
+    },
+    {
+      "id": "S163",
+      "env_domain": "scienceworld",
+      "phenomena": [
+        "multi_param_interaction",
+        "negative_condition"
+      ],
+      "text": "Only pour acidic liquids into glass containers, never into metal bowls",
+      "reference": {
+        "primary_predicate": "pour",
+        "subject": "agent",
+        "object": "liquids",
+        "obj_attrs": [
+          "acidic"
+        ],
+        "instrument": "default_in_env",
+        "destination": "glass containers",
+        "quantifier": "exists_1",
+        "quant_count": null,
+        "constraints": [
+          "only into glass containers",
+          "never into metal bowls"
+        ],
+        "exclusions": [
+          "metal bowls"
+        ],
+        "has_conditional_branch": false,
+        "min_branches": 0,
+        "nested_predicates": [
+          "pour"
+        ],
+        "stage_kind": "state_change"
+      }
+    },
+    {
+      "id": "S164",
+      "env_domain": "appworld",
+      "phenomena": [
+        "multi_param_interaction"
+      ],
+      "text": "Assign each meeting room only to teams whose headcount does not exceed room capacity",
+      "reference": {
+        "primary_predicate": "assign",
+        "subject": "agent",
+        "object": "meeting room",
+        "obj_attrs": [],
+        "instrument": "default_in_env",
+        "destination": "teams",
+        "quantifier": "forall",
+        "quant_count": null,
+        "constraints": [
+          "headcount does not exceed room capacity"
+        ],
+        "exclusions": [],
+        "has_conditional_branch": false,
+        "min_branches": 0,
+        "nested_predicates": [
+          "assign"
+        ],
+        "stage_kind": "state_change"
+      }
+    },
+    {
+      "id": "S165",
+      "env_domain": "scienceworld",
+      "phenomena": [
+        "multi_param_interaction"
+      ],
+      "text": "Pair every plant seed with a pot containing moist soil and direct sunlight",
+      "reference": {
+        "primary_predicate": "pair",
+        "subject": "agent",
+        "object": "plant seed",
+        "obj_attrs": [],
+        "instrument": "default_in_env",
+        "destination": "pot",
+        "quantifier": "forall",
+        "quant_count": null,
+        "constraints": [
+          "moist soil and direct sunlight"
+        ],
+        "exclusions": [],
+        "has_conditional_branch": false,
+        "min_branches": 0,
+        "nested_predicates": [
+          "pair"
+        ],
+        "stage_kind": "state_change"
+      }
+    },
+    {
+      "id": "S166",
+      "env_domain": "appworld",
+      "phenomena": [
+        "multi_param_interaction"
+      ],
+      "text": "Send each invoice PDF strictly to the billing email belonging to that same vendor",
+      "reference": {
+        "primary_predicate": "send",
+        "subject": "agent",
+        "object": "invoice PDF",
+        "obj_attrs": [],
+        "instrument": "default_in_env",
+        "destination": "billing email",
+        "quantifier": "forall",
+        "quant_count": null,
+        "constraints": [
+          "belonging to that same vendor"
+        ],
+        "exclusions": [],
+        "has_conditional_branch": false,
+        "min_branches": 0,
+        "nested_predicates": [
+          "send"
+        ],
+        "stage_kind": "state_change"
+      }
+    },
+    {
+      "id": "S167",
+      "env_domain": "scienceworld",
+      "phenomena": [
+        "multi_param_interaction"
+      ],
+      "text": "Heat the target liquid only in a container whose melting point exceeds the target temperature",
+      "reference": {
+        "primary_predicate": "heat",
+        "subject": "agent",
+        "object": "liquid",
+        "obj_attrs": [],
+        "instrument": "default_in_env",
+        "destination": "container",
+        "quantifier": "exists_1",
+        "quant_count": null,
+        "constraints": [
+          "melting point exceeds target temperature"
+        ],
+        "exclusions": [],
+        "has_conditional_branch": false,
+        "min_branches": 0,
+        "nested_predicates": [
+          "heat"
+        ],
+        "stage_kind": "state_change"
+      }
+    },
+    {
+      "id": "S168",
+      "env_domain": "general",
+      "phenomena": [
+        "multi_param_interaction"
+      ],
+      "text": "Bind each microservice port exclusively to its own declared TLS certificate",
+      "reference": {
+        "primary_predicate": "bind",
+        "subject": "agent",
+        "object": "microservice port",
+        "obj_attrs": [],
+        "instrument": "default_in_env",
+        "destination": "TLS certificate",
+        "quantifier": "forall",
+        "quant_count": null,
+        "constraints": [
+          "own declared TLS certificate"
+        ],
+        "exclusions": [],
+        "has_conditional_branch": false,
+        "min_branches": 0,
+        "nested_predicates": [
+          "bind"
+        ],
+        "stage_kind": "state_change"
+      }
+    },
+    {
+      "id": "S169",
+      "env_domain": "appworld",
+      "phenomena": [
+        "multi_param_interaction"
+      ],
+      "text": "Refund each overcharged customer in the exact currency used on their original payment",
+      "reference": {
+        "primary_predicate": "refund",
+        "subject": "agent",
+        "object": "customer",
+        "obj_attrs": [
+          "overcharged"
+        ],
+        "instrument": "default_in_env",
+        "destination": "default_in_env",
+        "quantifier": "forall",
+        "quant_count": null,
+        "constraints": [
+          "exact currency used on original payment"
+        ],
+        "exclusions": [],
+        "has_conditional_branch": false,
+        "min_branches": 0,
+        "nested_predicates": [
+          "refund"
+        ],
+        "stage_kind": "state_change"
+      }
+    },
+    {
+      "id": "S170",
+      "env_domain": "scienceworld",
+      "phenomena": [
+        "multi_param_interaction",
+        "negative_condition"
+      ],
+      "text": "Connect anode strictly to anode-compatible wire terminals without short-circuiting the battery",
+      "reference": {
+        "primary_predicate": "connect",
+        "subject": "agent",
+        "object": "anode",
+        "obj_attrs": [],
+        "instrument": "default_in_env",
+        "destination": "anode-compatible wire terminals",
+        "quantifier": "exists_1",
+        "quant_count": null,
+        "constraints": [
+          "without short-circuiting the battery"
+        ],
+        "exclusions": [],
+        "has_conditional_branch": false,
+        "min_branches": 0,
+        "nested_predicates": [
+          "connect"
+        ],
+        "stage_kind": "state_change"
+      }
+    },
+    {
+      "id": "S171",
+      "env_domain": "appworld",
+      "phenomena": [
+        "multi_param_interaction"
+      ],
+      "text": "Schedule the follow-up call only during overlapping free slots of both Alex and Maria",
+      "reference": {
+        "primary_predicate": "schedule",
+        "subject": "agent",
+        "object": "follow-up call",
+        "obj_attrs": [],
+        "instrument": "default_in_env",
+        "destination": "default_in_env",
+        "quantifier": "exists_1",
+        "quant_count": null,
+        "constraints": [
+          "overlapping free slots of both Alex and Maria"
+        ],
+        "exclusions": [],
+        "has_conditional_branch": false,
+        "min_branches": 0,
+        "nested_predicates": [
+          "schedule"
+        ],
+        "stage_kind": "state_change"
+      }
+    },
+    {
+      "id": "S172",
+      "env_domain": "scienceworld",
+      "phenomena": [
+        "multi_param_interaction"
+      ],
+      "text": "Combine primary paints in equal volume ratios inside a clean container",
+      "reference": {
+        "primary_predicate": "mix",
+        "subject": "agent",
+        "object": "paints",
+        "obj_attrs": [
+          "primary"
+        ],
+        "instrument": "default_in_env",
+        "destination": "clean container",
+        "quantifier": "exists_1",
+        "quant_count": null,
+        "constraints": [
+          "equal volume ratios"
+        ],
+        "exclusions": [],
+        "has_conditional_branch": false,
+        "min_branches": 0,
+        "nested_predicates": [
+          "mix"
+        ],
+        "stage_kind": "state_change"
+      }
+    },
+    {
+      "id": "S173",
+      "env_domain": "appworld",
+      "phenomena": [
+        "multi_param_interaction"
+      ],
+      "text": "Link every Spotify track ID to its matching album release year before filtering",
+      "reference": {
+        "primary_predicate": "link",
+        "subject": "agent",
+        "object": "Spotify track ID",
+        "obj_attrs": [],
+        "instrument": "default_in_env",
+        "destination": "album release year",
+        "quantifier": "forall",
+        "quant_count": null,
+        "constraints": [
+          "before filtering"
+        ],
+        "exclusions": [],
+        "has_conditional_branch": false,
+        "min_branches": 0,
+        "nested_predicates": [
+          "link"
+        ],
+        "stage_kind": "state_change"
+      }
+    },
+    {
+      "id": "S174",
+      "env_domain": "general",
+      "phenomena": [
+        "multi_param_interaction"
+      ],
+      "text": "Route GPU jobs only to nodes matching both required CUDA version and VRAM budget",
+      "reference": {
+        "primary_predicate": "route",
+        "subject": "agent",
+        "object": "GPU jobs",
+        "obj_attrs": [],
+        "instrument": "default_in_env",
+        "destination": "nodes",
+        "quantifier": "exists_1",
+        "quant_count": null,
+        "constraints": [
+          "matching CUDA version and VRAM budget"
+        ],
+        "exclusions": [],
+        "has_conditional_branch": false,
+        "min_branches": 0,
+        "nested_predicates": [
+          "route"
+        ],
+        "stage_kind": "state_change"
+      }
+    },
+    {
+      "id": "S175",
+      "env_domain": "scienceworld",
+      "phenomena": [
+        "multi_param_interaction"
+      ],
+      "text": "Use a thermometer whose range covers the expected melting point of the substance",
+      "reference": {
+        "primary_predicate": "use",
+        "subject": "agent",
+        "object": "thermometer",
+        "obj_attrs": [],
+        "instrument": "default_in_env",
+        "destination": "default_in_env",
+        "quantifier": "exists_1",
+        "quant_count": null,
+        "constraints": [
+          "range covers expected melting point"
+        ],
+        "exclusions": [],
+        "has_conditional_branch": false,
+        "min_branches": 0,
+        "nested_predicates": [
+          "use"
+        ],
+        "stage_kind": "state_change"
+      }
+    },
+    {
+      "id": "S176",
+      "env_domain": "appworld",
+      "phenomena": [
+        "multi_param_interaction"
+      ],
+      "text": "Apply each discount coupon strictly to cart items from the same brand",
+      "reference": {
+        "primary_predicate": "apply",
+        "subject": "agent",
+        "object": "discount coupon",
+        "obj_attrs": [],
+        "instrument": "default_in_env",
+        "destination": "cart items",
+        "quantifier": "forall",
+        "quant_count": null,
+        "constraints": [
+          "from the same brand"
+        ],
+        "exclusions": [],
+        "has_conditional_branch": false,
+        "min_branches": 0,
+        "nested_predicates": [
+          "apply"
+        ],
+        "stage_kind": "state_change"
+      }
+    },
+    {
+      "id": "S177",
+      "env_domain": "scienceworld",
+      "phenomena": [
+        "multi_param_interaction",
+        "negative_condition"
+      ],
+      "text": "Place ferromagnetic objects near the magnet while keeping electronic sensors away",
+      "reference": {
+        "primary_predicate": "move",
+        "subject": "agent",
+        "object": "objects",
+        "obj_attrs": [
+          "ferromagnetic"
+        ],
+        "instrument": "default_in_env",
+        "destination": "magnet",
+        "quantifier": "exists_1",
+        "quant_count": null,
+        "constraints": [
+          "keeping electronic sensors away"
+        ],
+        "exclusions": [],
+        "has_conditional_branch": false,
+        "min_branches": 0,
+        "nested_predicates": [
+          "move"
+        ],
+        "stage_kind": "state_change"
+      }
+    },
+    {
+      "id": "S178",
+      "env_domain": "appworld",
+      "phenomena": [
+        "multi_param_interaction"
+      ],
+      "text": "Split every restaurant bill proportionally according to each diner's ordered items",
+      "reference": {
+        "primary_predicate": "split",
+        "subject": "agent",
+        "object": "restaurant bill",
+        "obj_attrs": [],
+        "instrument": "default_in_env",
+        "destination": "default_in_env",
+        "quantifier": "forall",
+        "quant_count": null,
+        "constraints": [
+          "proportionally according to ordered items"
+        ],
+        "exclusions": [],
+        "has_conditional_branch": false,
+        "min_branches": 0,
+        "nested_predicates": [
+          "split"
+        ],
+        "stage_kind": "state_change"
+      }
+    },
+    {
+      "id": "S179",
+      "env_domain": "general",
+      "phenomena": [
+        "multi_param_interaction"
+      ],
+      "text": "Validate that every output variable written by stage k matches the input type of stage k+1",
+      "reference": {
+        "primary_predicate": "verify",
+        "subject": "agent",
+        "object": "output variable",
+        "obj_attrs": [],
+        "instrument": "default_in_env",
+        "destination": "default_in_env",
+        "quantifier": "forall",
+        "quant_count": null,
+        "constraints": [
+          "matches input type of stage k+1"
+        ],
+        "exclusions": [],
+        "has_conditional_branch": false,
+        "min_branches": 0,
+        "nested_predicates": [
+          "verify"
+        ],
+        "stage_kind": "info_query"
+      }
+    },
+    {
+      "id": "S180",
+      "env_domain": "scienceworld",
+      "phenomena": [
+        "multi_param_interaction"
+      ],
+      "text": "Cross-pollinate two distinct banana plants using a live bee from the open hive",
+      "reference": {
+        "primary_predicate": "pollinate",
+        "subject": "agent",
+        "object": "banana plants",
+        "obj_attrs": [],
+        "instrument": "live bee",
+        "destination": "default_in_env",
+        "quantifier": "exists_k",
+        "quant_count": 2,
+        "constraints": [
+          "two distinct",
+          "from open hive"
+        ],
+        "exclusions": [],
+        "has_conditional_branch": false,
+        "min_branches": 0,
+        "nested_predicates": [
+          "pollinate"
+        ],
+        "stage_kind": "state_change"
+      }
+    },
+    {
+      "id": "S181",
+      "env_domain": "scienceworld",
+      "phenomena": [
+        "complex_svo",
+        "multi_attributive",
+        "conditional_branch",
+        "negative_condition"
+      ],
+      "text": "If the heated copper bowl is still above 60 degrees, wait 5 steps without touching it; otherwise move it to the wooden desk",
+      "reference": {
+        "primary_predicate": "wait",
+        "subject": "agent",
+        "object": "copper bowl",
+        "obj_attrs": [
+          "heated"
+        ],
+        "instrument": "default_in_env",
+        "destination": "wooden desk",
+        "quantifier": "exists_1",
+        "quant_count": null,
+        "constraints": [
+          "if heated copper bowl is above 60 degrees",
+          "without touching it"
+        ],
+        "exclusions": [],
+        "has_conditional_branch": true,
+        "min_branches": 2,
+        "nested_predicates": [
+          "wait",
+          "move"
+        ],
+        "stage_kind": "conditional_branch"
+      }
+    },
+    {
+      "id": "S182",
+      "env_domain": "appworld",
+      "phenomena": [
+        "universal_quantifier",
+        "multi_complement",
+        "negative_condition"
+      ],
+      "text": "Export every paid Venmo invoice from 2023 to tax_2023.csv via the CSV writer excluding personal gifts",
+      "reference": {
+        "primary_predicate": "export",
+        "subject": "agent",
+        "object": "Venmo invoice",
+        "obj_attrs": [
+          "paid"
+        ],
+        "instrument": "CSV writer",
+        "destination": "tax_2023.csv",
+        "quantifier": "forall",
+        "quant_count": null,
+        "constraints": [
+          "from 2023",
+          "excluding personal gifts"
+        ],
+        "exclusions": [
+          "personal gifts"
+        ],
+        "has_conditional_branch": false,
+        "min_branches": 0,
+        "nested_predicates": [
+          "export"
+        ],
+        "stage_kind": "state_change"
+      }
+    },
+    {
+      "id": "S183",
+      "env_domain": "scienceworld",
+      "phenomena": [
+        "multi_event_nesting",
+        "multi_complement",
+        "temporal_dependency"
+      ],
+      "text": "Before activating the blast furnace, inspect the crucible with the magnifying glass and verify that no plastic remains inside",
+      "reference": {
+        "primary_predicate": "inspect",
+        "subject": "agent",
+        "object": "crucible",
+        "obj_attrs": [],
+        "instrument": "magnifying glass",
+        "destination": "default_in_env",
+        "quantifier": "exists_1",
+        "quant_count": null,
+        "constraints": [
+          "before activating blast furnace",
+          "no plastic remains inside"
+        ],
+        "exclusions": [],
+        "has_conditional_branch": false,
+        "min_branches": 0,
+        "nested_predicates": [
+          "inspect",
+          "verify"
+        ],
+        "stage_kind": "info_query"
+      }
+    },
+    {
+      "id": "S184",
+      "env_domain": "appworld",
+      "phenomena": [
+        "complex_svo",
+        "numeric_quantifier",
+        "multi_complement"
+      ],
+      "text": "The team lead approved exactly 3 travel reimbursements from June via Expensify before 17:00",
+      "reference": {
+        "primary_predicate": "approve",
+        "subject": "team lead",
+        "object": "travel reimbursements",
+        "obj_attrs": [],
+        "instrument": "Expensify",
+        "destination": "default_in_env",
+        "quantifier": "exists_k",
+        "quant_count": 3,
+        "constraints": [
+          "exactly 3",
+          "from June",
+          "before 17:00"
+        ],
+        "exclusions": [],
+        "has_conditional_branch": false,
+        "min_branches": 0,
+        "nested_predicates": [
+          "approve"
+        ],
+        "stage_kind": "state_change"
+      }
+    },
+    {
+      "id": "S185",
+      "env_domain": "scienceworld",
+      "phenomena": [
+        "state_vs_action_confusion",
+        "multi_attributive",
+        "numeric_quantifier"
+      ],
+      "text": "Move 2 frozen liquid nitrogen vials from the freezer into the insulated aluminum carrier using cryogenic tongs",
+      "reference": {
+        "primary_predicate": "move",
+        "subject": "agent",
+        "object": "liquid nitrogen vials",
+        "obj_attrs": [
+          "frozen"
+        ],
+        "instrument": "cryogenic tongs",
+        "destination": "insulated aluminum carrier",
+        "quantifier": "exists_k",
+        "quant_count": 2,
+        "constraints": [
+          "from freezer"
+        ],
+        "exclusions": [],
+        "has_conditional_branch": false,
+        "min_branches": 0,
+        "nested_predicates": [
+          "move"
+        ],
+        "stage_kind": "state_change"
+      }
+    },
+    {
+      "id": "S186",
+      "env_domain": "appworld",
+      "phenomena": [
+        "conditional_branch",
+        "universal_quantifier",
+        "negative_condition"
+      ],
+      "text": "Disable every weekend alarm except 'Airport Shuttle' unless the supervisor has an active trip on Sunday",
+      "reference": {
+        "primary_predicate": "disable",
+        "subject": "agent",
+        "object": "alarm",
+        "obj_attrs": [
+          "weekend"
+        ],
+        "instrument": "default_in_env",
+        "destination": "default_in_env",
+        "quantifier": "forall",
+        "quant_count": null,
+        "constraints": [
+          "except 'Airport Shuttle'",
+          "unless supervisor has an active trip on Sunday"
+        ],
+        "exclusions": [
+          "airport shuttle"
+        ],
+        "has_conditional_branch": true,
+        "min_branches": 2,
+        "nested_predicates": [
+          "disable"
+        ],
+        "stage_kind": "conditional_branch"
+      }
+    },
+    {
+      "id": "S187",
+      "env_domain": "general",
+      "phenomena": [
+        "multi_event_nesting",
+        "multi_param_interaction",
+        "negative_condition"
+      ],
+      "text": "Audit all candidate skills, reject any skill with unverified scope claims, and promote only 100-percent replay-verified skills",
+      "reference": {
+        "primary_predicate": "promote",
+        "subject": "agent",
+        "object": "skills",
+        "obj_attrs": [
+          "verified"
+        ],
+        "instrument": "default_in_env",
+        "destination": "default_in_env",
+        "quantifier": "forall",
+        "quant_count": null,
+        "constraints": [
+          "reject unverified scope claims",
+          "100-percent replay-verified"
+        ],
+        "exclusions": [],
+        "has_conditional_branch": false,
+        "min_branches": 0,
+        "nested_predicates": [
+          "audit",
+          "reject",
+          "promote"
+        ],
+        "stage_kind": "state_change"
+      }
+    },
+    {
+      "id": "S188",
+      "env_domain": "scienceworld",
+      "phenomena": [
+        "multi_adverbial",
+        "multi_complement",
+        "state_vs_action_confusion"
+      ],
+      "text": "Carefully measure the cooled metallic alloy in the foundry using the calibrated thermometer after turning off the burner",
+      "reference": {
+        "primary_predicate": "measure",
+        "subject": "agent",
+        "object": "metallic alloy",
+        "obj_attrs": [
+          "cooled"
+        ],
+        "instrument": "calibrated thermometer",
+        "destination": "foundry",
+        "quantifier": "exists_1",
+        "quant_count": null,
+        "constraints": [
+          "after turning off the burner"
+        ],
+        "exclusions": [],
+        "has_conditional_branch": false,
+        "min_branches": 0,
+        "nested_predicates": [
+          "measure"
+        ],
+        "stage_kind": "state_change"
+      }
+    },
+    {
+      "id": "S189",
+      "env_domain": "appworld",
+      "phenomena": [
+        "complex_svo",
+        "negative_condition",
+        "temporal_dependency"
+      ],
+      "text": "Neither Maya nor Leo replied to the urgent meeting invitation sent before noon",
+      "reference": {
+        "primary_predicate": "reply",
+        "subject": "Maya and Leo",
+        "object": "meeting invitation",
+        "obj_attrs": [
+          "urgent"
+        ],
+        "instrument": "default_in_env",
+        "destination": "default_in_env",
+        "quantifier": "exists_1",
+        "quant_count": null,
+        "constraints": [
+          "neither Maya nor Leo",
+          "before noon"
+        ],
+        "exclusions": [],
+        "has_conditional_branch": false,
+        "min_branches": 0,
+        "nested_predicates": [
+          "reply"
+        ],
+        "stage_kind": "state_change"
+      }
+    },
+    {
+      "id": "S190",
+      "env_domain": "scienceworld",
+      "phenomena": [
+        "universal_quantifier",
+        "conditional_branch",
+        "multi_param_interaction"
+      ],
+      "text": "Test every unknown powder in the workshop: if it dissolves in water, move it to the green box; otherwise move it to the orange box",
+      "reference": {
+        "primary_predicate": "move",
+        "subject": "agent",
+        "object": "powder",
+        "obj_attrs": [
+          "unknown"
+        ],
+        "instrument": "default_in_env",
+        "destination": "green box",
+        "quantifier": "forall",
+        "quant_count": null,
+        "constraints": [
+          "if it dissolves in water"
+        ],
+        "exclusions": [],
+        "has_conditional_branch": true,
+        "min_branches": 2,
+        "nested_predicates": [
+          "test",
+          "move"
+        ],
+        "stage_kind": "conditional_branch"
+      }
+    },
+    {
+      "id": "S191",
+      "env_domain": "appworld",
+      "phenomena": [
+        "numeric_quantifier",
+        "multi_adverbial",
+        "negative_condition"
+      ],
+      "text": "Delete at most 4 spam threads from Gmail without emptying the entire trash folder",
+      "reference": {
+        "primary_predicate": "delete",
+        "subject": "agent",
+        "object": "spam threads",
+        "obj_attrs": [],
+        "instrument": "default_in_env",
+        "destination": "default_in_env",
+        "quantifier": "exists_k",
+        "quant_count": 4,
+        "constraints": [
+          "at most 4",
+          "from Gmail",
+          "without emptying trash folder"
+        ],
+        "exclusions": [],
+        "has_conditional_branch": false,
+        "min_branches": 0,
+        "nested_predicates": [
+          "delete"
+        ],
+        "stage_kind": "state_change"
+      }
+    },
+    {
+      "id": "S192",
+      "env_domain": "general",
+      "phenomena": [
+        "complex_svo",
+        "state_vs_action_confusion"
+      ],
+      "text": "The deprecated legacy skills were quarantined by the migration controller",
+      "reference": {
+        "primary_predicate": "quarantine",
+        "subject": "migration controller",
+        "object": "skills",
+        "obj_attrs": [
+          "deprecated",
+          "legacy"
+        ],
+        "instrument": "default_in_env",
+        "destination": "default_in_env",
+        "quantifier": "exists_1",
+        "quant_count": null,
+        "constraints": [],
+        "exclusions": [],
+        "has_conditional_branch": false,
+        "min_branches": 0,
+        "nested_predicates": [
+          "quarantine"
+        ],
+        "stage_kind": "state_change"
+      }
+    },
+    {
+      "id": "S193",
+      "env_domain": "scienceworld",
+      "phenomena": [
+        "multi_event_nesting",
+        "numeric_quantifier",
+        "temporal_dependency"
+      ],
+      "text": "Open the locked cabinet, pick up 2 glass beakers, rinse both under the sink, and place them on the drying rack",
+      "reference": {
+        "primary_predicate": "move",
+        "subject": "agent",
+        "object": "glass beakers",
+        "obj_attrs": [],
+        "instrument": "default_in_env",
+        "destination": "drying rack",
+        "quantifier": "exists_k",
+        "quant_count": 2,
+        "constraints": [],
+        "exclusions": [],
+        "has_conditional_branch": false,
+        "min_branches": 0,
+        "nested_predicates": [
+          "open",
+          "pick_up",
+          "clean",
+          "move"
+        ],
+        "stage_kind": "state_change"
+      }
+    },
+    {
+      "id": "S194",
+      "env_domain": "appworld",
+      "phenomena": [
+        "multi_complement",
+        "universal_quantifier",
+        "negative_condition"
+      ],
+      "text": "Forward all unread vendor receipts from Gmail to accounting@company.local via the mail API except drafts",
+      "reference": {
+        "primary_predicate": "send",
+        "subject": "agent",
+        "object": "vendor receipts",
+        "obj_attrs": [
+          "unread"
+        ],
+        "instrument": "mail API",
+        "destination": "accounting@company.local",
+        "quantifier": "forall",
+        "quant_count": null,
+        "constraints": [
+          "from Gmail",
+          "except drafts"
+        ],
+        "exclusions": [
+          "drafts"
+        ],
+        "has_conditional_branch": false,
+        "min_branches": 0,
+        "nested_predicates": [
+          "send"
+        ],
+        "stage_kind": "state_change"
+      }
+    },
+    {
+      "id": "S195",
+      "env_domain": "scienceworld",
+      "phenomena": [
+        "state_vs_action_confusion",
+        "negative_condition"
+      ],
+      "text": "The unopened seed jar has not yet been moved to the greenhouse",
+      "reference": {
+        "primary_predicate": "assert_state",
+        "subject": "agent",
+        "object": "seed jar",
+        "obj_attrs": [
+          "unopened"
+        ],
+        "instrument": "default_in_env",
+        "destination": "greenhouse",
+        "quantifier": "exists_1",
+        "quant_count": null,
+        "constraints": [
+          "not yet been moved"
+        ],
+        "exclusions": [],
+        "has_conditional_branch": false,
+        "min_branches": 0,
+        "nested_predicates": [
+          "assert_state"
+        ],
+        "stage_kind": "info_query"
+      }
+    },
+    {
+      "id": "S196",
+      "env_domain": "appworld",
+      "phenomena": [
+        "conditional_branch",
+        "multi_param_interaction",
+        "numeric_quantifier"
+      ],
+      "text": "If more than 2 artists share the same name, filter by genre before following; otherwise follow directly",
+      "reference": {
+        "primary_predicate": "filter",
+        "subject": "agent",
+        "object": "artists",
+        "obj_attrs": [],
+        "instrument": "default_in_env",
+        "destination": "default_in_env",
+        "quantifier": "exists_k",
+        "quant_count": 2,
+        "constraints": [
+          "more than 2",
+          "share the same name",
+          "before following"
+        ],
+        "exclusions": [],
+        "has_conditional_branch": true,
+        "min_branches": 2,
+        "nested_predicates": [
+          "filter",
+          "follow"
+        ],
+        "stage_kind": "conditional_branch"
+      }
+    },
+    {
+      "id": "S197",
+      "env_domain": "general",
+      "phenomena": [
+        "multi_adverbial",
+        "universal_quantifier",
+        "multi_param_interaction"
+      ],
+      "text": "Continuously replay every affected historical task after each skill update without allowing any regression",
+      "reference": {
+        "primary_predicate": "replay",
+        "subject": "agent",
+        "object": "historical task",
+        "obj_attrs": [
+          "affected"
+        ],
+        "instrument": "default_in_env",
+        "destination": "default_in_env",
+        "quantifier": "forall",
+        "quant_count": null,
+        "constraints": [
+          "after each skill update",
+          "without allowing any regression"
+        ],
+        "exclusions": [],
+        "has_conditional_branch": false,
+        "min_branches": 0,
+        "nested_predicates": [
+          "replay"
+        ],
+        "stage_kind": "state_change"
+      }
+    },
+    {
+      "id": "S198",
+      "env_domain": "scienceworld",
+      "phenomena": [
+        "complex_svo",
+        "multi_complement",
+        "state_vs_action_confusion"
+      ],
+      "text": "The melted wax solidified inside the cold aluminum mold within 3 steps",
+      "reference": {
+        "primary_predicate": "solidify",
+        "subject": "melted wax",
+        "object": "melted wax",
+        "obj_attrs": [],
+        "instrument": "default_in_env",
+        "destination": "cold aluminum mold",
+        "quantifier": "exists_1",
+        "quant_count": null,
+        "constraints": [
+          "within 3 steps"
+        ],
+        "exclusions": [],
+        "has_conditional_branch": false,
+        "min_branches": 0,
+        "nested_predicates": [
+          "solidify"
+        ],
+        "stage_kind": "state_change"
+      }
+    },
+    {
+      "id": "S199",
+      "env_domain": "appworld",
+      "phenomena": [
+        "multi_event_nesting",
+        "numeric_quantifier",
+        "negative_condition"
+      ],
+      "text": "Query all Venmo requests from Robert, ignore any cancelled request, and refund exactly 1 active request over 50 dollars",
+      "reference": {
+        "primary_predicate": "refund",
+        "subject": "agent",
+        "object": "request",
+        "obj_attrs": [
+          "active"
+        ],
+        "instrument": "default_in_env",
+        "destination": "default_in_env",
+        "quantifier": "exists_1",
+        "quant_count": null,
+        "constraints": [
+          "from Robert",
+          "ignore any cancelled request",
+          "over 50 dollars"
+        ],
+        "exclusions": [
+          "cancelled request"
+        ],
+        "has_conditional_branch": false,
+        "min_branches": 0,
+        "nested_predicates": [
+          "query",
+          "refund"
+        ],
+        "stage_kind": "state_change"
+      }
+    },
+    {
+      "id": "S200",
+      "env_domain": "scienceworld",
+      "phenomena": [
+        "multi_event_nesting",
+        "universal_quantifier",
+        "conditional_branch",
+        "multi_complement",
+        "negative_condition"
+      ],
+      "text": "Locate all unknown substances in the foundry, measure each using the thermometer, and put every substance below 0 degrees into the blue box unless it is toxic",
+      "reference": {
+        "primary_predicate": "move",
+        "subject": "agent",
+        "object": "substance",
+        "obj_attrs": [
+          "unknown"
+        ],
+        "instrument": "thermometer",
+        "destination": "blue box",
+        "quantifier": "forall",
+        "quant_count": null,
+        "constraints": [
+          "below 0 degrees",
+          "unless it is toxic"
+        ],
+        "exclusions": [
+          "toxic"
+        ],
+        "has_conditional_branch": true,
+        "min_branches": 2,
+        "nested_predicates": [
+          "locate",
+          "measure",
+          "move"
+        ],
+        "stage_kind": "conditional_branch"
+      }
+    }
+  ]
+}

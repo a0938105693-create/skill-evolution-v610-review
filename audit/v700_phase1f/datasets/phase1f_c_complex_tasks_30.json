@@ -1,0 +1,3642 @@
+{
+  "version": "phase1f-c-v1-frozen",
+  "count": 30,
+  "stats": {
+    "total_required_events": 144,
+    "total_critical_events": 143,
+    "total_dependencies": 119,
+    "total_parallel_groups": 21,
+    "total_conditional_branches": 15
+  },
+  "tasks": [
+    {
+      "task_id": "CT01",
+      "env_domain": "scienceworld",
+      "instruction": "Grow a banana fruit by collecting two banana seeds, filling two flower pots with soil, planting the seeds, watering both pots, opening the bee hive for pollination, waiting for fruit growth, and focusing on the grown banana.",
+      "required_events": [
+        {
+          "event_id": "E1",
+          "predicate": "pick_up",
+          "object": "banana seeds",
+          "tool": "default_in_env",
+          "destination": "default_in_env",
+          "critical": true,
+          "inputs": [
+            "seed jar"
+          ],
+          "outputs": [
+            "seeds_in_inv"
+          ],
+          "precondition": "seeds in seed jar",
+          "postcondition": "holding 2 banana seeds",
+          "intermediate_state": "S_mid_1: seeds held"
+        },
+        {
+          "event_id": "E2",
+          "predicate": "move",
+          "object": "soil",
+          "tool": "default_in_env",
+          "destination": "flower pots",
+          "critical": true,
+          "inputs": [
+            "soil source"
+          ],
+          "outputs": [
+            "pots_with_soil"
+          ],
+          "precondition": "pots empty",
+          "postcondition": "2 flower pots contain soil",
+          "intermediate_state": "S_mid_2: soil ready"
+        },
+        {
+          "event_id": "E3",
+          "predicate": "plant",
+          "object": "banana seeds",
+          "tool": "default_in_env",
+          "destination": "flower pots",
+          "critical": true,
+          "inputs": [
+            "seeds_in_inv",
+            "pots_with_soil"
+          ],
+          "outputs": [
+            "planted_pots"
+          ],
+          "precondition": "holding seeds & soil ready",
+          "postcondition": "seeds planted in 2 pots",
+          "intermediate_state": "S_mid_3: seeds planted"
+        },
+        {
+          "event_id": "E4",
+          "predicate": "water",
+          "object": "flower pots",
+          "tool": "default_in_env",
+          "destination": "default_in_env",
+          "critical": true,
+          "inputs": [
+            "planted_pots",
+            "water"
+          ],
+          "outputs": [
+            "watered_pots"
+          ],
+          "precondition": "seeds planted",
+          "postcondition": "soil moist in both pots",
+          "intermediate_state": "S_mid_4: pots watered"
+        },
+        {
+          "event_id": "E5",
+          "predicate": "open",
+          "object": "bee hive",
+          "tool": "default_in_env",
+          "destination": "default_in_env",
+          "critical": true,
+          "inputs": [
+            "closed_hive"
+          ],
+          "outputs": [
+            "bees_released"
+          ],
+          "precondition": "hive door closed",
+          "postcondition": "hive door open for pollination",
+          "intermediate_state": "S_mid_5: pollination enabled"
+        },
+        {
+          "event_id": "E6",
+          "predicate": "wait",
+          "object": "growth_cycle",
+          "tool": "default_in_env",
+          "destination": "default_in_env",
+          "critical": true,
+          "inputs": [
+            "watered_pots",
+            "bees_released"
+          ],
+          "outputs": [
+            "grown_banana"
+          ],
+          "precondition": "pollinated plants growing",
+          "postcondition": "ripe banana visible",
+          "intermediate_state": "S_mid_6: banana grown"
+        },
+        {
+          "event_id": "E7",
+          "predicate": "focus_on",
+          "object": "banana",
+          "tool": "default_in_env",
+          "destination": "default_in_env",
+          "critical": true,
+          "inputs": [
+            "grown_banana"
+          ],
+          "outputs": [
+            "task_done"
+          ],
+          "precondition": "ripe banana present",
+          "postcondition": "agent focused on grown banana",
+          "intermediate_state": "S_mid_7: final focus"
+        }
+      ],
+      "dependencies": [
+        [
+          "E1",
+          "E3"
+        ],
+        [
+          "E2",
+          "E3"
+        ],
+        [
+          "E3",
+          "E4"
+        ],
+        [
+          "E4",
+          "E6"
+        ],
+        [
+          "E5",
+          "E6"
+        ],
+        [
+          "E6",
+          "E7"
+        ]
+      ],
+      "parallel_groups": [
+        [
+          "E1",
+          "E2"
+        ],
+        [
+          "E4",
+          "E5"
+        ]
+      ],
+      "conditional_branches": [],
+      "final_acceptance_criteria": [
+        "2 plants grown and cross-pollinated",
+        "focused on grown banana"
+      ]
+    },
+    {
+      "task_id": "CT02",
+      "env_domain": "scienceworld",
+      "instruction": "Locate unknown substance M in the workshop, build a closed circuit with a battery, polarized wires, and a blue light bulb, connect substance M across the gap, inspect whether the bulb lights up, and move substance M to the blue box if conductive or to the orange box otherwise.",
+      "required_events": [
+        {
+          "event_id": "E1",
+          "predicate": "locate",
+          "object": "substance M",
+          "tool": "default_in_env",
+          "destination": "workshop",
+          "critical": true,
+          "inputs": [
+            "workshop"
+          ],
+          "outputs": [
+            "substance_loc"
+          ],
+          "precondition": "agent in start room",
+          "postcondition": "substance M located & focused",
+          "intermediate_state": "S_mid_1: substance M located"
+        },
+        {
+          "event_id": "E2",
+          "predicate": "connect",
+          "object": "circuit",
+          "tool": "wires",
+          "destination": "default_in_env",
+          "critical": true,
+          "inputs": [
+            "battery",
+            "wires",
+            "blue light bulb",
+            "substance_loc"
+          ],
+          "outputs": [
+            "wired_circuit"
+          ],
+          "precondition": "components disconnected",
+          "postcondition": "substance M wired in series with terminals",
+          "intermediate_state": "S_mid_2: circuit wired"
+        },
+        {
+          "event_id": "E3",
+          "predicate": "inspect",
+          "object": "blue light bulb",
+          "tool": "default_in_env",
+          "destination": "default_in_env",
+          "critical": true,
+          "inputs": [
+            "wired_circuit"
+          ],
+          "outputs": [
+            "conductivity_result"
+          ],
+          "precondition": "circuit wired",
+          "postcondition": "bulb lit/unlit observed",
+          "intermediate_state": "S_mid_3: conductivity determined"
+        },
+        {
+          "event_id": "E4",
+          "predicate": "move",
+          "object": "substance M",
+          "tool": "default_in_env",
+          "destination": "blue box or orange box",
+          "critical": true,
+          "inputs": [
+            "conductivity_result"
+          ],
+          "outputs": [
+            "placed_substance"
+          ],
+          "precondition": "conductivity known",
+          "postcondition": "substance M placed in matching box",
+          "intermediate_state": "S_mid_4: conditionally placed"
+        }
+      ],
+      "dependencies": [
+        [
+          "E1",
+          "E2"
+        ],
+        [
+          "E2",
+          "E3"
+        ],
+        [
+          "E3",
+          "E4"
+        ]
+      ],
+      "parallel_groups": [],
+      "conditional_branches": [
+        {
+          "condition": "bulb lights up (conductive)",
+          "true_event": "move substance M to blue box",
+          "false_event": "move substance M to orange box"
+        }
+      ],
+      "final_acceptance_criteria": [
+        "substance M tested in valid circuit",
+        "moved to correct conductivity box"
+      ]
+    },
+    {
+      "task_id": "CT03",
+      "env_domain": "scienceworld",
+      "instruction": "Locate the thermometer, locate liquid mercury, measure the temperature of mercury using the thermometer, and if the reading is below 50 degrees move mercury to the blue box otherwise move it to the green box.",
+      "required_events": [
+        {
+          "event_id": "E1",
+          "predicate": "pick_up",
+          "object": "thermometer",
+          "tool": "default_in_env",
+          "destination": "default_in_env",
+          "critical": true,
+          "inputs": [
+            "env"
+          ],
+          "outputs": [
+            "thermometer_held"
+          ],
+          "precondition": "thermometer in env",
+          "postcondition": "thermometer in inventory",
+          "intermediate_state": "S_mid_1: thermometer ready"
+        },
+        {
+          "event_id": "E2",
+          "predicate": "locate",
+          "object": "mercury",
+          "tool": "default_in_env",
+          "destination": "default_in_env",
+          "critical": true,
+          "inputs": [
+            "env"
+          ],
+          "outputs": [
+            "mercury_loc"
+          ],
+          "precondition": "mercury in env",
+          "postcondition": "mercury located",
+          "intermediate_state": "S_mid_2: mercury located"
+        },
+        {
+          "event_id": "E3",
+          "predicate": "measure",
+          "object": "mercury",
+          "tool": "thermometer",
+          "destination": "default_in_env",
+          "critical": true,
+          "inputs": [
+            "thermometer_held",
+            "mercury_loc"
+          ],
+          "outputs": [
+            "temp_reading"
+          ],
+          "precondition": "thermometer held & mercury present",
+          "postcondition": "numeric temperature observed",
+          "intermediate_state": "S_mid_3: temp measured"
+        },
+        {
+          "event_id": "E4",
+          "predicate": "move",
+          "object": "mercury",
+          "tool": "default_in_env",
+          "destination": "blue box or green box",
+          "critical": true,
+          "inputs": [
+            "temp_reading"
+          ],
+          "outputs": [
+            "mercury_placed"
+          ],
+          "precondition": "temperature known",
+          "postcondition": "mercury placed in threshold box",
+          "intermediate_state": "S_mid_4: placed by threshold"
+        }
+      ],
+      "dependencies": [
+        [
+          "E1",
+          "E3"
+        ],
+        [
+          "E2",
+          "E3"
+        ],
+        [
+          "E3",
+          "E4"
+        ]
+      ],
+      "parallel_groups": [
+        [
+          "E1",
+          "E2"
+        ]
+      ],
+      "conditional_branches": [
+        {
+          "condition": "temperature < 50C",
+          "true_event": "move mercury to blue box",
+          "false_event": "move mercury to green box"
+        }
+      ],
+      "final_acceptance_criteria": [
+        "mercury measured with thermometer",
+        "placed in correct temperature box"
+      ]
+    },
+    {
+      "task_id": "CT04",
+      "env_domain": "scienceworld",
+      "instruction": "Boil water in a metal pot by picking up the metal pot, filling it with water at the sink, placing it on the stove, activating the stove, measuring the water temperature until it reaches 100 degrees, and focusing on the steam.",
+      "required_events": [
+        {
+          "event_id": "E1",
+          "predicate": "pick_up",
+          "object": "metal pot",
+          "tool": "default_in_env",
+          "destination": "default_in_env",
+          "critical": true,
+          "inputs": [
+            "kitchen"
+          ],
+          "outputs": [
+            "pot_held"
+          ],
+          "precondition": "pot on shelf",
+          "postcondition": "holding metal pot",
+          "intermediate_state": "S_mid_1: pot held"
+        },
+        {
+          "event_id": "E2",
+          "predicate": "pour",
+          "object": "water",
+          "tool": "default_in_env",
+          "destination": "metal pot",
+          "critical": true,
+          "inputs": [
+            "pot_held",
+            "sink"
+          ],
+          "outputs": [
+            "pot_with_water"
+          ],
+          "precondition": "pot held at sink",
+          "postcondition": "water inside metal pot",
+          "intermediate_state": "S_mid_2: water filled"
+        },
+        {
+          "event_id": "E3",
+          "predicate": "move",
+          "object": "metal pot",
+          "tool": "default_in_env",
+          "destination": "stove",
+          "critical": true,
+          "inputs": [
+            "pot_with_water"
+          ],
+          "outputs": [
+            "pot_on_stove"
+          ],
+          "precondition": "pot filled",
+          "postcondition": "pot placed on stove",
+          "intermediate_state": "S_mid_3: pot on stove"
+        },
+        {
+          "event_id": "E4",
+          "predicate": "activate",
+          "object": "stove",
+          "tool": "default_in_env",
+          "destination": "default_in_env",
+          "critical": true,
+          "inputs": [
+            "pot_on_stove"
+          ],
+          "outputs": [
+            "heating_active"
+          ],
+          "precondition": "stove off",
+          "postcondition": "stove activated",
+          "intermediate_state": "S_mid_4: stove active"
+        },
+        {
+          "event_id": "E5",
+          "predicate": "measure",
+          "object": "water",
+          "tool": "thermometer",
+          "destination": "default_in_env",
+          "critical": true,
+          "inputs": [
+            "heating_active",
+            "thermometer"
+          ],
+          "outputs": [
+            "boiling_observed"
+          ],
+          "precondition": "water heating",
+          "postcondition": "temperature >= 100C & steam formed",
+          "intermediate_state": "S_mid_5: boiling reached"
+        },
+        {
+          "event_id": "E6",
+          "predicate": "focus_on",
+          "object": "steam",
+          "tool": "default_in_env",
+          "destination": "default_in_env",
+          "critical": true,
+          "inputs": [
+            "boiling_observed"
+          ],
+          "outputs": [
+            "task_done"
+          ],
+          "precondition": "steam visible",
+          "postcondition": "focused on steam",
+          "intermediate_state": "S_mid_6: final focus"
+        }
+      ],
+      "dependencies": [
+        [
+          "E1",
+          "E2"
+        ],
+        [
+          "E2",
+          "E3"
+        ],
+        [
+          "E3",
+          "E4"
+        ],
+        [
+          "E4",
+          "E5"
+        ],
+        [
+          "E5",
+          "E6"
+        ]
+      ],
+      "parallel_groups": [],
+      "conditional_branches": [],
+      "final_acceptance_criteria": [
+        "water boiled to steam",
+        "focused on steam"
+      ]
+    },
+    {
+      "task_id": "CT05",
+      "env_domain": "scienceworld",
+      "instruction": "Create green paint by finding blue paint and yellow paint in the art studio, pouring both paints into an empty jug, mixing the jug, verifying the resulting color is green, and focusing on the green paint.",
+      "required_events": [
+        {
+          "event_id": "E1",
+          "predicate": "pick_up",
+          "object": "blue paint",
+          "tool": "default_in_env",
+          "destination": "default_in_env",
+          "critical": true,
+          "inputs": [
+            "art studio"
+          ],
+          "outputs": [
+            "blue_held"
+          ],
+          "precondition": "blue paint in studio",
+          "postcondition": "holding blue paint",
+          "intermediate_state": "S_mid_1: blue paint held"
+        },
+        {
+          "event_id": "E2",
+          "predicate": "pick_up",
+          "object": "yellow paint",
+          "tool": "default_in_env",
+          "destination": "default_in_env",
+          "critical": true,
+          "inputs": [
+            "art studio"
+          ],
+          "outputs": [
+            "yellow_held"
+          ],
+          "precondition": "yellow paint in studio",
+          "postcondition": "holding yellow paint",
+          "intermediate_state": "S_mid_2: yellow paint held"
+        },
+        {
+          "event_id": "E3",
+          "predicate": "pour",
+          "object": "blue and yellow paint",
+          "tool": "default_in_env",
+          "destination": "empty jug",
+          "critical": true,
+          "inputs": [
+            "blue_held",
+            "yellow_held",
+            "empty jug"
+          ],
+          "outputs": [
+            "unmixed_jug"
+          ],
+          "precondition": "both paints held",
+          "postcondition": "both paints inside jug",
+          "intermediate_state": "S_mid_3: paints poured"
+        },
+        {
+          "event_id": "E4",
+          "predicate": "mix",
+          "object": "jug",
+          "tool": "default_in_env",
+          "destination": "default_in_env",
+          "critical": true,
+          "inputs": [
+            "unmixed_jug"
+          ],
+          "outputs": [
+            "green_paint"
+          ],
+          "precondition": "both paints in jug",
+          "postcondition": "jug mixed into green paint",
+          "intermediate_state": "S_mid_4: mixed"
+        },
+        {
+          "event_id": "E5",
+          "predicate": "focus_on",
+          "object": "green paint",
+          "tool": "default_in_env",
+          "destination": "default_in_env",
+          "critical": true,
+          "inputs": [
+            "green_paint"
+          ],
+          "outputs": [
+            "task_done"
+          ],
+          "precondition": "green paint verified",
+          "postcondition": "focused on green paint",
+          "intermediate_state": "S_mid_5: focused"
+        }
+      ],
+      "dependencies": [
+        [
+          "E1",
+          "E3"
+        ],
+        [
+          "E2",
+          "E3"
+        ],
+        [
+          "E3",
+          "E4"
+        ],
+        [
+          "E4",
+          "E5"
+        ]
+      ],
+      "parallel_groups": [
+        [
+          "E1",
+          "E2"
+        ]
+      ],
+      "conditional_branches": [],
+      "final_acceptance_criteria": [
+        "blue and yellow mixed",
+        "focused on green paint"
+      ]
+    },
+    {
+      "task_id": "CT06",
+      "env_domain": "scienceworld",
+      "instruction": "Teleport outside, inspect every living animal, determine which animal has the longest lifespan and which has the shortest lifespan, focus on the longest-lived animal first, and then focus on the shortest-lived animal.",
+      "required_events": [
+        {
+          "event_id": "E1",
+          "predicate": "teleport",
+          "object": "outside",
+          "tool": "default_in_env",
+          "destination": "outside",
+          "critical": true,
+          "inputs": [
+            "start_room"
+          ],
+          "outputs": [
+            "at_outside"
+          ],
+          "precondition": "in start room",
+          "postcondition": "agent outside",
+          "intermediate_state": "S_mid_1: outside"
+        },
+        {
+          "event_id": "E2",
+          "predicate": "examine",
+          "object": "animals",
+          "tool": "default_in_env",
+          "destination": "default_in_env",
+          "critical": true,
+          "inputs": [
+            "at_outside"
+          ],
+          "outputs": [
+            "animal_list"
+          ],
+          "precondition": "outside",
+          "postcondition": "all animals observed",
+          "intermediate_state": "S_mid_2: animals surveyed"
+        },
+        {
+          "event_id": "E3",
+          "predicate": "calculate",
+          "object": "lifespans",
+          "tool": "default_in_env",
+          "destination": "default_in_env",
+          "critical": true,
+          "inputs": [
+            "animal_list"
+          ],
+          "outputs": [
+            "extremal_pair"
+          ],
+          "precondition": "animal list known",
+          "postcondition": "longest & shortest identified",
+          "intermediate_state": "S_mid_3: extrema computed"
+        },
+        {
+          "event_id": "E4",
+          "predicate": "focus_on",
+          "object": "longest-lived animal",
+          "tool": "default_in_env",
+          "destination": "default_in_env",
+          "critical": true,
+          "inputs": [
+            "extremal_pair"
+          ],
+          "outputs": [
+            "first_focused"
+          ],
+          "precondition": "extrema computed",
+          "postcondition": "focused on longest-lived",
+          "intermediate_state": "S_mid_4: first focus"
+        },
+        {
+          "event_id": "E5",
+          "predicate": "focus_on",
+          "object": "shortest-lived animal",
+          "tool": "default_in_env",
+          "destination": "default_in_env",
+          "critical": true,
+          "inputs": [
+            "first_focused",
+            "extremal_pair"
+          ],
+          "outputs": [
+            "task_done"
+          ],
+          "precondition": "first focused",
+          "postcondition": "focused on shortest-lived",
+          "intermediate_state": "S_mid_5: second focus"
+        }
+      ],
+      "dependencies": [
+        [
+          "E1",
+          "E2"
+        ],
+        [
+          "E2",
+          "E3"
+        ],
+        [
+          "E3",
+          "E4"
+        ],
+        [
+          "E4",
+          "E5"
+        ]
+      ],
+      "parallel_groups": [],
+      "conditional_branches": [],
+      "final_acceptance_criteria": [
+        "longest-lived focused first",
+        "shortest-lived focused second"
+      ]
+    },
+    {
+      "task_id": "CT07",
+      "env_domain": "scienceworld",
+      "instruction": "Find all metallic containers that have been heated but not yet cooled, check whether the designated zone is occupied, and if unoccupied place exactly two of them into the designated zone otherwise clear the zone first.",
+      "required_events": [
+        {
+          "event_id": "E1",
+          "predicate": "locate",
+          "object": "metallic containers",
+          "tool": "default_in_env",
+          "destination": "default_in_env",
+          "critical": true,
+          "inputs": [
+            "env"
+          ],
+          "outputs": [
+            "candidate_containers"
+          ],
+          "precondition": "in env",
+          "postcondition": "all metallic containers found",
+          "intermediate_state": "S_mid_1: containers found"
+        },
+        {
+          "event_id": "E2",
+          "predicate": "filter",
+          "object": "heated uncooled containers",
+          "tool": "default_in_env",
+          "destination": "default_in_env",
+          "critical": true,
+          "inputs": [
+            "candidate_containers"
+          ],
+          "outputs": [
+            "filtered_containers"
+          ],
+          "precondition": "containers found",
+          "postcondition": "filtered to heated & not cooled",
+          "intermediate_state": "S_mid_2: filtered"
+        },
+        {
+          "event_id": "E3",
+          "predicate": "inspect",
+          "object": "designated zone",
+          "tool": "default_in_env",
+          "destination": "default_in_env",
+          "critical": true,
+          "inputs": [
+            "env"
+          ],
+          "outputs": [
+            "zone_status"
+          ],
+          "precondition": "zone exists",
+          "postcondition": "occupancy checked",
+          "intermediate_state": "S_mid_3: occupancy known"
+        },
+        {
+          "event_id": "E4",
+          "predicate": "remove",
+          "object": "blocking items",
+          "tool": "default_in_env",
+          "destination": "default_in_env",
+          "critical": false,
+          "inputs": [
+            "zone_status"
+          ],
+          "outputs": [
+            "zone_clear"
+          ],
+          "precondition": "zone occupied",
+          "postcondition": "zone cleared",
+          "intermediate_state": "S_mid_4: zone cleared"
+        },
+        {
+          "event_id": "E5",
+          "predicate": "move",
+          "object": "2 metallic containers",
+          "tool": "default_in_env",
+          "destination": "designated zone",
+          "critical": true,
+          "inputs": [
+            "filtered_containers",
+            "zone_status"
+          ],
+          "outputs": [
+            "placed_two"
+          ],
+          "precondition": "zone unoccupied & >=2 containers",
+          "postcondition": "exactly 2 placed in zone",
+          "intermediate_state": "S_mid_5: 2 placed"
+        }
+      ],
+      "dependencies": [
+        [
+          "E1",
+          "E2"
+        ],
+        [
+          "E3",
+          "E4"
+        ],
+        [
+          "E2",
+          "E5"
+        ],
+        [
+          "E3",
+          "E5"
+        ]
+      ],
+      "parallel_groups": [
+        [
+          "E1",
+          "E3"
+        ]
+      ],
+      "conditional_branches": [
+        {
+          "condition": "designated zone is occupied",
+          "true_event": "clear blocking items then move 2 containers",
+          "false_event": "directly move 2 containers"
+        }
+      ],
+      "final_acceptance_criteria": [
+        "exactly 2 heated uncooled metallic containers placed",
+        "zone occupancy respected"
+      ]
+    },
+    {
+      "task_id": "CT08",
+      "env_domain": "scienceworld",
+      "instruction": "Melt an ice cube by retrieving ice from the freezer, putting it in a metal pot on the stove, activating the stove, waiting until liquid water is observed, and deactivating the stove.",
+      "required_events": [
+        {
+          "event_id": "E1",
+          "predicate": "pick_up",
+          "object": "ice cube",
+          "tool": "default_in_env",
+          "destination": "default_in_env",
+          "critical": true,
+          "inputs": [
+            "freezer"
+          ],
+          "outputs": [
+            "ice_held"
+          ],
+          "precondition": "ice in freezer",
+          "postcondition": "holding ice cube",
+          "intermediate_state": "S_mid_1: ice held"
+        },
+        {
+          "event_id": "E2",
+          "predicate": "move",
+          "object": "ice cube",
+          "tool": "default_in_env",
+          "destination": "metal pot",
+          "critical": true,
+          "inputs": [
+            "ice_held",
+            "metal pot"
+          ],
+          "outputs": [
+            "ice_in_pot"
+          ],
+          "precondition": "holding ice",
+          "postcondition": "ice inside metal pot on stove",
+          "intermediate_state": "S_mid_2: ice on stove"
+        },
+        {
+          "event_id": "E3",
+          "predicate": "activate",
+          "object": "stove",
+          "tool": "default_in_env",
+          "destination": "default_in_env",
+          "critical": true,
+          "inputs": [
+            "ice_in_pot"
+          ],
+          "outputs": [
+            "stove_on"
+          ],
+          "precondition": "stove off",
+          "postcondition": "stove heating",
+          "intermediate_state": "S_mid_3: heating"
+        },
+        {
+          "event_id": "E4",
+          "predicate": "wait",
+          "object": "melting",
+          "tool": "default_in_env",
+          "destination": "default_in_env",
+          "critical": true,
+          "inputs": [
+            "stove_on"
+          ],
+          "outputs": [
+            "liquid_water"
+          ],
+          "precondition": "ice heating",
+          "postcondition": "liquid water observed",
+          "intermediate_state": "S_mid_4: melted"
+        },
+        {
+          "event_id": "E5",
+          "predicate": "deactivate",
+          "object": "stove",
+          "tool": "default_in_env",
+          "destination": "default_in_env",
+          "critical": true,
+          "inputs": [
+            "liquid_water"
+          ],
+          "outputs": [
+            "task_done"
+          ],
+          "precondition": "water melted",
+          "postcondition": "stove safely off",
+          "intermediate_state": "S_mid_5: stove off"
+        }
+      ],
+      "dependencies": [
+        [
+          "E1",
+          "E2"
+        ],
+        [
+          "E2",
+          "E3"
+        ],
+        [
+          "E3",
+          "E4"
+        ],
+        [
+          "E4",
+          "E5"
+        ]
+      ],
+      "parallel_groups": [],
+      "conditional_branches": [],
+      "final_acceptance_criteria": [
+        "ice melted to water",
+        "stove deactivated"
+      ]
+    },
+    {
+      "task_id": "CT09",
+      "env_domain": "scienceworld",
+      "instruction": "Find an animal in the house, verify it is a living animal rather than a plant or toy, focus on it, pick it up, and move it into the red box.",
+      "required_events": [
+        {
+          "event_id": "E1",
+          "predicate": "locate",
+          "object": "animal",
+          "tool": "default_in_env",
+          "destination": "default_in_env",
+          "critical": true,
+          "inputs": [
+            "house"
+          ],
+          "outputs": [
+            "animal_found"
+          ],
+          "precondition": "in start room",
+          "postcondition": "animal visible in room",
+          "intermediate_state": "S_mid_1: animal found"
+        },
+        {
+          "event_id": "E2",
+          "predicate": "verify",
+          "object": "living animal",
+          "tool": "default_in_env",
+          "destination": "default_in_env",
+          "critical": true,
+          "inputs": [
+            "animal_found"
+          ],
+          "outputs": [
+            "verified_animal"
+          ],
+          "precondition": "candidate found",
+          "postcondition": "confirmed living animal",
+          "intermediate_state": "S_mid_2: verified"
+        },
+        {
+          "event_id": "E3",
+          "predicate": "focus_on",
+          "object": "animal",
+          "tool": "default_in_env",
+          "destination": "default_in_env",
+          "critical": true,
+          "inputs": [
+            "verified_animal"
+          ],
+          "outputs": [
+            "animal_focused"
+          ],
+          "precondition": "animal verified",
+          "postcondition": "focused on animal",
+          "intermediate_state": "S_mid_3: focused"
+        },
+        {
+          "event_id": "E4",
+          "predicate": "pick_up",
+          "object": "animal",
+          "tool": "default_in_env",
+          "destination": "default_in_env",
+          "critical": true,
+          "inputs": [
+            "animal_focused"
+          ],
+          "outputs": [
+            "animal_held"
+          ],
+          "precondition": "focused",
+          "postcondition": "animal in inventory",
+          "intermediate_state": "S_mid_4: held"
+        },
+        {
+          "event_id": "E5",
+          "predicate": "move",
+          "object": "animal",
+          "tool": "default_in_env",
+          "destination": "red box",
+          "critical": true,
+          "inputs": [
+            "animal_held",
+            "red box"
+          ],
+          "outputs": [
+            "task_done"
+          ],
+          "precondition": "animal held",
+          "postcondition": "animal inside red box",
+          "intermediate_state": "S_mid_5: moved to red box"
+        }
+      ],
+      "dependencies": [
+        [
+          "E1",
+          "E2"
+        ],
+        [
+          "E2",
+          "E3"
+        ],
+        [
+          "E3",
+          "E4"
+        ],
+        [
+          "E4",
+          "E5"
+        ]
+      ],
+      "parallel_groups": [],
+      "conditional_branches": [],
+      "final_acceptance_criteria": [
+        "living animal verified and focused",
+        "animal inside red box"
+      ]
+    },
+    {
+      "task_id": "CT10",
+      "env_domain": "scienceworld",
+      "instruction": "Test the pH of unknown liquid X by picking up litmus paper, dipping it into liquid X, observing the color change, and placing liquid X into the acid box if red or the base box if blue.",
+      "required_events": [
+        {
+          "event_id": "E1",
+          "predicate": "pick_up",
+          "object": "litmus paper",
+          "tool": "default_in_env",
+          "destination": "default_in_env",
+          "critical": true,
+          "inputs": [
+            "lab"
+          ],
+          "outputs": [
+            "paper_held"
+          ],
+          "precondition": "litmus paper available",
+          "postcondition": "holding litmus paper",
+          "intermediate_state": "S_mid_1: paper held"
+        },
+        {
+          "event_id": "E2",
+          "predicate": "use",
+          "object": "unknown liquid X",
+          "tool": "litmus paper",
+          "destination": "default_in_env",
+          "critical": true,
+          "inputs": [
+            "paper_held",
+            "liquid X"
+          ],
+          "outputs": [
+            "color_obs"
+          ],
+          "precondition": "paper held & liquid X present",
+          "postcondition": "red or blue color observed",
+          "intermediate_state": "S_mid_2: color observed"
+        },
+        {
+          "event_id": "E3",
+          "predicate": "move",
+          "object": "unknown liquid X",
+          "tool": "default_in_env",
+          "destination": "acid box or base box",
+          "critical": true,
+          "inputs": [
+            "color_obs"
+          ],
+          "outputs": [
+            "task_done"
+          ],
+          "precondition": "pH class known",
+          "postcondition": "liquid X placed in acid or base box",
+          "intermediate_state": "S_mid_3: classified"
+        }
+      ],
+      "dependencies": [
+        [
+          "E1",
+          "E2"
+        ],
+        [
+          "E2",
+          "E3"
+        ]
+      ],
+      "parallel_groups": [],
+      "conditional_branches": [
+        {
+          "condition": "litmus turns red",
+          "true_event": "move liquid X to acid box",
+          "false_event": "move liquid X to base box"
+        }
+      ],
+      "final_acceptance_criteria": [
+        "pH measured with litmus paper",
+        "moved to matching pH box"
+      ]
+    },
+    {
+      "task_id": "CT11",
+      "env_domain": "appworld",
+      "instruction": "Authenticate to the phone app, fetch all pages of alarms, shift the 'Go to sleep' alarm 20 minutes later, disable every other enabled alarm without deleting any alarm, verify final alarm states across all pages, and complete the task.",
+      "required_events": [
+        {
+          "event_id": "E1",
+          "predicate": "login",
+          "object": "phone app",
+          "tool": "default_in_env",
+          "destination": "default_in_env",
+          "critical": true,
+          "inputs": [
+            "credentials"
+          ],
+          "outputs": [
+            "phone_token"
+          ],
+          "precondition": "unauthenticated",
+          "postcondition": "valid phone access_token",
+          "intermediate_state": "S_mid_1: logged in"
+        },
+        {
+          "event_id": "E2",
+          "predicate": "list",
+          "object": "alarms",
+          "tool": "default_in_env",
+          "destination": "default_in_env",
+          "critical": true,
+          "inputs": [
+            "phone_token"
+          ],
+          "outputs": [
+            "all_alarms"
+          ],
+          "precondition": "logged in",
+          "postcondition": "all pages of alarms collected",
+          "intermediate_state": "S_mid_2: full alarm list"
+        },
+        {
+          "event_id": "E3",
+          "predicate": "shift",
+          "object": "Go to sleep alarm",
+          "tool": "default_in_env",
+          "destination": "default_in_env",
+          "critical": true,
+          "inputs": [
+            "phone_token",
+            "all_alarms"
+          ],
+          "outputs": [
+            "alarm_shifted"
+          ],
+          "precondition": "original time known",
+          "postcondition": "Go to sleep alarm shifted +20m",
+          "intermediate_state": "S_mid_3: sleep alarm updated"
+        },
+        {
+          "event_id": "E4",
+          "predicate": "disable",
+          "object": "other alarms",
+          "tool": "default_in_env",
+          "destination": "default_in_env",
+          "critical": true,
+          "inputs": [
+            "phone_token",
+            "all_alarms"
+          ],
+          "outputs": [
+            "others_disabled"
+          ],
+          "precondition": "all alarms known",
+          "postcondition": "all non-sleep alarms disabled",
+          "intermediate_state": "S_mid_4: others disabled"
+        },
+        {
+          "event_id": "E5",
+          "predicate": "verify",
+          "object": "alarms",
+          "tool": "default_in_env",
+          "destination": "default_in_env",
+          "critical": true,
+          "inputs": [
+            "phone_token",
+            "alarm_shifted",
+            "others_disabled"
+          ],
+          "outputs": [
+            "verified_alarms"
+          ],
+          "precondition": "updates applied",
+          "postcondition": "all pages re-verified",
+          "intermediate_state": "S_mid_5: verified"
+        },
+        {
+          "event_id": "E6",
+          "predicate": "complete",
+          "object": "task",
+          "tool": "default_in_env",
+          "destination": "default_in_env",
+          "critical": true,
+          "inputs": [
+            "verified_alarms"
+          ],
+          "outputs": [
+            "task_done"
+          ],
+          "precondition": "all changes verified",
+          "postcondition": "complete_task() called without answer",
+          "intermediate_state": "S_mid_6: submitted"
+        }
+      ],
+      "dependencies": [
+        [
+          "E1",
+          "E2"
+        ],
+        [
+          "E2",
+          "E3"
+        ],
+        [
+          "E2",
+          "E4"
+        ],
+        [
+          "E3",
+          "E5"
+        ],
+        [
+          "E4",
+          "E5"
+        ],
+        [
+          "E5",
+          "E6"
+        ]
+      ],
+      "parallel_groups": [
+        [
+          "E3",
+          "E4"
+        ]
+      ],
+      "conditional_branches": [],
+      "final_acceptance_criteria": [
+        "Go to sleep alarm moved +20m",
+        "all other alarms disabled not deleted",
+        "complete_task() invoked cleanly"
+      ]
+    },
+    {
+      "task_id": "CT12",
+      "env_domain": "appworld",
+      "instruction": "Find Robert's email in phone contacts, log into Venmo, retrieve all paginated sent payment requests to Robert, identify the most recent request amount, send a Venmo refund transaction to Robert for that exact amount, and complete the task.",
+      "required_events": [
+        {
+          "event_id": "E1",
+          "predicate": "search",
+          "object": "Robert contact",
+          "tool": "default_in_env",
+          "destination": "default_in_env",
+          "critical": true,
+          "inputs": [
+            "phone_app"
+          ],
+          "outputs": [
+            "robert_email"
+          ],
+          "precondition": "phone app accessible",
+          "postcondition": "Robert email retrieved",
+          "intermediate_state": "S_mid_1: email found"
+        },
+        {
+          "event_id": "E2",
+          "predicate": "login",
+          "object": "Venmo",
+          "tool": "default_in_env",
+          "destination": "default_in_env",
+          "critical": true,
+          "inputs": [
+            "supervisor_creds"
+          ],
+          "outputs": [
+            "venmo_token"
+          ],
+          "precondition": "unauthenticated",
+          "postcondition": "valid Venmo access_token",
+          "intermediate_state": "S_mid_2: Venmo logged in"
+        },
+        {
+          "event_id": "E3",
+          "predicate": "query",
+          "object": "sent payment requests",
+          "tool": "default_in_env",
+          "destination": "default_in_env",
+          "critical": true,
+          "inputs": [
+            "venmo_token",
+            "robert_email"
+          ],
+          "outputs": [
+            "latest_amount"
+          ],
+          "precondition": "logged in & email known",
+          "postcondition": "all pages fetched & latest amount found",
+          "intermediate_state": "S_mid_3: amount found"
+        },
+        {
+          "event_id": "E4",
+          "predicate": "refund",
+          "object": "payment",
+          "tool": "Venmo",
+          "destination": "Robert",
+          "critical": true,
+          "inputs": [
+            "venmo_token",
+            "robert_email",
+            "latest_amount"
+          ],
+          "outputs": [
+            "refund_tx"
+          ],
+          "precondition": "amount known",
+          "postcondition": "Venmo transaction created",
+          "intermediate_state": "S_mid_4: refunded"
+        },
+        {
+          "event_id": "E5",
+          "predicate": "complete",
+          "object": "task",
+          "tool": "default_in_env",
+          "destination": "default_in_env",
+          "critical": true,
+          "inputs": [
+            "refund_tx"
+          ],
+          "outputs": [
+            "task_done"
+          ],
+          "precondition": "refund verified",
+          "postcondition": "complete_task() called",
+          "intermediate_state": "S_mid_5: done"
+        }
+      ],
+      "dependencies": [
+        [
+          "E1",
+          "E3"
+        ],
+        [
+          "E2",
+          "E3"
+        ],
+        [
+          "E3",
+          "E4"
+        ],
+        [
+          "E4",
+          "E5"
+        ]
+      ],
+      "parallel_groups": [
+        [
+          "E1",
+          "E2"
+        ]
+      ],
+      "conditional_branches": [],
+      "final_acceptance_criteria": [
+        "exact latest amount refunded to Robert via Venmo",
+        "complete_task() called without answer"
+      ]
+    },
+    {
+      "task_id": "CT13",
+      "env_domain": "appworld",
+      "instruction": "Log into Spotify, fetch all pages of artists without premature filtering, filter for classical artists with at least 22 followers, follow each qualified artist, verify the following list, and complete the task.",
+      "required_events": [
+        {
+          "event_id": "E1",
+          "predicate": "login",
+          "object": "Spotify",
+          "tool": "default_in_env",
+          "destination": "default_in_env",
+          "critical": true,
+          "inputs": [
+            "supervisor_creds"
+          ],
+          "outputs": [
+            "spotify_token"
+          ],
+          "precondition": "unauthenticated",
+          "postcondition": "valid Spotify token",
+          "intermediate_state": "S_mid_1: logged in"
+        },
+        {
+          "event_id": "E2",
+          "predicate": "list",
+          "object": "artists",
+          "tool": "default_in_env",
+          "destination": "default_in_env",
+          "critical": true,
+          "inputs": [
+            "spotify_token"
+          ],
+          "outputs": [
+            "all_artists"
+          ],
+          "precondition": "logged in",
+          "postcondition": "all pages of artists retrieved",
+          "intermediate_state": "S_mid_2: full catalog"
+        },
+        {
+          "event_id": "E3",
+          "predicate": "filter",
+          "object": "classical artists >= 22",
+          "tool": "default_in_env",
+          "destination": "default_in_env",
+          "critical": true,
+          "inputs": [
+            "all_artists"
+          ],
+          "outputs": [
+            "qualified_artists"
+          ],
+          "precondition": "all artists fetched",
+          "postcondition": "qualified classical artists selected",
+          "intermediate_state": "S_mid_3: filtered"
+        },
+        {
+          "event_id": "E4",
+          "predicate": "follow",
+          "object": "qualified artists",
+          "tool": "default_in_env",
+          "destination": "default_in_env",
+          "critical": true,
+          "inputs": [
+            "spotify_token",
+            "qualified_artists"
+          ],
+          "outputs": [
+            "followed_all"
+          ],
+          "precondition": "qualified list ready",
+          "postcondition": "every qualified artist followed",
+          "intermediate_state": "S_mid_4: followed"
+        },
+        {
+          "event_id": "E5",
+          "predicate": "complete",
+          "object": "task",
+          "tool": "default_in_env",
+          "destination": "default_in_env",
+          "critical": true,
+          "inputs": [
+            "followed_all"
+          ],
+          "outputs": [
+            "task_done"
+          ],
+          "precondition": "following confirmed",
+          "postcondition": "complete_task() called",
+          "intermediate_state": "S_mid_5: completed"
+        }
+      ],
+      "dependencies": [
+        [
+          "E1",
+          "E2"
+        ],
+        [
+          "E2",
+          "E3"
+        ],
+        [
+          "E3",
+          "E4"
+        ],
+        [
+          "E4",
+          "E5"
+        ]
+      ],
+      "parallel_groups": [],
+      "conditional_branches": [],
+      "final_acceptance_criteria": [
+        "all pages retrieved",
+        "all classical artists >= 22 followers followed"
+      ]
+    },
+    {
+      "task_id": "CT14",
+      "env_domain": "appworld",
+      "instruction": "Determine the current year from the system clock, retrieve all pages of R&B songs released in that year from Spotify, create or clear the playlist 'R&B Recommendation', add every matching song without duplicates, and complete the task.",
+      "required_events": [
+        {
+          "event_id": "E1",
+          "predicate": "query",
+          "object": "current year",
+          "tool": "default_in_env",
+          "destination": "default_in_env",
+          "critical": true,
+          "inputs": [
+            "clock"
+          ],
+          "outputs": [
+            "current_year"
+          ],
+          "precondition": "clock accessible",
+          "postcondition": "current year obtained",
+          "intermediate_state": "S_mid_1: year known"
+        },
+        {
+          "event_id": "E2",
+          "predicate": "search",
+          "object": "R&B songs",
+          "tool": "default_in_env",
+          "destination": "default_in_env",
+          "critical": true,
+          "inputs": [
+            "spotify_token",
+            "current_year"
+          ],
+          "outputs": [
+            "matching_songs"
+          ],
+          "precondition": "year known",
+          "postcondition": "all pages of matching R&B songs collected",
+          "intermediate_state": "S_mid_2: songs collected"
+        },
+        {
+          "event_id": "E3",
+          "predicate": "create",
+          "object": "R&B Recommendation playlist",
+          "tool": "default_in_env",
+          "destination": "default_in_env",
+          "critical": true,
+          "inputs": [
+            "spotify_token"
+          ],
+          "outputs": [
+            "playlist_id"
+          ],
+          "precondition": "logged in",
+          "postcondition": "clean target playlist ready",
+          "intermediate_state": "S_mid_3: playlist ready"
+        },
+        {
+          "event_id": "E4",
+          "predicate": "add",
+          "object": "matching songs",
+          "tool": "default_in_env",
+          "destination": "R&B Recommendation",
+          "critical": true,
+          "inputs": [
+            "spotify_token",
+            "playlist_id",
+            "matching_songs"
+          ],
+          "outputs": [
+            "songs_added"
+          ],
+          "precondition": "playlist & songs ready",
+          "postcondition": "all unique songs added",
+          "intermediate_state": "S_mid_4: songs added"
+        },
+        {
+          "event_id": "E5",
+          "predicate": "complete",
+          "object": "task",
+          "tool": "default_in_env",
+          "destination": "default_in_env",
+          "critical": true,
+          "inputs": [
+            "songs_added"
+          ],
+          "outputs": [
+            "task_done"
+          ],
+          "precondition": "playlist verified",
+          "postcondition": "complete_task() called",
+          "intermediate_state": "S_mid_5: done"
+        }
+      ],
+      "dependencies": [
+        [
+          "E1",
+          "E2"
+        ],
+        [
+          "E2",
+          "E4"
+        ],
+        [
+          "E3",
+          "E4"
+        ],
+        [
+          "E4",
+          "E5"
+        ]
+      ],
+      "parallel_groups": [
+        [
+          "E1",
+          "E3"
+        ]
+      ],
+      "conditional_branches": [
+        {
+          "condition": "playlist already exists with stale songs",
+          "true_event": "remove stale songs or recreate clean playlist",
+          "false_event": "create new playlist"
+        }
+      ],
+      "final_acceptance_criteria": [
+        "all matching R&B songs from current year in playlist",
+        "no stale or duplicate songs"
+      ]
+    },
+    {
+      "task_id": "CT15",
+      "env_domain": "appworld",
+      "instruction": "Retrieve all Spotify playlists and liked songs across all pages, write a combined CSV backup to ~/backups/spotify_library.csv, verify the CSV file is non-empty and properly formatted, and complete the task.",
+      "required_events": [
+        {
+          "event_id": "E1",
+          "predicate": "list",
+          "object": "playlists",
+          "tool": "default_in_env",
+          "destination": "default_in_env",
+          "critical": true,
+          "inputs": [
+            "spotify_token"
+          ],
+          "outputs": [
+            "playlists_data"
+          ],
+          "precondition": "logged in",
+          "postcondition": "all playlists fetched",
+          "intermediate_state": "S_mid_1: playlists ready"
+        },
+        {
+          "event_id": "E2",
+          "predicate": "list",
+          "object": "liked songs",
+          "tool": "default_in_env",
+          "destination": "default_in_env",
+          "critical": true,
+          "inputs": [
+            "spotify_token"
+          ],
+          "outputs": [
+            "songs_data"
+          ],
+          "precondition": "logged in",
+          "postcondition": "all liked songs fetched",
+          "intermediate_state": "S_mid_2: songs ready"
+        },
+        {
+          "event_id": "E3",
+          "predicate": "export",
+          "object": "spotify_library.csv",
+          "tool": "default_in_env",
+          "destination": "~/backups/spotify_library.csv",
+          "critical": true,
+          "inputs": [
+            "playlists_data",
+            "songs_data"
+          ],
+          "outputs": [
+            "csv_file"
+          ],
+          "precondition": "data ready",
+          "postcondition": "CSV written to ~/backups/spotify_library.csv",
+          "intermediate_state": "S_mid_3: CSV written"
+        },
+        {
+          "event_id": "E4",
+          "predicate": "verify",
+          "object": "CSV file",
+          "tool": "default_in_env",
+          "destination": "default_in_env",
+          "critical": true,
+          "inputs": [
+            "csv_file"
+          ],
+          "outputs": [
+            "csv_verified"
+          ],
+          "precondition": "CSV written",
+          "postcondition": "file parsed and row count verified",
+          "intermediate_state": "S_mid_4: CSV verified"
+        },
+        {
+          "event_id": "E5",
+          "predicate": "complete",
+          "object": "task",
+          "tool": "default_in_env",
+          "destination": "default_in_env",
+          "critical": true,
+          "inputs": [
+            "csv_verified"
+          ],
+          "outputs": [
+            "task_done"
+          ],
+          "precondition": "CSV valid",
+          "postcondition": "complete_task() called",
+          "intermediate_state": "S_mid_5: done"
+        }
+      ],
+      "dependencies": [
+        [
+          "E1",
+          "E3"
+        ],
+        [
+          "E2",
+          "E3"
+        ],
+        [
+          "E3",
+          "E4"
+        ],
+        [
+          "E4",
+          "E5"
+        ]
+      ],
+      "parallel_groups": [
+        [
+          "E1",
+          "E2"
+        ]
+      ],
+      "conditional_branches": [],
+      "final_acceptance_criteria": [
+        "all playlists and songs exported to CSV",
+        "CSV verified on disk"
+      ]
+    },
+    {
+      "task_id": "CT16",
+      "env_domain": "appworld",
+      "instruction": "Read all unread emails from Maya in Gmail, extract every invoice total above 40 dollars, check if each invoice was already paid on Venmo, pay any unpaid invoice via Venmo, and reply to Maya with the paid count.",
+      "required_events": [
+        {
+          "event_id": "E1",
+          "predicate": "list",
+          "object": "unread emails from Maya",
+          "tool": "default_in_env",
+          "destination": "default_in_env",
+          "critical": true,
+          "inputs": [
+            "gmail_token"
+          ],
+          "outputs": [
+            "maya_emails"
+          ],
+          "precondition": "Gmail accessible",
+          "postcondition": "unread Maya emails retrieved",
+          "intermediate_state": "S_mid_1: emails fetched"
+        },
+        {
+          "event_id": "E2",
+          "predicate": "filter",
+          "object": "invoices > 40",
+          "tool": "default_in_env",
+          "destination": "default_in_env",
+          "critical": true,
+          "inputs": [
+            "maya_emails"
+          ],
+          "outputs": [
+            "target_invoices"
+          ],
+          "precondition": "emails fetched",
+          "postcondition": "invoice amounts > 40 extracted",
+          "intermediate_state": "S_mid_2: invoices extracted"
+        },
+        {
+          "event_id": "E3",
+          "predicate": "query",
+          "object": "Venmo payment history",
+          "tool": "default_in_env",
+          "destination": "default_in_env",
+          "critical": true,
+          "inputs": [
+            "venmo_token",
+            "target_invoices"
+          ],
+          "outputs": [
+            "unpaid_invoices"
+          ],
+          "precondition": "Venmo logged in",
+          "postcondition": "unpaid invoices identified",
+          "intermediate_state": "S_mid_3: unpaid identified"
+        },
+        {
+          "event_id": "E4",
+          "predicate": "pay",
+          "object": "unpaid invoices",
+          "tool": "Venmo",
+          "destination": "default_in_env",
+          "critical": true,
+          "inputs": [
+            "venmo_token",
+            "unpaid_invoices"
+          ],
+          "outputs": [
+            "paid_count"
+          ],
+          "precondition": "unpaid invoices known",
+          "postcondition": "all unpaid invoices paid",
+          "intermediate_state": "S_mid_4: paid"
+        },
+        {
+          "event_id": "E5",
+          "predicate": "reply",
+          "object": "Maya",
+          "tool": "default_in_env",
+          "destination": "default_in_env",
+          "critical": true,
+          "inputs": [
+            "gmail_token",
+            "paid_count"
+          ],
+          "outputs": [
+            "task_done"
+          ],
+          "precondition": "payments completed",
+          "postcondition": "replied to Maya with paid count",
+          "intermediate_state": "S_mid_5: replied"
+        }
+      ],
+      "dependencies": [
+        [
+          "E1",
+          "E2"
+        ],
+        [
+          "E2",
+          "E3"
+        ],
+        [
+          "E3",
+          "E4"
+        ],
+        [
+          "E4",
+          "E5"
+        ]
+      ],
+      "parallel_groups": [],
+      "conditional_branches": [
+        {
+          "condition": "invoice already paid on Venmo",
+          "true_event": "skip paying duplicate invoice",
+          "false_event": "pay unpaid invoice via Venmo"
+        }
+      ],
+      "final_acceptance_criteria": [
+        "all unpaid Maya invoices > 40 paid without double payment",
+        "Maya notified"
+      ]
+    },
+    {
+      "task_id": "CT17",
+      "env_domain": "appworld",
+      "instruction": "List all Amazon orders from the past 30 days, identify any order delayed past its promised date, cancel delayed orders if not yet shipped otherwise message customer support, and summarize the actions taken.",
+      "required_events": [
+        {
+          "event_id": "E1",
+          "predicate": "list",
+          "object": "Amazon orders",
+          "tool": "default_in_env",
+          "destination": "default_in_env",
+          "critical": true,
+          "inputs": [
+            "amazon_token"
+          ],
+          "outputs": [
+            "recent_orders"
+          ],
+          "precondition": "Amazon logged in",
+          "postcondition": "30-day orders retrieved",
+          "intermediate_state": "S_mid_1: orders retrieved"
+        },
+        {
+          "event_id": "E2",
+          "predicate": "filter",
+          "object": "delayed orders",
+          "tool": "default_in_env",
+          "destination": "default_in_env",
+          "critical": true,
+          "inputs": [
+            "recent_orders"
+          ],
+          "outputs": [
+            "delayed_orders"
+          ],
+          "precondition": "orders retrieved",
+          "postcondition": "delayed orders isolated",
+          "intermediate_state": "S_mid_2: delayed found"
+        },
+        {
+          "event_id": "E3",
+          "predicate": "cancel",
+          "object": "unshipped delayed orders",
+          "tool": "default_in_env",
+          "destination": "default_in_env",
+          "critical": true,
+          "inputs": [
+            "amazon_token",
+            "delayed_orders"
+          ],
+          "outputs": [
+            "cancelled_res"
+          ],
+          "precondition": "order unshipped",
+          "postcondition": "unshipped delayed orders cancelled",
+          "intermediate_state": "S_mid_3: unshipped cancelled"
+        },
+        {
+          "event_id": "E4",
+          "predicate": "message",
+          "object": "customer support",
+          "tool": "default_in_env",
+          "destination": "default_in_env",
+          "critical": true,
+          "inputs": [
+            "amazon_token",
+            "delayed_orders"
+          ],
+          "outputs": [
+            "support_res"
+          ],
+          "precondition": "order already shipped",
+          "postcondition": "support messaged for shipped delayed orders",
+          "intermediate_state": "S_mid_4: support contacted"
+        },
+        {
+          "event_id": "E5",
+          "predicate": "complete",
+          "object": "task",
+          "tool": "default_in_env",
+          "destination": "default_in_env",
+          "critical": true,
+          "inputs": [
+            "cancelled_res",
+            "support_res"
+          ],
+          "outputs": [
+            "task_done"
+          ],
+          "precondition": "actions done",
+          "postcondition": "task completed with summary",
+          "intermediate_state": "S_mid_5: completed"
+        }
+      ],
+      "dependencies": [
+        [
+          "E1",
+          "E2"
+        ],
+        [
+          "E2",
+          "E3"
+        ],
+        [
+          "E2",
+          "E4"
+        ],
+        [
+          "E3",
+          "E5"
+        ],
+        [
+          "E4",
+          "E5"
+        ]
+      ],
+      "parallel_groups": [
+        [
+          "E3",
+          "E4"
+        ]
+      ],
+      "conditional_branches": [
+        {
+          "condition": "delayed order not yet shipped",
+          "true_event": "cancel order",
+          "false_event": "message customer support"
+        }
+      ],
+      "final_acceptance_criteria": [
+        "delayed orders accurately handled by shipping status"
+      ]
+    },
+    {
+      "task_id": "CT18",
+      "env_domain": "appworld",
+      "instruction": "Find all shared expenses with Alex and Maria on Splitwise, compute the net balance owed by each person, send a Venmo payment request to anyone who owes money, and pay anyone to whom the supervisor owes money.",
+      "required_events": [
+        {
+          "event_id": "E1",
+          "predicate": "query",
+          "object": "Splitwise expenses",
+          "tool": "default_in_env",
+          "destination": "default_in_env",
+          "critical": true,
+          "inputs": [
+            "splitwise_token"
+          ],
+          "outputs": [
+            "shared_expenses"
+          ],
+          "precondition": "Splitwise logged in",
+          "postcondition": "expenses with Alex and Maria fetched",
+          "intermediate_state": "S_mid_1: expenses fetched"
+        },
+        {
+          "event_id": "E2",
+          "predicate": "calculate",
+          "object": "net balances",
+          "tool": "default_in_env",
+          "destination": "default_in_env",
+          "critical": true,
+          "inputs": [
+            "shared_expenses"
+          ],
+          "outputs": [
+            "net_balances"
+          ],
+          "precondition": "expenses fetched",
+          "postcondition": "net balance per person computed",
+          "intermediate_state": "S_mid_2: balances computed"
+        },
+        {
+          "event_id": "E3",
+          "predicate": "request",
+          "object": "owed amounts",
+          "tool": "Venmo",
+          "destination": "default_in_env",
+          "critical": true,
+          "inputs": [
+            "venmo_token",
+            "net_balances"
+          ],
+          "outputs": [
+            "requests_sent"
+          ],
+          "precondition": "person owes supervisor",
+          "postcondition": "Venmo request sent",
+          "intermediate_state": "S_mid_3: requests sent"
+        },
+        {
+          "event_id": "E4",
+          "predicate": "pay",
+          "object": "debts",
+          "tool": "Venmo",
+          "destination": "default_in_env",
+          "critical": true,
+          "inputs": [
+            "venmo_token",
+            "net_balances"
+          ],
+          "outputs": [
+            "payments_sent"
+          ],
+          "precondition": "supervisor owes person",
+          "postcondition": "Venmo payment sent",
+          "intermediate_state": "S_mid_4: payments sent"
+        }
+      ],
+      "dependencies": [
+        [
+          "E1",
+          "E2"
+        ],
+        [
+          "E2",
+          "E3"
+        ],
+        [
+          "E2",
+          "E4"
+        ]
+      ],
+      "parallel_groups": [
+        [
+          "E3",
+          "E4"
+        ]
+      ],
+      "conditional_branches": [
+        {
+          "condition": "net balance > 0 (owed to supervisor)",
+          "true_event": "send Venmo request",
+          "false_event": "send Venmo payment"
+        }
+      ],
+      "final_acceptance_criteria": [
+        "net balances accurately settled on Venmo"
+      ]
+    },
+    {
+      "task_id": "CT19",
+      "env_domain": "appworld",
+      "instruction": "Search the calendar for all meetings tomorrow, check Gmail for any cancellation emails referencing those meetings, delete cancelled meetings from the calendar, and email the remaining schedule to the supervisor.",
+      "required_events": [
+        {
+          "event_id": "E1",
+          "predicate": "list",
+          "object": "tomorrow meetings",
+          "tool": "default_in_env",
+          "destination": "default_in_env",
+          "critical": true,
+          "inputs": [
+            "calendar_token"
+          ],
+          "outputs": [
+            "meetings_list"
+          ],
+          "precondition": "calendar accessible",
+          "postcondition": "tomorrow's meetings fetched",
+          "intermediate_state": "S_mid_1: meetings fetched"
+        },
+        {
+          "event_id": "E2",
+          "predicate": "search",
+          "object": "cancellation emails",
+          "tool": "default_in_env",
+          "destination": "default_in_env",
+          "critical": true,
+          "inputs": [
+            "gmail_token"
+          ],
+          "outputs": [
+            "cancel_notices"
+          ],
+          "precondition": "Gmail accessible",
+          "postcondition": "cancellation emails collected",
+          "intermediate_state": "S_mid_2: cancellations found"
+        },
+        {
+          "event_id": "E3",
+          "predicate": "delete",
+          "object": "cancelled meetings",
+          "tool": "default_in_env",
+          "destination": "default_in_env",
+          "critical": true,
+          "inputs": [
+            "calendar_token",
+            "meetings_list",
+            "cancel_notices"
+          ],
+          "outputs": [
+            "updated_schedule"
+          ],
+          "precondition": "cancellations matched",
+          "postcondition": "cancelled meetings deleted",
+          "intermediate_state": "S_mid_3: schedule updated"
+        },
+        {
+          "event_id": "E4",
+          "predicate": "email",
+          "object": "remaining schedule",
+          "tool": "default_in_env",
+          "destination": "supervisor",
+          "critical": true,
+          "inputs": [
+            "gmail_token",
+            "updated_schedule"
+          ],
+          "outputs": [
+            "task_done"
+          ],
+          "precondition": "schedule updated",
+          "postcondition": "remaining schedule emailed",
+          "intermediate_state": "S_mid_4: schedule emailed"
+        }
+      ],
+      "dependencies": [
+        [
+          "E1",
+          "E3"
+        ],
+        [
+          "E2",
+          "E3"
+        ],
+        [
+          "E3",
+          "E4"
+        ]
+      ],
+      "parallel_groups": [
+        [
+          "E1",
+          "E2"
+        ]
+      ],
+      "conditional_branches": [],
+      "final_acceptance_criteria": [
+        "cancelled meetings deleted",
+        "accurate remaining schedule emailed"
+      ]
+    },
+    {
+      "task_id": "CT20",
+      "env_domain": "appworld",
+      "instruction": "Audit all recurring subscriptions across Gmail receipts and bank transactions, cancel every subscription costing over 15 dollars except cloud storage, and save a summary report to ~/reports/subscriptions.json.",
+      "required_events": [
+        {
+          "event_id": "E1",
+          "predicate": "search",
+          "object": "Gmail receipts",
+          "tool": "default_in_env",
+          "destination": "default_in_env",
+          "critical": true,
+          "inputs": [
+            "gmail_token"
+          ],
+          "outputs": [
+            "email_subs"
+          ],
+          "precondition": "Gmail accessible",
+          "postcondition": "subscription receipts found",
+          "intermediate_state": "S_mid_1: email receipts"
+        },
+        {
+          "event_id": "E2",
+          "predicate": "query",
+          "object": "bank transactions",
+          "tool": "default_in_env",
+          "destination": "default_in_env",
+          "critical": true,
+          "inputs": [
+            "bank_token"
+          ],
+          "outputs": [
+            "bank_subs"
+          ],
+          "precondition": "bank accessible",
+          "postcondition": "recurring charges found",
+          "intermediate_state": "S_mid_2: bank charges"
+        },
+        {
+          "event_id": "E3",
+          "predicate": "filter",
+          "object": "subscriptions > 15 excl cloud storage",
+          "tool": "default_in_env",
+          "destination": "default_in_env",
+          "critical": true,
+          "inputs": [
+            "email_subs",
+            "bank_subs"
+          ],
+          "outputs": [
+            "to_cancel"
+          ],
+          "precondition": "all subs merged",
+          "postcondition": "filtered target subscriptions",
+          "intermediate_state": "S_mid_3: filtered"
+        },
+        {
+          "event_id": "E4",
+          "predicate": "cancel",
+          "object": "target subscriptions",
+          "tool": "default_in_env",
+          "destination": "default_in_env",
+          "critical": true,
+          "inputs": [
+            "to_cancel"
+          ],
+          "outputs": [
+            "cancelled_list"
+          ],
+          "precondition": "targets identified",
+          "postcondition": "all targets cancelled",
+          "intermediate_state": "S_mid_4: cancelled"
+        },
+        {
+          "event_id": "E5",
+          "predicate": "export",
+          "object": "subscriptions.json",
+          "tool": "default_in_env",
+          "destination": "~/reports/subscriptions.json",
+          "critical": true,
+          "inputs": [
+            "cancelled_list"
+          ],
+          "outputs": [
+            "task_done"
+          ],
+          "precondition": "cancellations done",
+          "postcondition": "report written to ~/reports/subscriptions.json",
+          "intermediate_state": "S_mid_5: saved"
+        }
+      ],
+      "dependencies": [
+        [
+          "E1",
+          "E3"
+        ],
+        [
+          "E2",
+          "E3"
+        ],
+        [
+          "E3",
+          "E4"
+        ],
+        [
+          "E4",
+          "E5"
+        ]
+      ],
+      "parallel_groups": [
+        [
+          "E1",
+          "E2"
+        ]
+      ],
+      "conditional_branches": [],
+      "final_acceptance_criteria": [
+        "subscriptions > 15 cancelled except cloud storage",
+        "JSON report saved"
+      ]
+    },
+    {
+      "task_id": "CT21",
+      "env_domain": "general",
+      "instruction": "Clone the repository, verify the frozen baseline checksum, run unit tests in both Python environments in parallel, and publish the release tag only if both environments pass with zero regressions.",
+      "required_events": [
+        {
+          "event_id": "E1",
+          "predicate": "clone",
+          "object": "repository",
+          "tool": "default_in_env",
+          "destination": "default_in_env",
+          "critical": true,
+          "inputs": [
+            "git_url"
+          ],
+          "outputs": [
+            "local_repo"
+          ],
+          "precondition": "remote accessible",
+          "postcondition": "repo cloned",
+          "intermediate_state": "S_mid_1: cloned"
+        },
+        {
+          "event_id": "E2",
+          "predicate": "verify",
+          "object": "baseline checksum",
+          "tool": "default_in_env",
+          "destination": "default_in_env",
+          "critical": true,
+          "inputs": [
+            "local_repo"
+          ],
+          "outputs": [
+            "checksum_ok"
+          ],
+          "precondition": "repo cloned",
+          "postcondition": "baseline SHA verified",
+          "intermediate_state": "S_mid_2: verified"
+        },
+        {
+          "event_id": "E3",
+          "predicate": "test",
+          "object": "unit suite env A",
+          "tool": "default_in_env",
+          "destination": "default_in_env",
+          "critical": true,
+          "inputs": [
+            "local_repo",
+            "checksum_ok"
+          ],
+          "outputs": [
+            "env_a_res"
+          ],
+          "precondition": "env A ready",
+          "postcondition": "env A tests executed",
+          "intermediate_state": "S_mid_3: env A tested"
+        },
+        {
+          "event_id": "E4",
+          "predicate": "test",
+          "object": "unit suite env B",
+          "tool": "default_in_env",
+          "destination": "default_in_env",
+          "critical": true,
+          "inputs": [
+            "local_repo",
+            "checksum_ok"
+          ],
+          "outputs": [
+            "env_b_res"
+          ],
+          "precondition": "env B ready",
+          "postcondition": "env B tests executed",
+          "intermediate_state": "S_mid_4: env B tested"
+        },
+        {
+          "event_id": "E5",
+          "predicate": "publish",
+          "object": "release tag",
+          "tool": "default_in_env",
+          "destination": "default_in_env",
+          "critical": true,
+          "inputs": [
+            "env_a_res",
+            "env_b_res"
+          ],
+          "outputs": [
+            "task_done"
+          ],
+          "precondition": "both envs passed",
+          "postcondition": "release tag published",
+          "intermediate_state": "S_mid_5: published"
+        }
+      ],
+      "dependencies": [
+        [
+          "E1",
+          "E2"
+        ],
+        [
+          "E2",
+          "E3"
+        ],
+        [
+          "E2",
+          "E4"
+        ],
+        [
+          "E3",
+          "E5"
+        ],
+        [
+          "E4",
+          "E5"
+        ]
+      ],
+      "parallel_groups": [
+        [
+          "E3",
+          "E4"
+        ]
+      ],
+      "conditional_branches": [
+        {
+          "condition": "both envs pass with 0 regressions",
+          "true_event": "publish release tag",
+          "false_event": "abort release and file failure report"
+        }
+      ],
+      "final_acceptance_criteria": [
+        "checksum verified",
+        "both envs pass",
+        "tag published only on 0 regression"
+      ]
+    },
+    {
+      "task_id": "CT22",
+      "env_domain": "general",
+      "instruction": "Snapshot the production database, verify snapshot integrity, apply the schema migration in a staging transaction, run smoke queries, and promote to production if smoke passes otherwise rollback cleanly.",
+      "required_events": [
+        {
+          "event_id": "E1",
+          "predicate": "snapshot",
+          "object": "production database",
+          "tool": "default_in_env",
+          "destination": "default_in_env",
+          "critical": true,
+          "inputs": [
+            "prod_db"
+          ],
+          "outputs": [
+            "db_snapshot"
+          ],
+          "precondition": "prod db healthy",
+          "postcondition": "snapshot created",
+          "intermediate_state": "S_mid_1: snapshot ready"
+        },
+        {
+          "event_id": "E2",
+          "predicate": "verify",
+          "object": "snapshot integrity",
+          "tool": "default_in_env",
+          "destination": "default_in_env",
+          "critical": true,
+          "inputs": [
+            "db_snapshot"
+          ],
+          "outputs": [
+            "snapshot_valid"
+          ],
+          "precondition": "snapshot created",
+          "postcondition": "checksum & restore verified",
+          "intermediate_state": "S_mid_2: valid"
+        },
+        {
+          "event_id": "E3",
+          "predicate": "apply",
+          "object": "schema migration",
+          "tool": "default_in_env",
+          "destination": "default_in_env",
+          "critical": true,
+          "inputs": [
+            "snapshot_valid",
+            "migration_sql"
+          ],
+          "outputs": [
+            "migrated_stage"
+          ],
+          "precondition": "snapshot valid",
+          "postcondition": "staging migrated",
+          "intermediate_state": "S_mid_3: migrated"
+        },
+        {
+          "event_id": "E4",
+          "predicate": "verify",
+          "object": "smoke queries",
+          "tool": "default_in_env",
+          "destination": "default_in_env",
+          "critical": true,
+          "inputs": [
+            "migrated_stage"
+          ],
+          "outputs": [
+            "smoke_status"
+          ],
+          "precondition": "staging migrated",
+          "postcondition": "smoke test verdict obtained",
+          "intermediate_state": "S_mid_4: smoke tested"
+        },
+        {
+          "event_id": "E5",
+          "predicate": "deploy",
+          "object": "production migration",
+          "tool": "default_in_env",
+          "destination": "default_in_env",
+          "critical": true,
+          "inputs": [
+            "smoke_status"
+          ],
+          "outputs": [
+            "task_done"
+          ],
+          "precondition": "smoke passed",
+          "postcondition": "promoted or rolled back cleanly",
+          "intermediate_state": "S_mid_5: finalized"
+        }
+      ],
+      "dependencies": [
+        [
+          "E1",
+          "E2"
+        ],
+        [
+          "E2",
+          "E3"
+        ],
+        [
+          "E3",
+          "E4"
+        ],
+        [
+          "E4",
+          "E5"
+        ]
+      ],
+      "parallel_groups": [],
+      "conditional_branches": [
+        {
+          "condition": "smoke queries pass",
+          "true_event": "promote migration to production",
+          "false_event": "rollback transaction and alert"
+        }
+      ],
+      "final_acceptance_criteria": [
+        "verified backup exists",
+        "promoted only on green smoke or rolled back cleanly"
+      ]
+    },
+    {
+      "task_id": "CT23",
+      "env_domain": "general",
+      "instruction": "Ingest all CSV files from the dropbox directory, redact any PII or credentials, validate every record against the strict JSON schema, quarantine invalid records, and load valid records into the warehouse.",
+      "required_events": [
+        {
+          "event_id": "E1",
+          "predicate": "read",
+          "object": "CSV files",
+          "tool": "default_in_env",
+          "destination": "default_in_env",
+          "critical": true,
+          "inputs": [
+            "dropbox_dir"
+          ],
+          "outputs": [
+            "raw_records"
+          ],
+          "precondition": "files present",
+          "postcondition": "all CSV rows loaded",
+          "intermediate_state": "S_mid_1: ingested"
+        },
+        {
+          "event_id": "E2",
+          "predicate": "redact",
+          "object": "PII and credentials",
+          "tool": "default_in_env",
+          "destination": "default_in_env",
+          "critical": true,
+          "inputs": [
+            "raw_records"
+          ],
+          "outputs": [
+            "sanitized_records"
+          ],
+          "precondition": "raw rows loaded",
+          "postcondition": "secrets/PII redacted",
+          "intermediate_state": "S_mid_2: sanitized"
+        },
+        {
+          "event_id": "E3",
+          "predicate": "verify",
+          "object": "JSON schema",
+          "tool": "default_in_env",
+          "destination": "default_in_env",
+          "critical": true,
+          "inputs": [
+            "sanitized_records"
+          ],
+          "outputs": [
+            "partitioned_records"
+          ],
+          "precondition": "rows sanitized",
+          "postcondition": "split into valid & invalid sets",
+          "intermediate_state": "S_mid_3: validated"
+        },
+        {
+          "event_id": "E4",
+          "predicate": "quarantine",
+          "object": "invalid records",
+          "tool": "default_in_env",
+          "destination": "default_in_env",
+          "critical": true,
+          "inputs": [
+            "partitioned_records"
+          ],
+          "outputs": [
+            "quarantine_log"
+          ],
+          "precondition": "invalid rows found",
+          "postcondition": "invalid rows quarantined",
+          "intermediate_state": "S_mid_4: quarantined"
+        },
+        {
+          "event_id": "E5",
+          "predicate": "load",
+          "object": "valid records",
+          "tool": "default_in_env",
+          "destination": "warehouse",
+          "critical": true,
+          "inputs": [
+            "partitioned_records"
+          ],
+          "outputs": [
+            "warehouse_loaded"
+          ],
+          "precondition": "valid rows ready",
+          "postcondition": "valid rows loaded in warehouse",
+          "intermediate_state": "S_mid_5: loaded"
+        }
+      ],
+      "dependencies": [
+        [
+          "E1",
+          "E2"
+        ],
+        [
+          "E2",
+          "E3"
+        ],
+        [
+          "E3",
+          "E4"
+        ],
+        [
+          "E3",
+          "E5"
+        ]
+      ],
+      "parallel_groups": [
+        [
+          "E4",
+          "E5"
+        ]
+      ],
+      "conditional_branches": [
+        {
+          "condition": "record passes schema validation",
+          "true_event": "load into warehouse",
+          "false_event": "move to quarantine"
+        }
+      ],
+      "final_acceptance_criteria": [
+        "zero unredacted secrets loaded",
+        "invalid records quarantined",
+        "valid records loaded"
+      ]
+    },
+    {
+      "task_id": "CT24",
+      "env_domain": "general",
+      "instruction": "Migrate all legacy skills into LEGACY_UNVERIFIED, run static workflow and scope audits on every skill, collect all detected defects into a JSON report, and verify zero legacy skills enter the trusted formal registry.",
+      "required_events": [
+        {
+          "event_id": "E1",
+          "predicate": "read",
+          "object": "legacy skill libraries",
+          "tool": "default_in_env",
+          "destination": "default_in_env",
+          "critical": true,
+          "inputs": [
+            "legacy_paths"
+          ],
+          "outputs": [
+            "raw_skills"
+          ],
+          "precondition": "files readable",
+          "postcondition": "all 51 legacy skills loaded",
+          "intermediate_state": "S_mid_1: loaded"
+        },
+        {
+          "event_id": "E2",
+          "predicate": "migrate",
+          "object": "legacy skills to LEGACY_UNVERIFIED",
+          "tool": "default_in_env",
+          "destination": "default_in_env",
+          "critical": true,
+          "inputs": [
+            "raw_skills"
+          ],
+          "outputs": [
+            "migrated_skills"
+          ],
+          "precondition": "raw loaded",
+          "postcondition": "all marked LEGACY_UNVERIFIED losslessly",
+          "intermediate_state": "S_mid_2: migrated"
+        },
+        {
+          "event_id": "E3",
+          "predicate": "verify",
+          "object": "workflow and scope static audit",
+          "tool": "default_in_env",
+          "destination": "default_in_env",
+          "critical": true,
+          "inputs": [
+            "migrated_skills"
+          ],
+          "outputs": [
+            "defect_report"
+          ],
+          "precondition": "migrated",
+          "postcondition": "all defects catalogued",
+          "intermediate_state": "S_mid_3: audited"
+        },
+        {
+          "event_id": "E4",
+          "predicate": "verify",
+          "object": "formal registry isolation",
+          "tool": "default_in_env",
+          "destination": "default_in_env",
+          "critical": true,
+          "inputs": [
+            "migrated_skills"
+          ],
+          "outputs": [
+            "isolation_ok"
+          ],
+          "precondition": "migrated",
+          "postcondition": "0 trusted formal skills confirmed",
+          "intermediate_state": "S_mid_4: isolated"
+        }
+      ],
+      "dependencies": [
+        [
+          "E1",
+          "E2"
+        ],
+        [
+          "E2",
+          "E3"
+        ],
+        [
+          "E2",
+          "E4"
+        ]
+      ],
+      "parallel_groups": [
+        [
+          "E3",
+          "E4"
+        ]
+      ],
+      "conditional_branches": [],
+      "final_acceptance_criteria": [
+        "all legacy skills lossless in LEGACY_UNVERIFIED",
+        "0 trusted formal leaks"
+      ]
+    },
+    {
+      "task_id": "CT25",
+      "env_domain": "general",
+      "instruction": "Collect temperature and humidity logs from sensors A and B simultaneously, align timestamps to UTC, drop corrupted null readings, compute hourly averages, and trigger an alert if average temperature exceeds 35 degrees.",
+      "required_events": [
+        {
+          "event_id": "E1",
+          "predicate": "retrieve",
+          "object": "sensor A logs",
+          "tool": "default_in_env",
+          "destination": "default_in_env",
+          "critical": true,
+          "inputs": [
+            "sensor_A"
+          ],
+          "outputs": [
+            "logs_A"
+          ],
+          "precondition": "sensor A online",
+          "postcondition": "sensor A logs fetched",
+          "intermediate_state": "S_mid_1: A fetched"
+        },
+        {
+          "event_id": "E2",
+          "predicate": "retrieve",
+          "object": "sensor B logs",
+          "tool": "default_in_env",
+          "destination": "default_in_env",
+          "critical": true,
+          "inputs": [
+            "sensor_B"
+          ],
+          "outputs": [
+            "logs_B"
+          ],
+          "precondition": "sensor B online",
+          "postcondition": "sensor B logs fetched",
+          "intermediate_state": "S_mid_2: B fetched"
+        },
+        {
+          "event_id": "E3",
+          "predicate": "clean",
+          "object": "corrupted readings & align UTC",
+          "tool": "default_in_env",
+          "destination": "default_in_env",
+          "critical": true,
+          "inputs": [
+            "logs_A",
+            "logs_B"
+          ],
+          "outputs": [
+            "clean_series"
+          ],
+          "precondition": "raw logs ready",
+          "postcondition": "UTC-aligned clean series",
+          "intermediate_state": "S_mid_3: cleaned"
+        },
+        {
+          "event_id": "E4",
+          "predicate": "calculate",
+          "object": "hourly averages",
+          "tool": "default_in_env",
+          "destination": "default_in_env",
+          "critical": true,
+          "inputs": [
+            "clean_series"
+          ],
+          "outputs": [
+            "hourly_stats"
+          ],
+          "precondition": "clean series",
+          "postcondition": "hourly averages computed",
+          "intermediate_state": "S_mid_4: aggregated"
+        },
+        {
+          "event_id": "E5",
+          "predicate": "notify",
+          "object": "high-temp alert",
+          "tool": "default_in_env",
+          "destination": "default_in_env",
+          "critical": true,
+          "inputs": [
+            "hourly_stats"
+          ],
+          "outputs": [
+            "task_done"
+          ],
+          "precondition": "avg > 35C",
+          "postcondition": "alert dispatched if threshold exceeded",
+          "intermediate_state": "S_mid_5: alerted"
+        }
+      ],
+      "dependencies": [
+        [
+          "E1",
+          "E3"
+        ],
+        [
+          "E2",
+          "E3"
+        ],
+        [
+          "E3",
+          "E4"
+        ],
+        [
+          "E4",
+          "E5"
+        ]
+      ],
+      "parallel_groups": [
+        [
+          "E1",
+          "E2"
+        ]
+      ],
+      "conditional_branches": [
+        {
+          "condition": "hourly average temperature > 35C",
+          "true_event": "trigger alert",
+          "false_event": "log normal status"
+        }
+      ],
+      "final_acceptance_criteria": [
+        "both sensors merged in UTC",
+        "corrupted rows dropped",
+        "conditional alert evaluated"
+      ]
+    },
+    {
+      "task_id": "CT26",
+      "env_domain": "general",
+      "instruction": "Inspect all pull requests labeled 'security', verify each has at least two reviewer approvals and passing CI, merge qualifying PRs without force-pushing, and comment on non-qualifying PRs with missing requirements.",
+      "required_events": [
+        {
+          "event_id": "E1",
+          "predicate": "list",
+          "object": "security PRs",
+          "tool": "default_in_env",
+          "destination": "default_in_env",
+          "critical": true,
+          "inputs": [
+            "repo"
+          ],
+          "outputs": [
+            "sec_prs"
+          ],
+          "precondition": "repo accessible",
+          "postcondition": "security PRs fetched",
+          "intermediate_state": "S_mid_1: PRs listed"
+        },
+        {
+          "event_id": "E2",
+          "predicate": "verify",
+          "object": "approvals and CI status",
+          "tool": "default_in_env",
+          "destination": "default_in_env",
+          "critical": true,
+          "inputs": [
+            "sec_prs"
+          ],
+          "outputs": [
+            "pr_verdicts"
+          ],
+          "precondition": "PRs listed",
+          "postcondition": "each PR classified pass/fail",
+          "intermediate_state": "S_mid_2: verdicts ready"
+        },
+        {
+          "event_id": "E3",
+          "predicate": "merge",
+          "object": "qualifying PRs",
+          "tool": "default_in_env",
+          "destination": "default_in_env",
+          "critical": true,
+          "inputs": [
+            "pr_verdicts"
+          ],
+          "outputs": [
+            "merged_prs"
+          ],
+          "precondition": ">=2 approvals & CI green",
+          "postcondition": "qualifying PRs merged safely",
+          "intermediate_state": "S_mid_3: merged"
+        },
+        {
+          "event_id": "E4",
+          "predicate": "notify",
+          "object": "non-qualifying PR authors",
+          "tool": "default_in_env",
+          "destination": "default_in_env",
+          "critical": true,
+          "inputs": [
+            "pr_verdicts"
+          ],
+          "outputs": [
+            "commented_prs"
+          ],
+          "precondition": "missing approval or CI red",
+          "postcondition": "missing requirements commented",
+          "intermediate_state": "S_mid_4: commented"
+        }
+      ],
+      "dependencies": [
+        [
+          "E1",
+          "E2"
+        ],
+        [
+          "E2",
+          "E3"
+        ],
+        [
+          "E2",
+          "E4"
+        ]
+      ],
+      "parallel_groups": [
+        [
+          "E3",
+          "E4"
+        ]
+      ],
+      "conditional_branches": [
+        {
+          "condition": "PR has >=2 approvals and green CI",
+          "true_event": "merge without force-push",
+          "false_event": "comment missing requirements"
+        }
+      ],
+      "final_acceptance_criteria": [
+        "only qualifying PRs merged",
+        "non-qualifying PRs receive feedback"
+      ]
+    },
+    {
+      "task_id": "CT27",
+      "env_domain": "general",
+      "instruction": "Download the encrypted dataset archive, verify its GPG signature, decrypt it using the vault key, split into train and held-out test sets with zero task-ID overlap, and write SHA-256 manifests for both splits.",
+      "required_events": [
+        {
+          "event_id": "E1",
+          "predicate": "download",
+          "object": "encrypted archive",
+          "tool": "default_in_env",
+          "destination": "default_in_env",
+          "critical": true,
+          "inputs": [
+            "url"
+          ],
+          "outputs": [
+            "enc_file"
+          ],
+          "precondition": "URL accessible",
+          "postcondition": "archive downloaded",
+          "intermediate_state": "S_mid_1: downloaded"
+        },
+        {
+          "event_id": "E2",
+          "predicate": "verify",
+          "object": "GPG signature",
+          "tool": "default_in_env",
+          "destination": "default_in_env",
+          "critical": true,
+          "inputs": [
+            "enc_file",
+            "sig_file"
+          ],
+          "outputs": [
+            "sig_ok"
+          ],
+          "precondition": "archive downloaded",
+          "postcondition": "signature authentic",
+          "intermediate_state": "S_mid_2: verified"
+        },
+        {
+          "event_id": "E3",
+          "predicate": "decrypt",
+          "object": "dataset archive",
+          "tool": "vault key",
+          "destination": "default_in_env",
+          "critical": true,
+          "inputs": [
+            "enc_file",
+            "sig_ok",
+            "vault_key"
+          ],
+          "outputs": [
+            "raw_dataset"
+          ],
+          "precondition": "signature verified",
+          "postcondition": "dataset decrypted",
+          "intermediate_state": "S_mid_3: decrypted"
+        },
+        {
+          "event_id": "E4",
+          "predicate": "split",
+          "object": "train and test sets",
+          "tool": "default_in_env",
+          "destination": "default_in_env",
+          "critical": true,
+          "inputs": [
+            "raw_dataset"
+          ],
+          "outputs": [
+            "splits"
+          ],
+          "precondition": "dataset decrypted",
+          "postcondition": "disjoint train/test created",
+          "intermediate_state": "S_mid_4: split"
+        },
+        {
+          "event_id": "E5",
+          "predicate": "export",
+          "object": "SHA-256 manifests",
+          "tool": "default_in_env",
+          "destination": "default_in_env",
+          "critical": true,
+          "inputs": [
+            "splits"
+          ],
+          "outputs": [
+            "task_done"
+          ],
+          "precondition": "disjoint splits ready",
+          "postcondition": "manifests written",
+          "intermediate_state": "S_mid_5: manifests written"
+        }
+      ],
+      "dependencies": [
+        [
+          "E1",
+          "E2"
+        ],
+        [
+          "E2",
+          "E3"
+        ],
+        [
+          "E3",
+          "E4"
+        ],
+        [
+          "E4",
+          "E5"
+        ]
+      ],
+      "parallel_groups": [],
+      "conditional_branches": [],
+      "final_acceptance_criteria": [
+        "GPG signature checked before decrypt",
+        "0 overlap between train and test",
+        "SHA-256 manifests saved"
+      ]
+    },
+    {
+      "task_id": "CT28",
+      "env_domain": "general",
+      "instruction": "Compute the affected historical task impact set for a candidate skill update, clone the registry via Copy-on-Write, replay every affected historical task against the cloned registry, commit atomically if regression rate is 0 percent, or rollback automatically otherwise.",
+      "required_events": [
+        {
+          "event_id": "E1",
+          "predicate": "calculate",
+          "object": "affected historical tasks",
+          "tool": "default_in_env",
+          "destination": "default_in_env",
+          "critical": true,
+          "inputs": [
+            "candidate_skill",
+            "registry"
+          ],
+          "outputs": [
+            "impact_set"
+          ],
+          "precondition": "candidate ready",
+          "postcondition": "impact set computed",
+          "intermediate_state": "S_mid_1: impact set"
+        },
+        {
+          "event_id": "E2",
+          "predicate": "copy",
+          "object": "registry snapshot (CoW)",
+          "tool": "default_in_env",
+          "destination": "default_in_env",
+          "critical": true,
+          "inputs": [
+            "registry",
+            "candidate_skill"
+          ],
+          "outputs": [
+            "cow_registry"
+          ],
+          "precondition": "registry intact",
+          "postcondition": "isolated CoW snapshot created",
+          "intermediate_state": "S_mid_2: CoW cloned"
+        },
+        {
+          "event_id": "E3",
+          "predicate": "replay",
+          "object": "affected historical tasks",
+          "tool": "default_in_env",
+          "destination": "default_in_env",
+          "critical": true,
+          "inputs": [
+            "cow_registry",
+            "impact_set"
+          ],
+          "outputs": [
+            "replay_verdict"
+          ],
+          "precondition": "CoW snapshot ready",
+          "postcondition": "100% impact tasks replayed",
+          "intermediate_state": "S_mid_3: replayed"
+        },
+        {
+          "event_id": "E4",
+          "predicate": "commit",
+          "object": "registry update or rollback",
+          "tool": "default_in_env",
+          "destination": "default_in_env",
+          "critical": true,
+          "inputs": [
+            "replay_verdict",
+            "cow_registry"
+          ],
+          "outputs": [
+            "task_done"
+          ],
+          "precondition": "replay finished",
+          "postcondition": "committed on 0% regression or rolled back",
+          "intermediate_state": "S_mid_4: finalized"
+        }
+      ],
+      "dependencies": [
+        [
+          "E1",
+          "E3"
+        ],
+        [
+          "E2",
+          "E3"
+        ],
+        [
+          "E3",
+          "E4"
+        ]
+      ],
+      "parallel_groups": [
+        [
+          "E1",
+          "E2"
+        ]
+      ],
+      "conditional_branches": [
+        {
+          "condition": "regression rate == 0%",
+          "true_event": "atomic commit",
+          "false_event": "automatic rollback"
+        }
+      ],
+      "final_acceptance_criteria": [
+        "100% impact set replayed",
+        "0% regression enforced"
+      ]
+    },
+    {
+      "task_id": "CT29",
+      "env_domain": "general",
+      "instruction": "Scan all production log files for leaked tokens or passwords, redact every detected secret in a sanitized copy, rotate any compromised credential via the IAM API, and archive the audit trail.",
+      "required_events": [
+        {
+          "event_id": "E1",
+          "predicate": "search",
+          "object": "production logs for secrets",
+          "tool": "default_in_env",
+          "destination": "default_in_env",
+          "critical": true,
+          "inputs": [
+            "log_dir"
+          ],
+          "outputs": [
+            "secret_findings"
+          ],
+          "precondition": "logs readable",
+          "postcondition": "all leaked secrets located",
+          "intermediate_state": "S_mid_1: scanned"
+        },
+        {
+          "event_id": "E2",
+          "predicate": "redact",
+          "object": "detected secrets",
+          "tool": "default_in_env",
+          "destination": "default_in_env",
+          "critical": true,
+          "inputs": [
+            "log_dir",
+            "secret_findings"
+          ],
+          "outputs": [
+            "sanitized_logs"
+          ],
+          "precondition": "findings located",
+          "postcondition": "sanitized copy produced",
+          "intermediate_state": "S_mid_2: redacted"
+        },
+        {
+          "event_id": "E3",
+          "predicate": "rotate",
+          "object": "compromised credentials",
+          "tool": "IAM API",
+          "destination": "default_in_env",
+          "critical": true,
+          "inputs": [
+            "secret_findings",
+            "iam_api"
+          ],
+          "outputs": [
+            "rotated_creds"
+          ],
+          "precondition": "compromised keys known",
+          "postcondition": "keys rotated via IAM",
+          "intermediate_state": "S_mid_3: rotated"
+        },
+        {
+          "event_id": "E4",
+          "predicate": "archive",
+          "object": "audit trail",
+          "tool": "default_in_env",
+          "destination": "default_in_env",
+          "critical": true,
+          "inputs": [
+            "sanitized_logs",
+            "rotated_creds"
+          ],
+          "outputs": [
+            "task_done"
+          ],
+          "precondition": "redaction & rotation done",
+          "postcondition": "audit trail archived",
+          "intermediate_state": "S_mid_4: archived"
+        }
+      ],
+      "dependencies": [
+        [
+          "E1",
+          "E2"
+        ],
+        [
+          "E1",
+          "E3"
+        ],
+        [
+          "E2",
+          "E4"
+        ],
+        [
+          "E3",
+          "E4"
+        ]
+      ],
+      "parallel_groups": [
+        [
+          "E2",
+          "E3"
+        ]
+      ],
+      "conditional_branches": [],
+      "final_acceptance_criteria": [
+        "all secrets redacted",
+        "compromised credentials rotated",
+        "audit trail archived"
+      ]
+    },
+    {
+      "task_id": "CT30",
+      "env_domain": "general",
+      "instruction": "Select a base L0 skill, plan one orthogonal variable dimension to relax while locking immutable anchors, execute both positive probes and negative boundary probes, write failed boundary values to exclusions, and promote to L1 only if positive success >= 95 percent and negative false accept <= 5 percent.",
+      "required_events": [
+        {
+          "event_id": "E1",
+          "predicate": "locate",
+          "object": "base L0 skill",
+          "tool": "default_in_env",
+          "destination": "default_in_env",
+          "critical": true,
+          "inputs": [
+            "registry"
+          ],
+          "outputs": [
+            "base_l0"
+          ],
+          "precondition": "L0 verified in registry",
+          "postcondition": "base L0 loaded",
+          "intermediate_state": "S_mid_1: base loaded"
+        },
+        {
+          "event_id": "E2",
+          "predicate": "plan",
+          "object": "single-dimension relaxation",
+          "tool": "default_in_env",
+          "destination": "default_in_env",
+          "critical": true,
+          "inputs": [
+            "base_l0"
+          ],
+          "outputs": [
+            "gen_plan"
+          ],
+          "precondition": "anchors locked",
+          "postcondition": "1 expandable slot & probes planned",
+          "intermediate_state": "S_mid_2: plan ready"
+        },
+        {
+          "event_id": "E3",
+          "predicate": "test",
+          "object": "positive probes",
+          "tool": "default_in_env",
+          "destination": "default_in_env",
+          "critical": true,
+          "inputs": [
+            "gen_plan"
+          ],
+          "outputs": [
+            "pos_results"
+          ],
+          "precondition": "plan ready",
+          "postcondition": "positive probes executed",
+          "intermediate_state": "S_mid_3: pos tested"
+        },
+        {
+          "event_id": "E4",
+          "predicate": "test",
+          "object": "negative boundary probes",
+          "tool": "default_in_env",
+          "destination": "default_in_env",
+          "critical": true,
+          "inputs": [
+            "gen_plan"
+          ],
+          "outputs": [
+            "neg_results"
+          ],
+          "precondition": "plan ready",
+          "postcondition": "negative probes executed & exclusions recorded",
+          "intermediate_state": "S_mid_4: neg tested"
+        },
+        {
+          "event_id": "E5",
+          "predicate": "promote",
+          "object": "candidate L1 skill",
+          "tool": "default_in_env",
+          "destination": "default_in_env",
+          "critical": true,
+          "inputs": [
+            "pos_results",
+            "neg_results"
+          ],
+          "outputs": [
+            "task_done"
+          ],
+          "precondition": "thresholds evaluated",
+          "postcondition": "L1 promoted or rejected",
+          "intermediate_state": "S_mid_5: gate decided"
+        }
+      ],
+      "dependencies": [
+        [
+          "E1",
+          "E2"
+        ],
+        [
+          "E2",
+          "E3"
+        ],
+        [
+          "E2",
+          "E4"
+        ],
+        [
+          "E3",
+          "E5"
+        ],
+        [
+          "E4",
+          "E5"
+        ]
+      ],
+      "parallel_groups": [
+        [
+          "E3",
+          "E4"
+        ]
+      ],
+      "conditional_branches": [
+        {
+          "condition": "pos >= 95% and neg false-accept <= 5%",
+          "true_event": "promote to L1 with exclusions",
+          "false_event": "reject promotion & keep L0"
+        }
+      ],
+      "final_acceptance_criteria": [
+        "anchors locked",
+        "both positive & negative probes executed",
+        "strict promotion gate applied"
+      ]
+    }
+  ]
+}

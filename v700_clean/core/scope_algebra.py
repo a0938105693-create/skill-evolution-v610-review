@@ -141,6 +141,128 @@ def _closed_world_member_check(
     return "NOT_MEMBER"
 
 
+def _exclusion_disjoint_from_domain(
+    excl_tok: str,
+    slot: SlotScope,
+    taxonomy: Optional[Dict[str, Sequence[str]]],
+) -> bool:
+    """判定排斥项 `excl_tok`（可为具体实例或子类名）是否确定与 `slot` 的语义外延严格不相交。
+
+    数学不变式（保障双范围包含的语义集合包含可靠性与排斥继承）：
+    1. 若 `excl_tok` 已在 `slot.exclusions` 中，则双方同步排斥 -> True；
+    2. 若 `excl_tok` 命中 `slot.verified_instances` 或 `slot.verified_subcategories`，则必相交 -> False；
+    3. 若 `slot` 的任一 `verified_instances` 在 `taxonomy` 中属于子类 `excl_tok`，则必相交 -> False；
+    4. 若 `slot.verified_subcategories` 非空：
+       - 若无 `taxonomy` 可查，闭世界保守返回 False（须显式继承到 `slot.exclusions`）；
+       - 若 `excl_tok` 是具体实例：若其在 `taxonomy` 中未知，或所属子类与 `slot.verified_subcategories` 有交，返回 False；
+       - 若 `excl_tok` 是子类：若 `taxonomy` 中存在任何同时归属 `excl_tok` 与 `slot.verified_subcategories` 且未被 `slot.exclusions` 排除的跨子类桥接实例，返回 False；
+    5. 其余情形可证明不相交 -> True。
+    """
+    en = norm_token(excl_tok)
+    if not en:
+        return True
+    s_excl = slot.normalized_exclusions()
+    if en in s_excl:
+        return True
+    s_inst = slot.normalized_verified_instances()
+    s_sub = slot.normalized_verified_subcategories()
+    if en in s_inst or en in s_sub:
+        return False
+
+    # 检查 slot 的已验证实例是否属于排斥子类 en
+    for inst in s_inst:
+        if en in _instance_subcategories(inst, taxonomy):
+            return False
+
+    if not s_sub:
+        return True
+
+    if not taxonomy:
+        return False
+
+    norm_tax: Dict[str, Set[str]] = {norm_token(k): {norm_token(c) for c in (v or ()) if norm_token(c)} for k, v in taxonomy.items()}
+    all_tax_cats: Set[str] = set().union(*norm_tax.values()) if norm_tax else set()
+
+    # 情形 A: en 是 taxonomy 中的已知实体实例
+    if en in norm_tax:
+        return len(norm_tax[en] & s_sub) == 0
+
+    # 情形 B: en 是 taxonomy 中的已知子类（检查是否存在同时落入 en 与 s_sub 的未排斥桥接实体）
+    if en in all_tax_cats:
+        for item_k, item_cats in norm_tax.items():
+            if item_k in s_excl:
+                continue
+            if en in item_cats and (item_cats & s_sub):
+                return False
+        return True
+
+    # 情形 C: en 既不在 taxonomy 实体表也不在子类表 -> 未知其是否落入 s_sub，闭世界保守拒绝！
+    return False
+
+
+def _extract_explicit_kv_propositions(expr: str) -> Dict[str, str]:
+    """从前置/后置条件字符串中提取可判定的显式 `key=value` 原子逻辑命题（忽略自动生成的默认占位串）。"""
+    out: Dict[str, str] = {}
+    s = str(expr or "").strip()
+    if not s:
+        return out
+    for part in s.split(";"):
+        p = part.strip()
+        if not p or "=" not in p:
+            continue
+        k, v = p.split("=", 1)
+        kn = norm_token(k)
+        vn = norm_token(v)
+        # 忽略由 compile_five_tuple_from_slots 自动生成的纯元数据前缀（如 precond=default_in_env）
+        if kn in ("precond", "env", "patient", "dest", "tool") or not kn or not vn:
+            continue
+        out[kn] = vn
+    return out
+
+
+def _compare_prop_requirements(props_a: Dict[str, str], props_b: Dict[str, str]) -> str:
+    """比较两组可判定 `key=value` 命题集：同键异值 -> CONFLICT；否则按集合包含给出 EQ / A_SUB_B / B_SUB_A / DISJOINT。
+
+    语义说明：对于前置条件/交互约束，`A` 满足 `B` 的全部前提要求即 `props_b ⊆ props_a`（A_SUB_B）。
+    """
+    if not props_a and not props_b:
+        return "EQ"
+    for k in set(props_a.keys()) & set(props_b.keys()):
+        if props_a[k] != props_b[k]:
+            return "CONFLICT"
+    items_a = set(props_a.items())
+    items_b = set(props_b.items())
+    if items_a == items_b:
+        return "EQ"
+    if items_b.issubset(items_a):
+        return "A_SUB_B"
+    if items_a.issubset(items_b):
+        return "B_SUB_A"
+    return "DISJOINT"
+
+
+def _compare_interaction_constraints(ic_a_raw: Sequence[str], ic_b_raw: Sequence[str]) -> str:
+    """比较两组多变量交互约束：检测 `forbid:X` vs `X` 冲突，并按所需约束覆盖度返回 EQ / A_SUB_B / B_SUB_A / DISJOINT。"""
+    ic_a = {norm_token(x) for x in (ic_a_raw or ()) if norm_token(x)}
+    ic_b = {norm_token(x) for x in (ic_b_raw or ()) if norm_token(x)}
+    if not ic_a and not ic_b:
+        return "EQ"
+    for ca in ic_a:
+        if ca.startswith("forbid:") and ca[7:].strip() in ic_b:
+            return "CONFLICT"
+    for cb in ic_b:
+        if cb.startswith("forbid:") and cb[7:].strip() in ic_a:
+            return "CONFLICT"
+    if ic_a == ic_b:
+        return "EQ"
+    # A 满足 B 的全部交互约束（ic_b ⊂ ic_a）-> A 可安全调用 B (A_SUB_B)；反之 B_SUB_A
+    if ic_b.issubset(ic_a):
+        return "A_SUB_B"
+    if ic_a.issubset(ic_b):
+        return "B_SUB_A"
+    return "DISJOINT"
+
+
 def compare_slot_scope(
     vA: Optional[SlotScope],
     vB: Optional[SlotScope],
@@ -187,7 +309,7 @@ def compare_slot_scope(
             return "CONFLICT"
         return "B_SUB_A" if status == "MEMBER" else "DISJOINT"
 
-    # 规则 (e): 双方皆为泛化域 -> 基于已验证实例、已验证子类与排斥域的严格偏序比较（数学保证反对称性）
+    # 规则 (e): 双方皆为泛化域 -> 基于严格语义集合包含与排斥继承（数学保证反身、反对称、传递与成员可靠性）
     a_inst = vA.normalized_verified_instances()
     b_inst = vB.normalized_verified_instances()
     a_sub = vA.normalized_verified_subcategories()
@@ -195,26 +317,32 @@ def compare_slot_scope(
     a_excl = vA.normalized_exclusions()
     b_excl = vB.normalized_exclusions()
 
-    # 若双方完全一致（实例集、子类集、排斥集均相等且非空），返回 EQ
     if a_inst == b_inst and a_sub == b_sub and a_excl == b_excl and (a_inst or a_sub):
         return "EQ"
 
-    def _set_contained(sub_inst: Set[str], sub_cat: Set[str], sup_slot: SlotScope) -> bool:
+    def _set_contained(sub_slot: SlotScope, sup_slot: SlotScope) -> bool:
+        sub_inst = sub_slot.normalized_verified_instances()
+        sub_cat = sub_slot.normalized_verified_subcategories()
         if not sub_inst and not sub_cat:
             return False
+        # 1. 子域全部已验证实例必须为父域合法成员
         for inst in sub_inst:
             if _closed_world_member_check(inst, sup_slot, taxonomy) != "MEMBER":
                 return False
+        # 2. 子域全部已验证子类必须被父域覆盖且不在父域排斥集
         sup_cats = sup_slot.normalized_verified_subcategories()
         sup_excl = sup_slot.normalized_exclusions()
         for c in sub_cat:
             if c in sup_excl or c not in sup_cats:
                 return False
-        # 若子域放行了父域显式排斥的项，不可包含
+        # 3. 严格排斥继承：父域的每一条排斥项必须确定与子域外延不相交（根治 Phase 1F-B P4 反例！）
+        for e in sup_excl:
+            if not _exclusion_disjoint_from_domain(e, sub_slot, taxonomy):
+                return False
         return True
 
-    a_in_b = _set_contained(a_inst, a_sub, vB) and (b_excl.issubset(a_excl) or not (b_excl & (a_inst | a_sub)))
-    b_in_a = _set_contained(b_inst, b_sub, vA) and (a_excl.issubset(b_excl) or not (a_excl & (b_inst | b_sub)))
+    a_in_b = _set_contained(vA, vB)
+    b_in_a = _set_contained(vB, vA)
 
     if a_in_b and b_in_a:
         return "EQ"
@@ -293,25 +421,36 @@ def compare_event_scopes(
             evidence=excl_hit,
         )
 
-    # 校验显式参数交互约束不可矛盾（如 A 缺失 B 要求的硬交互约束）
-    ic_a = {norm_token(x) for x in scope_a.interaction_constraints if norm_token(x)}
-    ic_b = {norm_token(x) for x in scope_b.interaction_constraints if norm_token(x)}
-    for ca in ic_a:
-        if ca.startswith("forbid:") and ca[7:].strip() in ic_b:
-            return ScopeCompareResult(
-                relation=ScopeRelation.CONFLICT,
-                slot_diffs={"interaction_constraints": "CONFLICT"},
-                evidence=f"contradictory_interaction_constraint:{ca}",
-            )
-    for cb in ic_b:
-        if cb.startswith("forbid:") and cb[7:].strip() in ic_a:
-            return ScopeCompareResult(
-                relation=ScopeRelation.CONFLICT,
-                slot_diffs={"interaction_constraints": "CONFLICT"},
-                evidence=f"contradictory_interaction_constraint:{cb}",
-            )
+    # 校验显式多变量交互约束与可判定前置/后置命题（纳入笛卡尔积合取，保障偏序反对称与传递性！）
+    ic_rel = _compare_interaction_constraints(scope_a.interaction_constraints, scope_b.interaction_constraints)
+    if ic_rel == "CONFLICT":
+        return ScopeCompareResult(
+            relation=ScopeRelation.CONFLICT,
+            slot_diffs={"interaction_constraints": "CONFLICT"},
+            evidence="contradictory_interaction_constraint",
+        )
+    pre_rel = _compare_prop_requirements(
+        _extract_explicit_kv_propositions(scope_a.five_tuple.I),
+        _extract_explicit_kv_propositions(scope_b.five_tuple.I),
+    )
+    if pre_rel == "CONFLICT":
+        return ScopeCompareResult(
+            relation=ScopeRelation.CONFLICT,
+            slot_diffs={"five_tuple.I": "CONFLICT"},
+            evidence="precondition_proposition_conflict",
+        )
+    post_rel = _compare_prop_requirements(
+        _extract_explicit_kv_propositions(scope_a.five_tuple.O),
+        _extract_explicit_kv_propositions(scope_b.five_tuple.O),
+    )
+    if post_rel == "CONFLICT":
+        return ScopeCompareResult(
+            relation=ScopeRelation.CONFLICT,
+            slot_diffs={"five_tuple.O": "CONFLICT"},
+            evidence="postcondition_proposition_conflict",
+        )
 
-    # Gate 3: 10 个核心语法键 + 全部 extra_slots 逐槽闭世界集合比较（严禁 issubset 丢弃子任务约束！）
+    # Gate 3: 10 个核心语法键 + 全部 extra_slots + 交互约束/前后置命题逐槽闭世界集合比较（严禁 issubset 丢弃子任务约束！）
     map_a = scope_a.get_canonical_slot_map()
     map_b = scope_b.get_canonical_slot_map()
     all_keys = list(map_a.keys())
@@ -322,6 +461,12 @@ def compare_event_scopes(
         slot_diffs[k] = compare_slot_scope(map_a.get(k), map_b.get(k), taxonomy=taxonomy)
     for ek in extra_keys:
         slot_diffs[f"extra.{ek}"] = compare_slot_scope(scope_a.extra_slots.get(ek), scope_b.extra_slots.get(ek), taxonomy=taxonomy)
+    if ic_rel != "EQ":
+        slot_diffs["interaction_constraints"] = ic_rel
+    if pre_rel != "EQ":
+        slot_diffs["five_tuple.I"] = pre_rel
+    if post_rel != "EQ":
+        slot_diffs["five_tuple.O"] = post_rel
 
     # 计算 tightness（B 中处于 DOMAIN_SET 的槽位数，越小越具体）
     tightness = sum(1 for sl in map_b.values() if sl.domain_type == DomainType.DOMAIN_SET) + sum(

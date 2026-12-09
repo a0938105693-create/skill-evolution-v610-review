@@ -1,0 +1,2124 @@
+[
+  {
+    "id": "PROP_001_P4_direction_and_semantic_inclusion_soundness",
+    "input": {
+      "property": "P4_direction_and_semantic_inclusion_soundness",
+      "case": 1,
+      "member_x": "item_c",
+      "member_tax": [
+        "cat_beta"
+      ],
+      "A": {
+        "raw_phrase": "",
+        "canonical_value": "$var.object",
+        "domain_type": "domain_set",
+        "semantic_role": "object",
+        "var_type": "Any",
+        "domain_desc": "A",
+        "verified_subcategories": [
+          "cat_beta"
+        ],
+        "unverified_subcategories": [],
+        "exclusions": [],
+        "verified_instances": [
+          "item_d",
+          "item_h"
+        ],
+        "provenance": {
+          "item_d": [
+            "t"
+          ],
+          "item_h": [
+            "t"
+          ],
+          "cat_beta": [
+            "t"
+          ]
+        },
+        "is_task_arg": true,
+        "slot_name": ""
+      },
+      "B": {
+        "raw_phrase": "",
+        "canonical_value": "$var.object",
+        "domain_type": "domain_set",
+        "semantic_role": "object",
+        "var_type": "Any",
+        "domain_desc": "B",
+        "verified_subcategories": [
+          "cat_beta"
+        ],
+        "unverified_subcategories": [],
+        "exclusions": [
+          "item_c"
+        ],
+        "verified_instances": [
+          "item_a",
+          "item_d",
+          "item_h"
+        ],
+        "provenance": {
+          "item_a": [
+            "t"
+          ],
+          "item_d": [
+            "t"
+          ],
+          "item_h": [
+            "t"
+          ],
+          "cat_beta": [
+            "t"
+          ]
+        },
+        "is_task_arg": true,
+        "slot_name": ""
+      },
+      "rel_AB": "A_CONTAINED_IN_B",
+      "rel_xA": "A_CONTAINED_IN_B",
+      "rel_xB": "CONFLICT"
+    },
+    "actual_output": "CONFLICT",
+    "intermediate_structure": {
+      "member_x": "item_c",
+      "A": {
+        "raw_phrase": "",
+        "canonical_value": "$var.object",
+        "domain_type": "domain_set",
+        "semantic_role": "object",
+        "var_type": "Any",
+        "domain_desc": "A",
+        "verified_subcategories": [
+          "cat_beta"
+        ],
+        "unverified_subcategories": [],
+        "exclusions": [],
+        "verified_instances": [
+          "item_d",
+          "item_h"
+        ],
+        "provenance": {
+          "item_d": [
+            "t"
+          ],
+          "item_h": [
+            "t"
+          ],
+          "cat_beta": [
+            "t"
+          ]
+        },
+        "is_task_arg": true,
+        "slot_name": ""
+      },
+      "B": {
+        "raw_phrase": "",
+        "canonical_value": "$var.object",
+        "domain_type": "domain_set",
+        "semantic_role": "object",
+        "var_type": "Any",
+        "domain_desc": "B",
+        "verified_subcategories": [
+          "cat_beta"
+        ],
+        "unverified_subcategories": [],
+        "exclusions": [
+          "item_c"
+        ],
+        "verified_instances": [
+          "item_a",
+          "item_d",
+          "item_h"
+        ],
+        "provenance": {
+          "item_a": [
+            "t"
+          ],
+          "item_d": [
+            "t"
+          ],
+          "item_h": [
+            "t"
+          ],
+          "cat_beta": [
+            "t"
+          ]
+        },
+        "is_task_arg": true,
+        "slot_name": ""
+      }
+    },
+    "expected_structure": "partial_order_or_semantic_inclusion_invariant",
+    "diff": [
+      "property_violation:P4_direction_and_semantic_inclusion_soundness"
+    ],
+    "category": "scope_algebra_error",
+    "root_cause": "Scope algebra property violated: P4_direction_and_semantic_inclusion_soundness"
+  },
+  {
+    "id": "PROP_002_P4_direction_and_semantic_inclusion_soundness",
+    "input": {
+      "property": "P4_direction_and_semantic_inclusion_soundness",
+      "case": 2,
+      "member_x": "item_e",
+      "member_tax": [
+        "cat_gamma"
+      ],
+      "A": {
+        "raw_phrase": "",
+        "canonical_value": "$var.object",
+        "domain_type": "domain_set",
+        "semantic_role": "object",
+        "var_type": "Any",
+        "domain_desc": "A",
+        "verified_subcategories": [
+          "cat_beta",
+          "cat_gamma"
+        ],
+        "unverified_subcategories": [],
+        "exclusions": [
+          "item_h"
+        ],
+        "verified_instances": [
+          "item_b",
+          "item_d"
+        ],
+        "provenance": {
+          "item_b": [
+            "t"
+          ],
+          "item_d": [
+            "t"
+          ],
+          "cat_beta": [
+            "t"
+          ],
+          "cat_gamma": [
+            "t"
+          ]
+        },
+        "is_task_arg": true,
+        "slot_name": ""
+      },
+      "B": {
+        "raw_phrase": "",
+        "canonical_value": "$var.object",
+        "domain_type": "domain_set",
+        "semantic_role": "object",
+        "var_type": "Any",
+        "domain_desc": "B",
+        "verified_subcategories": [
+          "cat_beta",
+          "cat_gamma"
+        ],
+        "unverified_subcategories": [],
+        "exclusions": [
+          "item_e"
+        ],
+        "verified_instances": [
+          "item_b",
+          "item_d"
+        ],
+        "provenance": {
+          "item_b": [
+            "t"
+          ],
+          "item_d": [
+            "t"
+          ],
+          "cat_beta": [
+            "t"
+          ],
+          "cat_gamma": [
+            "t"
+          ]
+        },
+        "is_task_arg": true,
+        "slot_name": ""
+      },
+      "rel_AB": "EXACT_MATCH",
+      "rel_xA": "A_CONTAINED_IN_B",
+      "rel_xB": "CONFLICT"
+    },
+    "actual_output": "CONFLICT",
+    "intermediate_structure": {
+      "member_x": "item_e",
+      "A": {
+        "raw_phrase": "",
+        "canonical_value": "$var.object",
+        "domain_type": "domain_set",
+        "semantic_role": "object",
+        "var_type": "Any",
+        "domain_desc": "A",
+        "verified_subcategories": [
+          "cat_beta",
+          "cat_gamma"
+        ],
+        "unverified_subcategories": [],
+        "exclusions": [
+          "item_h"
+        ],
+        "verified_instances": [
+          "item_b",
+          "item_d"
+        ],
+        "provenance": {
+          "item_b": [
+            "t"
+          ],
+          "item_d": [
+            "t"
+          ],
+          "cat_beta": [
+            "t"
+          ],
+          "cat_gamma": [
+            "t"
+          ]
+        },
+        "is_task_arg": true,
+        "slot_name": ""
+      },
+      "B": {
+        "raw_phrase": "",
+        "canonical_value": "$var.object",
+        "domain_type": "domain_set",
+        "semantic_role": "object",
+        "var_type": "Any",
+        "domain_desc": "B",
+        "verified_subcategories": [
+          "cat_beta",
+          "cat_gamma"
+        ],
+        "unverified_subcategories": [],
+        "exclusions": [
+          "item_e"
+        ],
+        "verified_instances": [
+          "item_b",
+          "item_d"
+        ],
+        "provenance": {
+          "item_b": [
+            "t"
+          ],
+          "item_d": [
+            "t"
+          ],
+          "cat_beta": [
+            "t"
+          ],
+          "cat_gamma": [
+            "t"
+          ]
+        },
+        "is_task_arg": true,
+        "slot_name": ""
+      }
+    },
+    "expected_structure": "partial_order_or_semantic_inclusion_invariant",
+    "diff": [
+      "property_violation:P4_direction_and_semantic_inclusion_soundness"
+    ],
+    "category": "scope_algebra_error",
+    "root_cause": "Scope algebra property violated: P4_direction_and_semantic_inclusion_soundness"
+  },
+  {
+    "id": "PROP_003_P4_direction_and_semantic_inclusion_soundness",
+    "input": {
+      "property": "P4_direction_and_semantic_inclusion_soundness",
+      "case": 4,
+      "member_x": "item_e",
+      "member_tax": [
+        "cat_gamma"
+      ],
+      "A": {
+        "raw_phrase": "",
+        "canonical_value": "$var.object",
+        "domain_type": "domain_set",
+        "semantic_role": "object",
+        "var_type": "Any",
+        "domain_desc": "A",
+        "verified_subcategories": [
+          "cat_beta",
+          "cat_gamma"
+        ],
+        "unverified_subcategories": [],
+        "exclusions": [
+          "item_b"
+        ],
+        "verified_instances": [
+          "item_d",
+          "item_g"
+        ],
+        "provenance": {
+          "item_d": [
+            "t"
+          ],
+          "item_g": [
+            "t"
+          ],
+          "cat_beta": [
+            "t"
+          ],
+          "cat_gamma": [
+            "t"
+          ]
+        },
+        "is_task_arg": true,
+        "slot_name": ""
+      },
+      "B": {
+        "raw_phrase": "",
+        "canonical_value": "$var.object",
+        "domain_type": "domain_set",
+        "semantic_role": "object",
+        "var_type": "Any",
+        "domain_desc": "B",
+        "verified_subcategories": [
+          "cat_alpha",
+          "cat_beta",
+          "cat_gamma"
+        ],
+        "unverified_subcategories": [],
+        "exclusions": [
+          "item_e"
+        ],
+        "verified_instances": [
+          "item_d",
+          "item_g"
+        ],
+        "provenance": {
+          "item_d": [
+            "t"
+          ],
+          "item_g": [
+            "t"
+          ],
+          "cat_alpha": [
+            "t"
+          ],
+          "cat_beta": [
+            "t"
+          ],
+          "cat_gamma": [
+            "t"
+          ]
+        },
+        "is_task_arg": true,
+        "slot_name": ""
+      },
+      "rel_AB": "A_CONTAINED_IN_B",
+      "rel_xA": "A_CONTAINED_IN_B",
+      "rel_xB": "CONFLICT"
+    },
+    "actual_output": "CONFLICT",
+    "intermediate_structure": {
+      "member_x": "item_e",
+      "A": {
+        "raw_phrase": "",
+        "canonical_value": "$var.object",
+        "domain_type": "domain_set",
+        "semantic_role": "object",
+        "var_type": "Any",
+        "domain_desc": "A",
+        "verified_subcategories": [
+          "cat_beta",
+          "cat_gamma"
+        ],
+        "unverified_subcategories": [],
+        "exclusions": [
+          "item_b"
+        ],
+        "verified_instances": [
+          "item_d",
+          "item_g"
+        ],
+        "provenance": {
+          "item_d": [
+            "t"
+          ],
+          "item_g": [
+            "t"
+          ],
+          "cat_beta": [
+            "t"
+          ],
+          "cat_gamma": [
+            "t"
+          ]
+        },
+        "is_task_arg": true,
+        "slot_name": ""
+      },
+      "B": {
+        "raw_phrase": "",
+        "canonical_value": "$var.object",
+        "domain_type": "domain_set",
+        "semantic_role": "object",
+        "var_type": "Any",
+        "domain_desc": "B",
+        "verified_subcategories": [
+          "cat_alpha",
+          "cat_beta",
+          "cat_gamma"
+        ],
+        "unverified_subcategories": [],
+        "exclusions": [
+          "item_e"
+        ],
+        "verified_instances": [
+          "item_d",
+          "item_g"
+        ],
+        "provenance": {
+          "item_d": [
+            "t"
+          ],
+          "item_g": [
+            "t"
+          ],
+          "cat_alpha": [
+            "t"
+          ],
+          "cat_beta": [
+            "t"
+          ],
+          "cat_gamma": [
+            "t"
+          ]
+        },
+        "is_task_arg": true,
+        "slot_name": ""
+      }
+    },
+    "expected_structure": "partial_order_or_semantic_inclusion_invariant",
+    "diff": [
+      "property_violation:P4_direction_and_semantic_inclusion_soundness"
+    ],
+    "category": "scope_algebra_error",
+    "root_cause": "Scope algebra property violated: P4_direction_and_semantic_inclusion_soundness"
+  },
+  {
+    "id": "PROP_004_P4_direction_and_semantic_inclusion_soundness",
+    "input": {
+      "property": "P4_direction_and_semantic_inclusion_soundness",
+      "case": 5,
+      "member_x": "item_b",
+      "member_tax": [
+        "cat_alpha"
+      ],
+      "A": {
+        "raw_phrase": "",
+        "canonical_value": "$var.object",
+        "domain_type": "domain_set",
+        "semantic_role": "object",
+        "var_type": "Any",
+        "domain_desc": "A",
+        "verified_subcategories": [
+          "cat_alpha"
+        ],
+        "unverified_subcategories": [],
+        "exclusions": [],
+        "verified_instances": [
+          "item_e"
+        ],
+        "provenance": {
+          "item_e": [
+            "t"
+          ],
+          "cat_alpha": [
+            "t"
+          ]
+        },
+        "is_task_arg": true,
+        "slot_name": ""
+      },
+      "B": {
+        "raw_phrase": "",
+        "canonical_value": "$var.object",
+        "domain_type": "domain_set",
+        "semantic_role": "object",
+        "var_type": "Any",
+        "domain_desc": "B",
+        "verified_subcategories": [
+          "cat_alpha"
+        ],
+        "unverified_subcategories": [],
+        "exclusions": [
+          "item_b"
+        ],
+        "verified_instances": [
+          "item_c",
+          "item_e"
+        ],
+        "provenance": {
+          "item_c": [
+            "t"
+          ],
+          "item_e": [
+            "t"
+          ],
+          "cat_alpha": [
+            "t"
+          ]
+        },
+        "is_task_arg": true,
+        "slot_name": ""
+      },
+      "rel_AB": "A_CONTAINED_IN_B",
+      "rel_xA": "A_CONTAINED_IN_B",
+      "rel_xB": "CONFLICT"
+    },
+    "actual_output": "CONFLICT",
+    "intermediate_structure": {
+      "member_x": "item_b",
+      "A": {
+        "raw_phrase": "",
+        "canonical_value": "$var.object",
+        "domain_type": "domain_set",
+        "semantic_role": "object",
+        "var_type": "Any",
+        "domain_desc": "A",
+        "verified_subcategories": [
+          "cat_alpha"
+        ],
+        "unverified_subcategories": [],
+        "exclusions": [],
+        "verified_instances": [
+          "item_e"
+        ],
+        "provenance": {
+          "item_e": [
+            "t"
+          ],
+          "cat_alpha": [
+            "t"
+          ]
+        },
+        "is_task_arg": true,
+        "slot_name": ""
+      },
+      "B": {
+        "raw_phrase": "",
+        "canonical_value": "$var.object",
+        "domain_type": "domain_set",
+        "semantic_role": "object",
+        "var_type": "Any",
+        "domain_desc": "B",
+        "verified_subcategories": [
+          "cat_alpha"
+        ],
+        "unverified_subcategories": [],
+        "exclusions": [
+          "item_b"
+        ],
+        "verified_instances": [
+          "item_c",
+          "item_e"
+        ],
+        "provenance": {
+          "item_c": [
+            "t"
+          ],
+          "item_e": [
+            "t"
+          ],
+          "cat_alpha": [
+            "t"
+          ]
+        },
+        "is_task_arg": true,
+        "slot_name": ""
+      }
+    },
+    "expected_structure": "partial_order_or_semantic_inclusion_invariant",
+    "diff": [
+      "property_violation:P4_direction_and_semantic_inclusion_soundness"
+    ],
+    "category": "scope_algebra_error",
+    "root_cause": "Scope algebra property violated: P4_direction_and_semantic_inclusion_soundness"
+  },
+  {
+    "id": "PROP_005_P4_direction_and_semantic_inclusion_soundness",
+    "input": {
+      "property": "P4_direction_and_semantic_inclusion_soundness",
+      "case": 15,
+      "member_x": "item_f",
+      "member_tax": [
+        "cat_gamma"
+      ],
+      "A": {
+        "raw_phrase": "",
+        "canonical_value": "$var.object",
+        "domain_type": "domain_set",
+        "semantic_role": "object",
+        "var_type": "Any",
+        "domain_desc": "A",
+        "verified_subcategories": [
+          "cat_beta",
+          "cat_gamma"
+        ],
+        "unverified_subcategories": [],
+        "exclusions": [],
+        "verified_instances": [
+          "item_d",
+          "item_h"
+        ],
+        "provenance": {
+          "item_d": [
+            "t"
+          ],
+          "item_h": [
+            "t"
+          ],
+          "cat_beta": [
+            "t"
+          ],
+          "cat_gamma": [
+            "t"
+          ]
+        },
+        "is_task_arg": true,
+        "slot_name": ""
+      },
+      "B": {
+        "raw_phrase": "",
+        "canonical_value": "$var.object",
+        "domain_type": "domain_set",
+        "semantic_role": "object",
+        "var_type": "Any",
+        "domain_desc": "B",
+        "verified_subcategories": [
+          "cat_beta",
+          "cat_gamma"
+        ],
+        "unverified_subcategories": [],
+        "exclusions": [
+          "item_f"
+        ],
+        "verified_instances": [
+          "item_d",
+          "item_h"
+        ],
+        "provenance": {
+          "item_d": [
+            "t"
+          ],
+          "item_h": [
+            "t"
+          ],
+          "cat_beta": [
+            "t"
+          ],
+          "cat_gamma": [
+            "t"
+          ]
+        },
+        "is_task_arg": true,
+        "slot_name": ""
+      },
+      "rel_AB": "EXACT_MATCH",
+      "rel_xA": "A_CONTAINED_IN_B",
+      "rel_xB": "CONFLICT"
+    },
+    "actual_output": "CONFLICT",
+    "intermediate_structure": {
+      "member_x": "item_f",
+      "A": {
+        "raw_phrase": "",
+        "canonical_value": "$var.object",
+        "domain_type": "domain_set",
+        "semantic_role": "object",
+        "var_type": "Any",
+        "domain_desc": "A",
+        "verified_subcategories": [
+          "cat_beta",
+          "cat_gamma"
+        ],
+        "unverified_subcategories": [],
+        "exclusions": [],
+        "verified_instances": [
+          "item_d",
+          "item_h"
+        ],
+        "provenance": {
+          "item_d": [
+            "t"
+          ],
+          "item_h": [
+            "t"
+          ],
+          "cat_beta": [
+            "t"
+          ],
+          "cat_gamma": [
+            "t"
+          ]
+        },
+        "is_task_arg": true,
+        "slot_name": ""
+      },
+      "B": {
+        "raw_phrase": "",
+        "canonical_value": "$var.object",
+        "domain_type": "domain_set",
+        "semantic_role": "object",
+        "var_type": "Any",
+        "domain_desc": "B",
+        "verified_subcategories": [
+          "cat_beta",
+          "cat_gamma"
+        ],
+        "unverified_subcategories": [],
+        "exclusions": [
+          "item_f"
+        ],
+        "verified_instances": [
+          "item_d",
+          "item_h"
+        ],
+        "provenance": {
+          "item_d": [
+            "t"
+          ],
+          "item_h": [
+            "t"
+          ],
+          "cat_beta": [
+            "t"
+          ],
+          "cat_gamma": [
+            "t"
+          ]
+        },
+        "is_task_arg": true,
+        "slot_name": ""
+      }
+    },
+    "expected_structure": "partial_order_or_semantic_inclusion_invariant",
+    "diff": [
+      "property_violation:P4_direction_and_semantic_inclusion_soundness"
+    ],
+    "category": "scope_algebra_error",
+    "root_cause": "Scope algebra property violated: P4_direction_and_semantic_inclusion_soundness"
+  },
+  {
+    "id": "PROP_006_P4_direction_and_semantic_inclusion_soundness",
+    "input": {
+      "property": "P4_direction_and_semantic_inclusion_soundness",
+      "case": 17,
+      "member_x": "item_d",
+      "member_tax": [
+        "cat_beta"
+      ],
+      "A": {
+        "raw_phrase": "",
+        "canonical_value": "$var.object",
+        "domain_type": "domain_set",
+        "semantic_role": "object",
+        "var_type": "Any",
+        "domain_desc": "A",
+        "verified_subcategories": [
+          "cat_beta"
+        ],
+        "unverified_subcategories": [],
+        "exclusions": [],
+        "verified_instances": [
+          "item_g",
+          "item_h"
+        ],
+        "provenance": {
+          "item_g": [
+            "t"
+          ],
+          "item_h": [
+            "t"
+          ],
+          "cat_beta": [
+            "t"
+          ]
+        },
+        "is_task_arg": true,
+        "slot_name": ""
+      },
+      "B": {
+        "raw_phrase": "",
+        "canonical_value": "$var.object",
+        "domain_type": "domain_set",
+        "semantic_role": "object",
+        "var_type": "Any",
+        "domain_desc": "B",
+        "verified_subcategories": [
+          "cat_alpha",
+          "cat_beta"
+        ],
+        "unverified_subcategories": [],
+        "exclusions": [
+          "item_d"
+        ],
+        "verified_instances": [
+          "item_b",
+          "item_g",
+          "item_h"
+        ],
+        "provenance": {
+          "item_b": [
+            "t"
+          ],
+          "item_g": [
+            "t"
+          ],
+          "item_h": [
+            "t"
+          ],
+          "cat_alpha": [
+            "t"
+          ],
+          "cat_beta": [
+            "t"
+          ]
+        },
+        "is_task_arg": true,
+        "slot_name": ""
+      },
+      "rel_AB": "A_CONTAINED_IN_B",
+      "rel_xA": "A_CONTAINED_IN_B",
+      "rel_xB": "CONFLICT"
+    },
+    "actual_output": "CONFLICT",
+    "intermediate_structure": {
+      "member_x": "item_d",
+      "A": {
+        "raw_phrase": "",
+        "canonical_value": "$var.object",
+        "domain_type": "domain_set",
+        "semantic_role": "object",
+        "var_type": "Any",
+        "domain_desc": "A",
+        "verified_subcategories": [
+          "cat_beta"
+        ],
+        "unverified_subcategories": [],
+        "exclusions": [],
+        "verified_instances": [
+          "item_g",
+          "item_h"
+        ],
+        "provenance": {
+          "item_g": [
+            "t"
+          ],
+          "item_h": [
+            "t"
+          ],
+          "cat_beta": [
+            "t"
+          ]
+        },
+        "is_task_arg": true,
+        "slot_name": ""
+      },
+      "B": {
+        "raw_phrase": "",
+        "canonical_value": "$var.object",
+        "domain_type": "domain_set",
+        "semantic_role": "object",
+        "var_type": "Any",
+        "domain_desc": "B",
+        "verified_subcategories": [
+          "cat_alpha",
+          "cat_beta"
+        ],
+        "unverified_subcategories": [],
+        "exclusions": [
+          "item_d"
+        ],
+        "verified_instances": [
+          "item_b",
+          "item_g",
+          "item_h"
+        ],
+        "provenance": {
+          "item_b": [
+            "t"
+          ],
+          "item_g": [
+            "t"
+          ],
+          "item_h": [
+            "t"
+          ],
+          "cat_alpha": [
+            "t"
+          ],
+          "cat_beta": [
+            "t"
+          ]
+        },
+        "is_task_arg": true,
+        "slot_name": ""
+      }
+    },
+    "expected_structure": "partial_order_or_semantic_inclusion_invariant",
+    "diff": [
+      "property_violation:P4_direction_and_semantic_inclusion_soundness"
+    ],
+    "category": "scope_algebra_error",
+    "root_cause": "Scope algebra property violated: P4_direction_and_semantic_inclusion_soundness"
+  },
+  {
+    "id": "PROP_007_P4_direction_and_semantic_inclusion_soundness",
+    "input": {
+      "property": "P4_direction_and_semantic_inclusion_soundness",
+      "case": 19,
+      "member_x": "item_e",
+      "member_tax": [
+        "cat_gamma"
+      ],
+      "A": {
+        "raw_phrase": "",
+        "canonical_value": "$var.object",
+        "domain_type": "domain_set",
+        "semantic_role": "object",
+        "var_type": "Any",
+        "domain_desc": "A",
+        "verified_subcategories": [
+          "cat_alpha",
+          "cat_gamma"
+        ],
+        "unverified_subcategories": [],
+        "exclusions": [
+          "item_h"
+        ],
+        "verified_instances": [
+          "item_f"
+        ],
+        "provenance": {
+          "item_f": [
+            "t"
+          ],
+          "cat_alpha": [
+            "t"
+          ],
+          "cat_gamma": [
+            "t"
+          ]
+        },
+        "is_task_arg": true,
+        "slot_name": ""
+      },
+      "B": {
+        "raw_phrase": "",
+        "canonical_value": "$var.object",
+        "domain_type": "domain_set",
+        "semantic_role": "object",
+        "var_type": "Any",
+        "domain_desc": "B",
+        "verified_subcategories": [
+          "cat_alpha",
+          "cat_gamma"
+        ],
+        "unverified_subcategories": [],
+        "exclusions": [
+          "item_e"
+        ],
+        "verified_instances": [
+          "item_f",
+          "item_h"
+        ],
+        "provenance": {
+          "item_f": [
+            "t"
+          ],
+          "item_h": [
+            "t"
+          ],
+          "cat_alpha": [
+            "t"
+          ],
+          "cat_gamma": [
+            "t"
+          ]
+        },
+        "is_task_arg": true,
+        "slot_name": ""
+      },
+      "rel_AB": "A_CONTAINED_IN_B",
+      "rel_xA": "A_CONTAINED_IN_B",
+      "rel_xB": "CONFLICT"
+    },
+    "actual_output": "CONFLICT",
+    "intermediate_structure": {
+      "member_x": "item_e",
+      "A": {
+        "raw_phrase": "",
+        "canonical_value": "$var.object",
+        "domain_type": "domain_set",
+        "semantic_role": "object",
+        "var_type": "Any",
+        "domain_desc": "A",
+        "verified_subcategories": [
+          "cat_alpha",
+          "cat_gamma"
+        ],
+        "unverified_subcategories": [],
+        "exclusions": [
+          "item_h"
+        ],
+        "verified_instances": [
+          "item_f"
+        ],
+        "provenance": {
+          "item_f": [
+            "t"
+          ],
+          "cat_alpha": [
+            "t"
+          ],
+          "cat_gamma": [
+            "t"
+          ]
+        },
+        "is_task_arg": true,
+        "slot_name": ""
+      },
+      "B": {
+        "raw_phrase": "",
+        "canonical_value": "$var.object",
+        "domain_type": "domain_set",
+        "semantic_role": "object",
+        "var_type": "Any",
+        "domain_desc": "B",
+        "verified_subcategories": [
+          "cat_alpha",
+          "cat_gamma"
+        ],
+        "unverified_subcategories": [],
+        "exclusions": [
+          "item_e"
+        ],
+        "verified_instances": [
+          "item_f",
+          "item_h"
+        ],
+        "provenance": {
+          "item_f": [
+            "t"
+          ],
+          "item_h": [
+            "t"
+          ],
+          "cat_alpha": [
+            "t"
+          ],
+          "cat_gamma": [
+            "t"
+          ]
+        },
+        "is_task_arg": true,
+        "slot_name": ""
+      }
+    },
+    "expected_structure": "partial_order_or_semantic_inclusion_invariant",
+    "diff": [
+      "property_violation:P4_direction_and_semantic_inclusion_soundness"
+    ],
+    "category": "scope_algebra_error",
+    "root_cause": "Scope algebra property violated: P4_direction_and_semantic_inclusion_soundness"
+  },
+  {
+    "id": "PROP_008_P4_direction_and_semantic_inclusion_soundness",
+    "input": {
+      "property": "P4_direction_and_semantic_inclusion_soundness",
+      "case": 20,
+      "member_x": "item_c",
+      "member_tax": [
+        "cat_beta"
+      ],
+      "A": {
+        "raw_phrase": "",
+        "canonical_value": "$var.object",
+        "domain_type": "domain_set",
+        "semantic_role": "object",
+        "var_type": "Any",
+        "domain_desc": "A",
+        "verified_subcategories": [
+          "cat_beta",
+          "cat_gamma"
+        ],
+        "unverified_subcategories": [],
+        "exclusions": [],
+        "verified_instances": [
+          "item_e"
+        ],
+        "provenance": {
+          "item_e": [
+            "t"
+          ],
+          "cat_beta": [
+            "t"
+          ],
+          "cat_gamma": [
+            "t"
+          ]
+        },
+        "is_task_arg": true,
+        "slot_name": ""
+      },
+      "B": {
+        "raw_phrase": "",
+        "canonical_value": "$var.object",
+        "domain_type": "domain_set",
+        "semantic_role": "object",
+        "var_type": "Any",
+        "domain_desc": "B",
+        "verified_subcategories": [
+          "cat_beta",
+          "cat_gamma"
+        ],
+        "unverified_subcategories": [],
+        "exclusions": [
+          "item_c"
+        ],
+        "verified_instances": [
+          "item_d",
+          "item_e",
+          "item_g"
+        ],
+        "provenance": {
+          "item_d": [
+            "t"
+          ],
+          "item_e": [
+            "t"
+          ],
+          "item_g": [
+            "t"
+          ],
+          "cat_beta": [
+            "t"
+          ],
+          "cat_gamma": [
+            "t"
+          ]
+        },
+        "is_task_arg": true,
+        "slot_name": ""
+      },
+      "rel_AB": "EXACT_MATCH",
+      "rel_xA": "A_CONTAINED_IN_B",
+      "rel_xB": "CONFLICT"
+    },
+    "actual_output": "CONFLICT",
+    "intermediate_structure": {
+      "member_x": "item_c",
+      "A": {
+        "raw_phrase": "",
+        "canonical_value": "$var.object",
+        "domain_type": "domain_set",
+        "semantic_role": "object",
+        "var_type": "Any",
+        "domain_desc": "A",
+        "verified_subcategories": [
+          "cat_beta",
+          "cat_gamma"
+        ],
+        "unverified_subcategories": [],
+        "exclusions": [],
+        "verified_instances": [
+          "item_e"
+        ],
+        "provenance": {
+          "item_e": [
+            "t"
+          ],
+          "cat_beta": [
+            "t"
+          ],
+          "cat_gamma": [
+            "t"
+          ]
+        },
+        "is_task_arg": true,
+        "slot_name": ""
+      },
+      "B": {
+        "raw_phrase": "",
+        "canonical_value": "$var.object",
+        "domain_type": "domain_set",
+        "semantic_role": "object",
+        "var_type": "Any",
+        "domain_desc": "B",
+        "verified_subcategories": [
+          "cat_beta",
+          "cat_gamma"
+        ],
+        "unverified_subcategories": [],
+        "exclusions": [
+          "item_c"
+        ],
+        "verified_instances": [
+          "item_d",
+          "item_e",
+          "item_g"
+        ],
+        "provenance": {
+          "item_d": [
+            "t"
+          ],
+          "item_e": [
+            "t"
+          ],
+          "item_g": [
+            "t"
+          ],
+          "cat_beta": [
+            "t"
+          ],
+          "cat_gamma": [
+            "t"
+          ]
+        },
+        "is_task_arg": true,
+        "slot_name": ""
+      }
+    },
+    "expected_structure": "partial_order_or_semantic_inclusion_invariant",
+    "diff": [
+      "property_violation:P4_direction_and_semantic_inclusion_soundness"
+    ],
+    "category": "scope_algebra_error",
+    "root_cause": "Scope algebra property violated: P4_direction_and_semantic_inclusion_soundness"
+  },
+  {
+    "id": "PROP_009_P4_direction_and_semantic_inclusion_soundness",
+    "input": {
+      "property": "P4_direction_and_semantic_inclusion_soundness",
+      "case": 24,
+      "member_x": "item_d",
+      "member_tax": [
+        "cat_beta"
+      ],
+      "A": {
+        "raw_phrase": "",
+        "canonical_value": "$var.object",
+        "domain_type": "domain_set",
+        "semantic_role": "object",
+        "var_type": "Any",
+        "domain_desc": "A",
+        "verified_subcategories": [
+          "cat_beta"
+        ],
+        "unverified_subcategories": [],
+        "exclusions": [],
+        "verified_instances": [
+          "item_b"
+        ],
+        "provenance": {
+          "item_b": [
+            "t"
+          ],
+          "cat_beta": [
+            "t"
+          ]
+        },
+        "is_task_arg": true,
+        "slot_name": ""
+      },
+      "B": {
+        "raw_phrase": "",
+        "canonical_value": "$var.object",
+        "domain_type": "domain_set",
+        "semantic_role": "object",
+        "var_type": "Any",
+        "domain_desc": "B",
+        "verified_subcategories": [
+          "cat_beta"
+        ],
+        "unverified_subcategories": [],
+        "exclusions": [
+          "item_d",
+          "item_h"
+        ],
+        "verified_instances": [
+          "item_b"
+        ],
+        "provenance": {
+          "item_b": [
+            "t"
+          ],
+          "cat_beta": [
+            "t"
+          ]
+        },
+        "is_task_arg": true,
+        "slot_name": ""
+      },
+      "rel_AB": "EXACT_MATCH",
+      "rel_xA": "A_CONTAINED_IN_B",
+      "rel_xB": "CONFLICT"
+    },
+    "actual_output": "CONFLICT",
+    "intermediate_structure": {
+      "member_x": "item_d",
+      "A": {
+        "raw_phrase": "",
+        "canonical_value": "$var.object",
+        "domain_type": "domain_set",
+        "semantic_role": "object",
+        "var_type": "Any",
+        "domain_desc": "A",
+        "verified_subcategories": [
+          "cat_beta"
+        ],
+        "unverified_subcategories": [],
+        "exclusions": [],
+        "verified_instances": [
+          "item_b"
+        ],
+        "provenance": {
+          "item_b": [
+            "t"
+          ],
+          "cat_beta": [
+            "t"
+          ]
+        },
+        "is_task_arg": true,
+        "slot_name": ""
+      },
+      "B": {
+        "raw_phrase": "",
+        "canonical_value": "$var.object",
+        "domain_type": "domain_set",
+        "semantic_role": "object",
+        "var_type": "Any",
+        "domain_desc": "B",
+        "verified_subcategories": [
+          "cat_beta"
+        ],
+        "unverified_subcategories": [],
+        "exclusions": [
+          "item_d",
+          "item_h"
+        ],
+        "verified_instances": [
+          "item_b"
+        ],
+        "provenance": {
+          "item_b": [
+            "t"
+          ],
+          "cat_beta": [
+            "t"
+          ]
+        },
+        "is_task_arg": true,
+        "slot_name": ""
+      }
+    },
+    "expected_structure": "partial_order_or_semantic_inclusion_invariant",
+    "diff": [
+      "property_violation:P4_direction_and_semantic_inclusion_soundness"
+    ],
+    "category": "scope_algebra_error",
+    "root_cause": "Scope algebra property violated: P4_direction_and_semantic_inclusion_soundness"
+  },
+  {
+    "id": "PROP_010_P4_direction_and_semantic_inclusion_soundness",
+    "input": {
+      "property": "P4_direction_and_semantic_inclusion_soundness",
+      "case": 26,
+      "member_x": "item_f",
+      "member_tax": [
+        "cat_gamma"
+      ],
+      "A": {
+        "raw_phrase": "",
+        "canonical_value": "$var.object",
+        "domain_type": "domain_set",
+        "semantic_role": "object",
+        "var_type": "Any",
+        "domain_desc": "A",
+        "verified_subcategories": [
+          "cat_gamma"
+        ],
+        "unverified_subcategories": [],
+        "exclusions": [],
+        "verified_instances": [
+          "item_a",
+          "item_d"
+        ],
+        "provenance": {
+          "item_a": [
+            "t"
+          ],
+          "item_d": [
+            "t"
+          ],
+          "cat_gamma": [
+            "t"
+          ]
+        },
+        "is_task_arg": true,
+        "slot_name": ""
+      },
+      "B": {
+        "raw_phrase": "",
+        "canonical_value": "$var.object",
+        "domain_type": "domain_set",
+        "semantic_role": "object",
+        "var_type": "Any",
+        "domain_desc": "B",
+        "verified_subcategories": [
+          "cat_alpha",
+          "cat_gamma"
+        ],
+        "unverified_subcategories": [],
+        "exclusions": [
+          "item_f",
+          "item_g"
+        ],
+        "verified_instances": [
+          "item_a",
+          "item_b",
+          "item_d"
+        ],
+        "provenance": {
+          "item_a": [
+            "t"
+          ],
+          "item_b": [
+            "t"
+          ],
+          "item_d": [
+            "t"
+          ],
+          "cat_alpha": [
+            "t"
+          ],
+          "cat_gamma": [
+            "t"
+          ]
+        },
+        "is_task_arg": true,
+        "slot_name": ""
+      },
+      "rel_AB": "A_CONTAINED_IN_B",
+      "rel_xA": "A_CONTAINED_IN_B",
+      "rel_xB": "CONFLICT"
+    },
+    "actual_output": "CONFLICT",
+    "intermediate_structure": {
+      "member_x": "item_f",
+      "A": {
+        "raw_phrase": "",
+        "canonical_value": "$var.object",
+        "domain_type": "domain_set",
+        "semantic_role": "object",
+        "var_type": "Any",
+        "domain_desc": "A",
+        "verified_subcategories": [
+          "cat_gamma"
+        ],
+        "unverified_subcategories": [],
+        "exclusions": [],
+        "verified_instances": [
+          "item_a",
+          "item_d"
+        ],
+        "provenance": {
+          "item_a": [
+            "t"
+          ],
+          "item_d": [
+            "t"
+          ],
+          "cat_gamma": [
+            "t"
+          ]
+        },
+        "is_task_arg": true,
+        "slot_name": ""
+      },
+      "B": {
+        "raw_phrase": "",
+        "canonical_value": "$var.object",
+        "domain_type": "domain_set",
+        "semantic_role": "object",
+        "var_type": "Any",
+        "domain_desc": "B",
+        "verified_subcategories": [
+          "cat_alpha",
+          "cat_gamma"
+        ],
+        "unverified_subcategories": [],
+        "exclusions": [
+          "item_f",
+          "item_g"
+        ],
+        "verified_instances": [
+          "item_a",
+          "item_b",
+          "item_d"
+        ],
+        "provenance": {
+          "item_a": [
+            "t"
+          ],
+          "item_b": [
+            "t"
+          ],
+          "item_d": [
+            "t"
+          ],
+          "cat_alpha": [
+            "t"
+          ],
+          "cat_gamma": [
+            "t"
+          ]
+        },
+        "is_task_arg": true,
+        "slot_name": ""
+      }
+    },
+    "expected_structure": "partial_order_or_semantic_inclusion_invariant",
+    "diff": [
+      "property_violation:P4_direction_and_semantic_inclusion_soundness"
+    ],
+    "category": "scope_algebra_error",
+    "root_cause": "Scope algebra property violated: P4_direction_and_semantic_inclusion_soundness"
+  },
+  {
+    "id": "PROP_011_P9_interaction_and_pre_post_constraints",
+    "input": {
+      "property": "P9_interaction_and_pre_post_constraints",
+      "case": 60,
+      "sub": "missing_required_interaction_constraint",
+      "flag": "same_vendor",
+      "got": {
+        "relation": "EXACT_MATCH",
+        "slot_diffs": {
+          "slot1.subject": "EQ",
+          "slot2.adverbials": "EQ",
+          "slot3.predicate": "EQ",
+          "slot4.obj_attr_pred": "EQ",
+          "slot4.quantifier": "EQ",
+          "slot5.object": "EQ",
+          "slot6.instrument_or_tool": "EQ",
+          "slot6.target_or_destination": "EQ",
+          "slot6.result_predicative": "EQ",
+          "slot6.extra_constraint": "EQ"
+        },
+        "single_gap_slot": null,
+        "domain_tightness": 0,
+        "evidence": "cartesian_conjunction"
+      },
+      "expected": "DISJOINT_OR_CONFLICT"
+    },
+    "actual_output": {
+      "relation": "EXACT_MATCH",
+      "slot_diffs": {
+        "slot1.subject": "EQ",
+        "slot2.adverbials": "EQ",
+        "slot3.predicate": "EQ",
+        "slot4.obj_attr_pred": "EQ",
+        "slot4.quantifier": "EQ",
+        "slot5.object": "EQ",
+        "slot6.instrument_or_tool": "EQ",
+        "slot6.target_or_destination": "EQ",
+        "slot6.result_predicative": "EQ",
+        "slot6.extra_constraint": "EQ"
+      },
+      "single_gap_slot": null,
+      "domain_tightness": 0,
+      "evidence": "cartesian_conjunction"
+    },
+    "intermediate_structure": {},
+    "expected_structure": "DISJOINT_OR_CONFLICT",
+    "diff": [
+      "property_violation:P9_interaction_and_pre_post_constraints"
+    ],
+    "category": "scope_algebra_error",
+    "root_cause": "Scope algebra property violated: P9_interaction_and_pre_post_constraints"
+  },
+  {
+    "id": "PROP_012_P9_interaction_and_pre_post_constraints",
+    "input": {
+      "property": "P9_interaction_and_pre_post_constraints",
+      "case": 61,
+      "sub": "missing_required_interaction_constraint",
+      "flag": "same_vendor",
+      "got": {
+        "relation": "EXACT_MATCH",
+        "slot_diffs": {
+          "slot1.subject": "EQ",
+          "slot2.adverbials": "EQ",
+          "slot3.predicate": "EQ",
+          "slot4.obj_attr_pred": "EQ",
+          "slot4.quantifier": "EQ",
+          "slot5.object": "EQ",
+          "slot6.instrument_or_tool": "EQ",
+          "slot6.target_or_destination": "EQ",
+          "slot6.result_predicative": "EQ",
+          "slot6.extra_constraint": "EQ"
+        },
+        "single_gap_slot": null,
+        "domain_tightness": 0,
+        "evidence": "cartesian_conjunction"
+      },
+      "expected": "DISJOINT_OR_CONFLICT"
+    },
+    "actual_output": {
+      "relation": "EXACT_MATCH",
+      "slot_diffs": {
+        "slot1.subject": "EQ",
+        "slot2.adverbials": "EQ",
+        "slot3.predicate": "EQ",
+        "slot4.obj_attr_pred": "EQ",
+        "slot4.quantifier": "EQ",
+        "slot5.object": "EQ",
+        "slot6.instrument_or_tool": "EQ",
+        "slot6.target_or_destination": "EQ",
+        "slot6.result_predicative": "EQ",
+        "slot6.extra_constraint": "EQ"
+      },
+      "single_gap_slot": null,
+      "domain_tightness": 0,
+      "evidence": "cartesian_conjunction"
+    },
+    "intermediate_structure": {},
+    "expected_structure": "DISJOINT_OR_CONFLICT",
+    "diff": [
+      "property_violation:P9_interaction_and_pre_post_constraints"
+    ],
+    "category": "scope_algebra_error",
+    "root_cause": "Scope algebra property violated: P9_interaction_and_pre_post_constraints"
+  },
+  {
+    "id": "PROP_013_P9_interaction_and_pre_post_constraints",
+    "input": {
+      "property": "P9_interaction_and_pre_post_constraints",
+      "case": 62,
+      "sub": "missing_required_interaction_constraint",
+      "flag": "same_vendor",
+      "got": {
+        "relation": "EXACT_MATCH",
+        "slot_diffs": {
+          "slot1.subject": "EQ",
+          "slot2.adverbials": "EQ",
+          "slot3.predicate": "EQ",
+          "slot4.obj_attr_pred": "EQ",
+          "slot4.quantifier": "EQ",
+          "slot5.object": "EQ",
+          "slot6.instrument_or_tool": "EQ",
+          "slot6.target_or_destination": "EQ",
+          "slot6.result_predicative": "EQ",
+          "slot6.extra_constraint": "EQ"
+        },
+        "single_gap_slot": null,
+        "domain_tightness": 0,
+        "evidence": "cartesian_conjunction"
+      },
+      "expected": "DISJOINT_OR_CONFLICT"
+    },
+    "actual_output": {
+      "relation": "EXACT_MATCH",
+      "slot_diffs": {
+        "slot1.subject": "EQ",
+        "slot2.adverbials": "EQ",
+        "slot3.predicate": "EQ",
+        "slot4.obj_attr_pred": "EQ",
+        "slot4.quantifier": "EQ",
+        "slot5.object": "EQ",
+        "slot6.instrument_or_tool": "EQ",
+        "slot6.target_or_destination": "EQ",
+        "slot6.result_predicative": "EQ",
+        "slot6.extra_constraint": "EQ"
+      },
+      "single_gap_slot": null,
+      "domain_tightness": 0,
+      "evidence": "cartesian_conjunction"
+    },
+    "intermediate_structure": {},
+    "expected_structure": "DISJOINT_OR_CONFLICT",
+    "diff": [
+      "property_violation:P9_interaction_and_pre_post_constraints"
+    ],
+    "category": "scope_algebra_error",
+    "root_cause": "Scope algebra property violated: P9_interaction_and_pre_post_constraints"
+  },
+  {
+    "id": "PROP_014_P9_interaction_and_pre_post_constraints",
+    "input": {
+      "property": "P9_interaction_and_pre_post_constraints",
+      "case": 63,
+      "sub": "missing_required_interaction_constraint",
+      "flag": "same_vendor",
+      "got": {
+        "relation": "EXACT_MATCH",
+        "slot_diffs": {
+          "slot1.subject": "EQ",
+          "slot2.adverbials": "EQ",
+          "slot3.predicate": "EQ",
+          "slot4.obj_attr_pred": "EQ",
+          "slot4.quantifier": "EQ",
+          "slot5.object": "EQ",
+          "slot6.instrument_or_tool": "EQ",
+          "slot6.target_or_destination": "EQ",
+          "slot6.result_predicative": "EQ",
+          "slot6.extra_constraint": "EQ"
+        },
+        "single_gap_slot": null,
+        "domain_tightness": 0,
+        "evidence": "cartesian_conjunction"
+      },
+      "expected": "DISJOINT_OR_CONFLICT"
+    },
+    "actual_output": {
+      "relation": "EXACT_MATCH",
+      "slot_diffs": {
+        "slot1.subject": "EQ",
+        "slot2.adverbials": "EQ",
+        "slot3.predicate": "EQ",
+        "slot4.obj_attr_pred": "EQ",
+        "slot4.quantifier": "EQ",
+        "slot5.object": "EQ",
+        "slot6.instrument_or_tool": "EQ",
+        "slot6.target_or_destination": "EQ",
+        "slot6.result_predicative": "EQ",
+        "slot6.extra_constraint": "EQ"
+      },
+      "single_gap_slot": null,
+      "domain_tightness": 0,
+      "evidence": "cartesian_conjunction"
+    },
+    "intermediate_structure": {},
+    "expected_structure": "DISJOINT_OR_CONFLICT",
+    "diff": [
+      "property_violation:P9_interaction_and_pre_post_constraints"
+    ],
+    "category": "scope_algebra_error",
+    "root_cause": "Scope algebra property violated: P9_interaction_and_pre_post_constraints"
+  },
+  {
+    "id": "PROP_015_P9_interaction_and_pre_post_constraints",
+    "input": {
+      "property": "P9_interaction_and_pre_post_constraints",
+      "case": 64,
+      "sub": "missing_required_interaction_constraint",
+      "flag": "same_vendor",
+      "got": {
+        "relation": "EXACT_MATCH",
+        "slot_diffs": {
+          "slot1.subject": "EQ",
+          "slot2.adverbials": "EQ",
+          "slot3.predicate": "EQ",
+          "slot4.obj_attr_pred": "EQ",
+          "slot4.quantifier": "EQ",
+          "slot5.object": "EQ",
+          "slot6.instrument_or_tool": "EQ",
+          "slot6.target_or_destination": "EQ",
+          "slot6.result_predicative": "EQ",
+          "slot6.extra_constraint": "EQ"
+        },
+        "single_gap_slot": null,
+        "domain_tightness": 0,
+        "evidence": "cartesian_conjunction"
+      },
+      "expected": "DISJOINT_OR_CONFLICT"
+    },
+    "actual_output": {
+      "relation": "EXACT_MATCH",
+      "slot_diffs": {
+        "slot1.subject": "EQ",
+        "slot2.adverbials": "EQ",
+        "slot3.predicate": "EQ",
+        "slot4.obj_attr_pred": "EQ",
+        "slot4.quantifier": "EQ",
+        "slot5.object": "EQ",
+        "slot6.instrument_or_tool": "EQ",
+        "slot6.target_or_destination": "EQ",
+        "slot6.result_predicative": "EQ",
+        "slot6.extra_constraint": "EQ"
+      },
+      "single_gap_slot": null,
+      "domain_tightness": 0,
+      "evidence": "cartesian_conjunction"
+    },
+    "intermediate_structure": {},
+    "expected_structure": "DISJOINT_OR_CONFLICT",
+    "diff": [
+      "property_violation:P9_interaction_and_pre_post_constraints"
+    ],
+    "category": "scope_algebra_error",
+    "root_cause": "Scope algebra property violated: P9_interaction_and_pre_post_constraints"
+  },
+  {
+    "id": "PROP_016_P9_interaction_and_pre_post_constraints",
+    "input": {
+      "property": "P9_interaction_and_pre_post_constraints",
+      "case": 65,
+      "sub": "missing_required_interaction_constraint",
+      "flag": "same_vendor",
+      "got": {
+        "relation": "EXACT_MATCH",
+        "slot_diffs": {
+          "slot1.subject": "EQ",
+          "slot2.adverbials": "EQ",
+          "slot3.predicate": "EQ",
+          "slot4.obj_attr_pred": "EQ",
+          "slot4.quantifier": "EQ",
+          "slot5.object": "EQ",
+          "slot6.instrument_or_tool": "EQ",
+          "slot6.target_or_destination": "EQ",
+          "slot6.result_predicative": "EQ",
+          "slot6.extra_constraint": "EQ"
+        },
+        "single_gap_slot": null,
+        "domain_tightness": 0,
+        "evidence": "cartesian_conjunction"
+      },
+      "expected": "DISJOINT_OR_CONFLICT"
+    },
+    "actual_output": {
+      "relation": "EXACT_MATCH",
+      "slot_diffs": {
+        "slot1.subject": "EQ",
+        "slot2.adverbials": "EQ",
+        "slot3.predicate": "EQ",
+        "slot4.obj_attr_pred": "EQ",
+        "slot4.quantifier": "EQ",
+        "slot5.object": "EQ",
+        "slot6.instrument_or_tool": "EQ",
+        "slot6.target_or_destination": "EQ",
+        "slot6.result_predicative": "EQ",
+        "slot6.extra_constraint": "EQ"
+      },
+      "single_gap_slot": null,
+      "domain_tightness": 0,
+      "evidence": "cartesian_conjunction"
+    },
+    "intermediate_structure": {},
+    "expected_structure": "DISJOINT_OR_CONFLICT",
+    "diff": [
+      "property_violation:P9_interaction_and_pre_post_constraints"
+    ],
+    "category": "scope_algebra_error",
+    "root_cause": "Scope algebra property violated: P9_interaction_and_pre_post_constraints"
+  },
+  {
+    "id": "PROP_017_P9_interaction_and_pre_post_constraints",
+    "input": {
+      "property": "P9_interaction_and_pre_post_constraints",
+      "case": 66,
+      "sub": "missing_required_interaction_constraint",
+      "flag": "utc_aligned",
+      "got": {
+        "relation": "EXACT_MATCH",
+        "slot_diffs": {
+          "slot1.subject": "EQ",
+          "slot2.adverbials": "EQ",
+          "slot3.predicate": "EQ",
+          "slot4.obj_attr_pred": "EQ",
+          "slot4.quantifier": "EQ",
+          "slot5.object": "EQ",
+          "slot6.instrument_or_tool": "EQ",
+          "slot6.target_or_destination": "EQ",
+          "slot6.result_predicative": "EQ",
+          "slot6.extra_constraint": "EQ"
+        },
+        "single_gap_slot": null,
+        "domain_tightness": 0,
+        "evidence": "cartesian_conjunction"
+      },
+      "expected": "DISJOINT_OR_CONFLICT"
+    },
+    "actual_output": {
+      "relation": "EXACT_MATCH",
+      "slot_diffs": {
+        "slot1.subject": "EQ",
+        "slot2.adverbials": "EQ",
+        "slot3.predicate": "EQ",
+        "slot4.obj_attr_pred": "EQ",
+        "slot4.quantifier": "EQ",
+        "slot5.object": "EQ",
+        "slot6.instrument_or_tool": "EQ",
+        "slot6.target_or_destination": "EQ",
+        "slot6.result_predicative": "EQ",
+        "slot6.extra_constraint": "EQ"
+      },
+      "single_gap_slot": null,
+      "domain_tightness": 0,
+      "evidence": "cartesian_conjunction"
+    },
+    "intermediate_structure": {},
+    "expected_structure": "DISJOINT_OR_CONFLICT",
+    "diff": [
+      "property_violation:P9_interaction_and_pre_post_constraints"
+    ],
+    "category": "scope_algebra_error",
+    "root_cause": "Scope algebra property violated: P9_interaction_and_pre_post_constraints"
+  },
+  {
+    "id": "PROP_018_P9_interaction_and_pre_post_constraints",
+    "input": {
+      "property": "P9_interaction_and_pre_post_constraints",
+      "case": 67,
+      "sub": "missing_required_interaction_constraint",
+      "flag": "utc_aligned",
+      "got": {
+        "relation": "EXACT_MATCH",
+        "slot_diffs": {
+          "slot1.subject": "EQ",
+          "slot2.adverbials": "EQ",
+          "slot3.predicate": "EQ",
+          "slot4.obj_attr_pred": "EQ",
+          "slot4.quantifier": "EQ",
+          "slot5.object": "EQ",
+          "slot6.instrument_or_tool": "EQ",
+          "slot6.target_or_destination": "EQ",
+          "slot6.result_predicative": "EQ",
+          "slot6.extra_constraint": "EQ"
+        },
+        "single_gap_slot": null,
+        "domain_tightness": 0,
+        "evidence": "cartesian_conjunction"
+      },
+      "expected": "DISJOINT_OR_CONFLICT"
+    },
+    "actual_output": {
+      "relation": "EXACT_MATCH",
+      "slot_diffs": {
+        "slot1.subject": "EQ",
+        "slot2.adverbials": "EQ",
+        "slot3.predicate": "EQ",
+        "slot4.obj_attr_pred": "EQ",
+        "slot4.quantifier": "EQ",
+        "slot5.object": "EQ",
+        "slot6.instrument_or_tool": "EQ",
+        "slot6.target_or_destination": "EQ",
+        "slot6.result_predicative": "EQ",
+        "slot6.extra_constraint": "EQ"
+      },
+      "single_gap_slot": null,
+      "domain_tightness": 0,
+      "evidence": "cartesian_conjunction"
+    },
+    "intermediate_structure": {},
+    "expected_structure": "DISJOINT_OR_CONFLICT",
+    "diff": [
+      "property_violation:P9_interaction_and_pre_post_constraints"
+    ],
+    "category": "scope_algebra_error",
+    "root_cause": "Scope algebra property violated: P9_interaction_and_pre_post_constraints"
+  },
+  {
+    "id": "PROP_019_P9_interaction_and_pre_post_constraints",
+    "input": {
+      "property": "P9_interaction_and_pre_post_constraints",
+      "case": 68,
+      "sub": "missing_required_interaction_constraint",
+      "flag": "same_vendor",
+      "got": {
+        "relation": "EXACT_MATCH",
+        "slot_diffs": {
+          "slot1.subject": "EQ",
+          "slot2.adverbials": "EQ",
+          "slot3.predicate": "EQ",
+          "slot4.obj_attr_pred": "EQ",
+          "slot4.quantifier": "EQ",
+          "slot5.object": "EQ",
+          "slot6.instrument_or_tool": "EQ",
+          "slot6.target_or_destination": "EQ",
+          "slot6.result_predicative": "EQ",
+          "slot6.extra_constraint": "EQ"
+        },
+        "single_gap_slot": null,
+        "domain_tightness": 0,
+        "evidence": "cartesian_conjunction"
+      },
+      "expected": "DISJOINT_OR_CONFLICT"
+    },
+    "actual_output": {
+      "relation": "EXACT_MATCH",
+      "slot_diffs": {
+        "slot1.subject": "EQ",
+        "slot2.adverbials": "EQ",
+        "slot3.predicate": "EQ",
+        "slot4.obj_attr_pred": "EQ",
+        "slot4.quantifier": "EQ",
+        "slot5.object": "EQ",
+        "slot6.instrument_or_tool": "EQ",
+        "slot6.target_or_destination": "EQ",
+        "slot6.result_predicative": "EQ",
+        "slot6.extra_constraint": "EQ"
+      },
+      "single_gap_slot": null,
+      "domain_tightness": 0,
+      "evidence": "cartesian_conjunction"
+    },
+    "intermediate_structure": {},
+    "expected_structure": "DISJOINT_OR_CONFLICT",
+    "diff": [
+      "property_violation:P9_interaction_and_pre_post_constraints"
+    ],
+    "category": "scope_algebra_error",
+    "root_cause": "Scope algebra property violated: P9_interaction_and_pre_post_constraints"
+  },
+  {
+    "id": "PROP_020_P9_interaction_and_pre_post_constraints",
+    "input": {
+      "property": "P9_interaction_and_pre_post_constraints",
+      "case": 69,
+      "sub": "missing_required_interaction_constraint",
+      "flag": "same_vendor",
+      "got": {
+        "relation": "EXACT_MATCH",
+        "slot_diffs": {
+          "slot1.subject": "EQ",
+          "slot2.adverbials": "EQ",
+          "slot3.predicate": "EQ",
+          "slot4.obj_attr_pred": "EQ",
+          "slot4.quantifier": "EQ",
+          "slot5.object": "EQ",
+          "slot6.instrument_or_tool": "EQ",
+          "slot6.target_or_destination": "EQ",
+          "slot6.result_predicative": "EQ",
+          "slot6.extra_constraint": "EQ"
+        },
+        "single_gap_slot": null,
+        "domain_tightness": 0,
+        "evidence": "cartesian_conjunction"
+      },
+      "expected": "DISJOINT_OR_CONFLICT"
+    },
+    "actual_output": {
+      "relation": "EXACT_MATCH",
+      "slot_diffs": {
+        "slot1.subject": "EQ",
+        "slot2.adverbials": "EQ",
+        "slot3.predicate": "EQ",
+        "slot4.obj_attr_pred": "EQ",
+        "slot4.quantifier": "EQ",
+        "slot5.object": "EQ",
+        "slot6.instrument_or_tool": "EQ",
+        "slot6.target_or_destination": "EQ",
+        "slot6.result_predicative": "EQ",
+        "slot6.extra_constraint": "EQ"
+      },
+      "single_gap_slot": null,
+      "domain_tightness": 0,
+      "evidence": "cartesian_conjunction"
+    },
+    "intermediate_structure": {},
+    "expected_structure": "DISJOINT_OR_CONFLICT",
+    "diff": [
+      "property_violation:P9_interaction_and_pre_post_constraints"
+    ],
+    "category": "scope_algebra_error",
+    "root_cause": "Scope algebra property violated: P9_interaction_and_pre_post_constraints"
+  }
+]
