@@ -1,0 +1,157 @@
+{
+  "audit_meta": {
+    "phase": "Phase 0 - Baseline Audit & Freeze",
+    "target_version": "v610",
+    "planned_version": "v700",
+    "audit_date": "2026-12-09",
+    "repo_url": "https://github.com/a0938105693-create/skill-evolution-v610-review",
+    "branch": "main",
+    "baseline_commit_sha": "0c7512e6ca39291314d3326f244b5021cd3901d4",
+    "live_workspace_diff_count": 0,
+    "source_files_modified_in_phase0": 0
+  },
+  "coverage_metrics": {
+    "source_coverage_rate": 100.0,
+    "source_files_scanned": 41,
+    "source_files_total": 41,
+    "repo_files_inventoried": 103,
+    "repo_files_total": 103,
+    "meta_skills_audited_rate": 100.0,
+    "meta_skills_audited": 7,
+    "meta_skills_total": 7,
+    "core_prompts_audited_rate": 100.0,
+    "callgraph_coverage_rate": 100.0,
+    "key_function_io_coverage_rate": 100.0,
+    "authoritative_method_originals_read": 7,
+    "authoritative_method_originals_total": 7,
+    "skill_libraries_audited": 6,
+    "persisted_skills_audited": 51,
+    "real_traces_audited": 12,
+    "real_traces_minimum_required": 10,
+    "dynamic_test_coverage_rate_offline_deterministic": 100.0,
+    "dynamic_test_coverage_rate_all_repo_test_funcs": 50.0,
+    "offline_unit_tests_passed": 10,
+    "offline_unit_tests_total": 10,
+    "llm_dependent_contract_test_funcs_not_run": 10,
+    "deterministic_defect_probes_executed": 8,
+    "deterministic_defect_probes_reproduced": 8,
+    "evidence_completeness_rate": 100.0,
+    "functional_pass_rate": 0.0
+  },
+  "summary_scores": {
+    "total_items": 36,
+    "max_score": 72,
+    "actual_score": 12,
+    "overall_score_rate": 16.67,
+    "status_counts": {
+      "PASS": 0,
+      "PARTIAL": 12,
+      "FAIL": 15,
+      "NOT IMPLEMENTED": 9
+    },
+    "epistemic_counts": {
+      "VERIFIED": 36,
+      "INFERRED": 0,
+      "UNKNOWN": 0
+    },
+    "p0_items_total": 26,
+    "p0_items_pass": 0,
+    "p0_items_non_pass": 26,
+    "v610_method_compliance_verdict": "FAIL_BLOCKED_P0",
+    "phase0_audit_deliverables_complete": true,
+    "ready_for_phase1_upon_lead_approval": true
+  },
+  "module_score_rates": {
+    "M1_S1": {
+      "name": "事件语义与技能粒度表示 (S1)",
+      "items": 6,
+      "actual_score": 2,
+      "max_score": 12,
+      "score_rate": 16.67,
+      "p0_failures": 4
+    },
+    "M1_PLAN": {
+      "name": "方法一先规划后生成与技能检索",
+      "items": 6,
+      "actual_score": 2,
+      "max_score": 12,
+      "score_rate": 16.67,
+      "p0_failures": 5
+    },
+    "M1_GEN": {
+      "name": "方法一双轨泛化 (抽象层级 + 流程层级)",
+      "items": 7,
+      "actual_score": 2,
+      "max_score": 14,
+      "score_rate": 14.29,
+      "p0_failures": 5
+    },
+    "M2": {
+      "name": "方法二层级规划与递归归因",
+      "items": 8,
+      "actual_score": 4,
+      "max_score": 16,
+      "score_rate": 25.0,
+      "p0_failures": 6
+    },
+    "LIFECYCLE": {
+      "name": "技能生命周期、版本隔离与零退化",
+      "items": 5,
+      "actual_score": 0,
+      "max_score": 10,
+      "score_rate": 0.0,
+      "p0_failures": 4
+    },
+    "EXP_INFRA": {
+      "name": "环境适配、基线对称性与实验可复现性",
+      "items": 4,
+      "actual_score": 2,
+      "max_score": 8,
+      "score_rate": 25.0,
+      "p0_failures": 2
+    }
+  },
+  "items": [
+    {"id": "M1-01", "module": "M1_S1", "priority": "P0", "title": "事件语义与六大语法槽位 Schema", "status": "FAIL", "score": 0, "max_score": 2, "epistemic": "VERIFIED", "file": "code/v200_clean/core/schemas.py", "lines": "L18-L101, L368-L504", "report": "02_method1_code_gap_audit.md"},
+    {"id": "M1-02", "module": "M1_S1", "priority": "P0", "title": "槽位适用范围集合代数与排斥条件", "status": "FAIL", "score": 0, "max_score": 2, "epistemic": "VERIFIED", "file": "code/v200_clean/core/schemas.py", "lines": "L104-L169", "report": "02_method1_code_gap_audit.md"},
+    {"id": "M1-03", "module": "M1_S1", "priority": "P1", "title": "多维粒度比较与调用绑定", "status": "PARTIAL", "score": 1, "max_score": 2, "epistemic": "VERIFIED", "file": "code/v200_clean/core/schemas.py", "lines": "L172-L215", "report": "02_method1_code_gap_audit.md"},
+    {"id": "M1-04", "module": "M1_S1", "priority": "P0", "title": "技能内容与粒度对齐静态门禁", "status": "PARTIAL", "score": 1, "max_score": 2, "epistemic": "VERIFIED", "file": "code/v200_clean/core/schemas.py", "lines": "L507-L606", "report": "02_method1_code_gap_audit.md"},
+    {"id": "M1-05", "module": "M1_S1", "priority": "P0", "title": "类函数控制流解析与静态信息流门禁", "status": "FAIL", "score": 0, "max_score": 2, "epistemic": "VERIFIED", "file": "code/v200_clean/agents/distiller.py; code/v200_clean/core/schemas.py", "lines": "L39-L62; L609-L691", "report": "02_method1_code_gap_audit.md"},
+    {"id": "M1-06", "module": "M1_S1", "priority": "P1", "title": "符号参数化机制", "status": "FAIL", "score": 0, "max_score": 2, "epistemic": "VERIFIED", "file": "code/v200_clean/agents/distiller.py", "lines": "L163-L205", "report": "02_method1_code_gap_audit.md"},
+
+    {"id": "M1-07", "module": "M1_PLAN", "priority": "P0", "title": "Plan-then-Generate 初始长程规划与子任务数量自适应", "status": "PARTIAL", "score": 1, "max_score": 2, "epistemic": "VERIFIED", "file": "code/v200_clean/agents/planner.py", "lines": "L36-L107, L266-L335", "report": "02_method1_code_gap_audit.md"},
+    {"id": "M1-08", "module": "M1_PLAN", "priority": "P0", "title": "规划器真值核验与未验证计划拦截", "status": "FAIL", "score": 0, "max_score": 2, "epistemic": "VERIFIED", "file": "code/v200_clean/agents/planner.py; code/v200_clean/agents/pipeline.py", "lines": "L355-L430; L78-L82", "report": "02_method1_code_gap_audit.md"},
+    {"id": "M1-09", "module": "M1_PLAN", "priority": "P0", "title": "阶段完成核验器", "status": "FAIL", "score": 0, "max_score": 2, "epistemic": "VERIFIED", "file": "code/v200_clean/agents/executor.py", "lines": "L238-L353, L678-L700", "report": "02_method1_code_gap_audit.md"},
+    {"id": "M1-10", "module": "M1_PLAN", "priority": "P0", "title": "技能检索优先级与语义适用性门禁", "status": "FAIL", "score": 0, "max_score": 2, "epistemic": "VERIFIED", "file": "code/v200_clean/agents/executor.py", "lines": "L54-L134", "report": "02_method1_code_gap_audit.md"},
+    {"id": "M1-11", "module": "M1_PLAN", "priority": "P0", "title": "技能审校门禁与回放准入", "status": "FAIL", "score": 0, "max_score": 2, "epistemic": "VERIFIED", "file": "code/v200_clean/agents/distiller.py", "lines": "L125-L160, L368-L475", "report": "02_method1_code_gap_audit.md"},
+    {"id": "M1-12", "module": "M1_PLAN", "priority": "P1", "title": "四类技能决策与操作目录契约对齐", "status": "PARTIAL", "score": 1, "max_score": 2, "epistemic": "VERIFIED", "file": "code/v200_clean/agents/planner.py; code/v200_clean/agents/executor.py", "lines": "L241-L263; L136-L189", "report": "02_method1_code_gap_audit.md"},
+
+    {"id": "M1-13", "module": "M1_GEN", "priority": "P0", "title": "单维递进可规划泛化路径 (L0->L1->L2 & 锚点锁)", "status": "FAIL", "score": 0, "max_score": 2, "epistemic": "VERIFIED", "file": "code/v200_clean/agents/abstractor.py; code/v200_clean/agents/pipeline.py", "lines": "L65-L173; L422-L447", "report": "02_method1_code_gap_audit.md"},
+    {"id": "M1-14", "module": "M1_GEN", "priority": "P0", "title": "正向探针 + 负向/对抗边界探针与范围收缩", "status": "NOT IMPLEMENTED", "score": 0, "max_score": 2, "epistemic": "VERIFIED", "file": "code/v200_clean/agents/abstractor.py", "lines": "L115-L186", "report": "02_method1_code_gap_audit.md"},
+    {"id": "M1-15", "module": "M1_GEN", "priority": "P0", "title": "多轨迹归纳、共性规程与多任务零提示回放认证", "status": "PARTIAL", "score": 1, "max_score": 2, "epistemic": "VERIFIED", "file": "code/v200_clean/agents/abstractor.py", "lines": "L224-L250, L410-L639", "report": "02_method1_code_gap_audit.md"},
+    {"id": "M1-16", "module": "M1_GEN", "priority": "P1", "title": "后验校准闭环 (V9.3 MACRO_MISSING_STAGE & Empirical Split)", "status": "NOT IMPLEMENTED", "score": 0, "max_score": 2, "epistemic": "VERIFIED", "file": "code/v200_clean/agents/abstractor.py", "lines": "N/A (not implemented)", "report": "02_method1_code_gap_audit.md"},
+    {"id": "M1-17", "module": "M1_GEN", "priority": "P0", "title": "流程层级组合泛化 (composite_workflow, call_graph, E_comp, S_mid)", "status": "NOT IMPLEMENTED", "score": 0, "max_score": 2, "epistemic": "VERIFIED", "file": "code/v200_clean/core/schemas.py; code/v200_clean/agents/abstractor.py", "lines": "N/A (not implemented)", "report": "02_method1_code_gap_audit.md"},
+    {"id": "M1-18", "module": "M1_GEN", "priority": "P0", "title": "复合技能联合作用域约束 (EnforceJointScopeBoundedByCallees & Wave 2)", "status": "NOT IMPLEMENTED", "score": 0, "max_score": 2, "epistemic": "VERIFIED", "file": "code/v200_clean/core/schemas.py", "lines": "N/A (not implemented)", "report": "02_method1_code_gap_audit.md"},
+    {"id": "M1-19", "module": "M1_GEN", "priority": "P1", "title": "技能超图结构与层次抽象边", "status": "PARTIAL", "score": 1, "max_score": 2, "epistemic": "VERIFIED", "file": "code/v200_clean/agents/executor.py; code/v200_clean/core/schemas.py", "lines": "L42-L235; L387", "report": "02_method1_code_gap_audit.md"},
+
+    {"id": "M2-01", "module": "M2", "priority": "P0", "title": "宏观阶段规划与完整性公理核验 (Depth 0)", "status": "PARTIAL", "score": 1, "max_score": 2, "epistemic": "VERIFIED", "file": "code/v200_clean/agents/method2.py", "lines": "L180-L207", "report": "03_method2_code_gap_audit.md"},
+    {"id": "M2-02", "module": "M2", "priority": "P0", "title": "零 LLM 确定性跨轮客观事实提取器", "status": "NOT IMPLEMENTED", "score": 0, "max_score": 2, "epistemic": "VERIFIED", "file": "code/v200_clean/agents/method2.py", "lines": "L48-L77, L149-L162", "report": "03_method2_code_gap_audit.md"},
+    {"id": "M2-03", "module": "M2", "priority": "P0", "title": "失败类型分类器与 Type_B 物理切片硬门禁", "status": "NOT IMPLEMENTED", "score": 0, "max_score": 2, "epistemic": "VERIFIED", "file": "code/v200_clean/agents/method2.py", "lines": "L209-L250", "report": "03_method2_code_gap_audit.md"},
+    {"id": "M2-04", "module": "M2", "priority": "P0", "title": "真递归细分树 (Depth 2..3 父子阶段 I/O 契约)", "status": "FAIL", "score": 0, "max_score": 2, "epistemic": "VERIFIED", "file": "code/v200_clean/agents/method2.py", "lines": "L209-L251", "report": "03_method2_code_gap_audit.md"},
+    {"id": "M2-05", "module": "M2", "priority": "P1", "title": "目标逆向状态回归与量化连接检查器 (Q_conn)", "status": "PARTIAL", "score": 1, "max_score": 2, "epistemic": "VERIFIED", "file": "code/v200_clean/agents/method2.py", "lines": "L252-L324", "report": "03_method2_code_gap_audit.md"},
+    {"id": "M2-06", "module": "M2", "priority": "P0", "title": "独立事实核查审校与严格拒绝门禁 (Role 4.4)", "status": "FAIL", "score": 0, "max_score": 2, "epistemic": "VERIFIED", "file": "code/v200_clean/agents/method2.py", "lines": "L321-L365", "report": "03_method2_code_gap_audit.md"},
+    {"id": "M2-07", "module": "M2", "priority": "P0", "title": "自底向上修复、父阶段向上重新验收与探索状态持久化", "status": "PARTIAL", "score": 1, "max_score": 2, "epistemic": "VERIFIED", "file": "code/v200_clean/agents/pipeline.py", "lines": "L100-L144, L338-L413", "report": "03_method2_code_gap_audit.md"},
+    {"id": "M2-08", "module": "M2", "priority": "P1", "title": "多角色分工与跨轮经验去重防震荡", "status": "PARTIAL", "score": 1, "max_score": 2, "epistemic": "VERIFIED", "file": "code/v200_clean/agents/pipeline.py; code/v200_clean/agents/method2.py", "lines": "L102, L298-L315; L170-L178", "report": "03_method2_code_gap_audit.md"},
+
+    {"id": "LC-01", "module": "LIFECYCLE", "priority": "P0", "title": "候选区与正式技能库隔离 (PROVISIONAL)", "status": "FAIL", "score": 0, "max_score": 2, "epistemic": "VERIFIED", "file": "code/v200_clean/agents/pipeline.py", "lines": "L153-L208", "report": "02_method1_code_gap_audit.md"},
+    {"id": "LC-02", "module": "LIFECYCLE", "priority": "P0", "title": "Copy-on-Write 不可变版本与 L0 不可变保护", "status": "FAIL", "score": 0, "max_score": 2, "epistemic": "VERIFIED", "file": "code/v200_clean/agents/pipeline.py", "lines": "L169-L190", "report": "02_method1_code_gap_audit.md"},
+    {"id": "LC-03", "module": "LIFECYCLE", "priority": "P0", "title": "影响域分析与历史已验证任务全量回归回放 (Gate B)", "status": "NOT IMPLEMENTED", "score": 0, "max_score": 2, "epistemic": "VERIFIED", "file": "code/v200_clean/agents/pipeline.py", "lines": "L184-L190", "report": "02_method1_code_gap_audit.md"},
+    {"id": "LC-04", "module": "LIFECYCLE", "priority": "P0", "title": "自动回滚与原子提交事务", "status": "NOT IMPLEMENTED", "score": 0, "max_score": 2, "epistemic": "VERIFIED", "file": "code/v200_clean/agents/executor.py", "lines": "L212-L220", "report": "02_method1_code_gap_audit.md"},
+    {"id": "LC-05", "module": "LIFECYCLE", "priority": "P1", "title": "L1 增量演化与失败范围收缩", "status": "NOT IMPLEMENTED", "score": 0, "max_score": 2, "epistemic": "VERIFIED", "file": "code/v200_clean/agents/pipeline.py", "lines": "L427-L431", "report": "02_method1_code_gap_audit.md"},
+
+    {"id": "EX-01", "module": "EXP_INFRA", "priority": "P0", "title": "环境适配器错误识别与非末阶段护栏", "status": "FAIL", "score": 0, "max_score": 2, "epistemic": "VERIFIED", "file": "code/v200_clean/envs/sw_env.py; code/v200_clean/envs/aw_env.py", "lines": "L172-L176; L96-L104, L321-L337", "report": "07_test_and_experiment_reproduction.md"},
+    {"id": "EX-02", "module": "EXP_INFRA", "priority": "P1", "title": "对照基线公平性与指标统计准确性", "status": "PARTIAL", "score": 1, "max_score": 2, "epistemic": "VERIFIED", "file": "code/v200_clean/baselines/runners.py", "lines": "L20-L226", "report": "07_test_and_experiment_reproduction.md"},
+    {"id": "EX-03", "module": "EXP_INFRA", "priority": "P1", "title": "离线单元测试与契约测试基础设施", "status": "PARTIAL", "score": 1, "max_score": 2, "epistemic": "VERIFIED", "file": "code/v200_clean/tests/test_v200_unit.py", "lines": "L26-L384", "report": "07_test_and_experiment_reproduction.md"},
+    {"id": "EX-04", "module": "EXP_INFRA", "priority": "P0", "title": "原始实验完成率、独立泛化与统计置信区间达标度", "status": "FAIL", "score": 0, "max_score": 2, "epistemic": "VERIFIED", "file": "code/v200_clean/run_pilot10.py; code/v200_clean/eval_frozen_pass1.py", "lines": "L164-L340; L126-L237", "report": "07_test_and_experiment_reproduction.md"}
+  ]
+}
