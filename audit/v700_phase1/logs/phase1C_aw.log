@@ -1,0 +1,5 @@
+=== PHASE 1C (appworld env) ===
+PASS test_1c_probe1_no_same_type_over_subsumption (Probe 1A & 1B FIXED)
+PASS test_1c_probe6_bottom_up_l0_before_l1_and_legacy_blocked (Probe 6 FIXED)
+PASS test_1c_zero_cross_domain_and_zero_exclusion_leaks (cross_domain_err=0/66, exclusion_err=0, swap_err=0/8, antisym_err=0)
+ALL PHASE 1C TESTS PASSED (3/3)!

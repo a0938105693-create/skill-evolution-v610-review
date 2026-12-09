@@ -1,0 +1,7 @@
+=== PHASE 1A (scienceworld env) ===
+PASS test_1a_slot_scope_invariants_and_traceability
+PASS test_1a_event_semantic_frame_completeness_and_roundtrip
+PASS test_1a_strict_fail_closed_gates
+PASS test_1a_secret_detection_and_redaction
+PASS test_1a_migrate_all_51_legacy_skills (total=51, trusted=0, lossless_failures=0, legacy_with_defects=19)
+ALL PHASE 1A TESTS PASSED (5/5)!

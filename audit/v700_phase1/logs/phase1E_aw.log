@@ -1,0 +1,10 @@
+=== PHASE 1E (appworld env) ===
+PASS test_1c_probe1_no_same_type_over_subsumption (Probe 1A & 1B FIXED)
+PASS test_1d_probe2_safe_parameterization (Probe 2 FIXED)
+PASS test_1d_probe3_strict_workflow_parser_no_silent_downgrade (Probe 3 FIXED)
+PASS test_1d_probe4_infoflow_and_infinite_loop_hard_reject (Probe 4 FIXED)
+PASS test_1d_probe5_range_hardcoding_and_matcher_integration (Probe 5 FIXED)
+PASS test_1c_probe6_bottom_up_l0_before_l1_and_legacy_blocked (Probe 6 FIXED)
+PASS test_1e_probe7_aw_ast_guard_and_strict_extract (Probe 7 FIXED)
+PASS test_1e_probe8_sw_error_detection_and_syntax_fix (Probe 8 FIXED)
+ALL 8 PERMANENT REGRESSION PROBES (Probe 1-8) PASSED (8/8)!

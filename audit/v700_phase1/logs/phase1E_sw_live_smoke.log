@@ -1,0 +1,4 @@
+=== LIVE SCIENCEWORLD ENV SMOKE TEST ===
+LIVE_SW_RESET_OK: scienceworld-task-4-grow-fruit-53 | task: Your task is to grow a banana. This will require growing several plants, and them being cr
+LIVE_SW_STEP_ERR_OBS: 'The bee hive is not something that can be activated.' | is_error_observation: True
+LIVE_SW_SMOKE_PASS

@@ -1,0 +1,4 @@
+=== PHASE 1B (scienceworld env) ===
+PASS test_1b_llm_candidate_validation_fail_closed
+GOLDEN 66 METRICS: pred=100.0% (66/66), role=100.0% (343/343), constraints=100.0% (24/24), schema=100.0% (66/66), failures=0
+ALL PHASE 1B TESTS & 66-CASE GOLDEN THRESHOLDS PASSED!

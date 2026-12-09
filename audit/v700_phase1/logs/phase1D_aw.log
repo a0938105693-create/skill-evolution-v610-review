@@ -1,0 +1,6 @@
+=== PHASE 1D (appworld env) ===
+PASS test_1d_probe2_safe_parameterization (Probe 2 FIXED)
+PASS test_1d_probe3_strict_workflow_parser_no_silent_downgrade (Probe 3 FIXED)
+PASS test_1d_probe4_infoflow_and_infinite_loop_hard_reject (Probe 4 FIXED)
+PASS test_1d_probe5_range_hardcoding_and_matcher_integration (Probe 5 FIXED)
+ALL PHASE 1D TESTS PASSED (4/4)!

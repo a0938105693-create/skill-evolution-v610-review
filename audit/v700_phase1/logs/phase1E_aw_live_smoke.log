@@ -1,0 +1,4 @@
+=== LIVE APPWORLD ENV SMOKE TEST ===
+LIVE_AW_RESET_OK: 302c169_3 | task: I am going on a vacation. Move my go-to-sleep phone alarm to 20 minutes later and disable 
+LIVE_AW_GUARDED_OUT: '[STAGE_GUARD] Skipped premature task-completion call during non-final stage execution.\n123\n' | done: False | is_err: False
+LIVE_AW_SMOKE_PASS
