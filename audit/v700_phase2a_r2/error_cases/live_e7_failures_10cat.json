@@ -1,0 +1,202 @@
+[
+  {
+    "task_id": "scienceworld-grow-fruit-53",
+    "env_domain": "scienceworld",
+    "three_tier_status": {
+      "PLAN_VERIFIED": true,
+      "ENVIRONMENT_GROUNDED": true,
+      "TASK_EXECUTION_SUCCESS": false,
+      "plan_status_str": "PLAN_VERIFIED",
+      "env_grounding_str": "ENVIRONMENT_GROUNDED",
+      "execution_status_str": "TASK_EXECUTION_FAILED"
+    },
+    "failure_location": "E2",
+    "failure_category_id": 9,
+    "failure_category_name": "9_execution_strategy_failure",
+    "failure_diagnosis": "执行策略未满足原生终止验收（得分 14.0，共 38 步，失败位置 E2）。",
+    "native_score": 14.0,
+    "best_score": 14.0,
+    "env_steps_executed": 38,
+    "replan_count": 2
+  },
+  {
+    "task_id": "scienceworld-test-conductivity-of-unknown-substances-262",
+    "env_domain": "scienceworld",
+    "three_tier_status": {
+      "PLAN_VERIFIED": true,
+      "ENVIRONMENT_GROUNDED": true,
+      "TASK_EXECUTION_SUCCESS": false,
+      "plan_status_str": "PLAN_VERIFIED",
+      "env_grounding_str": "ENVIRONMENT_GROUNDED",
+      "execution_status_str": "TASK_EXECUTION_FAILED"
+    },
+    "failure_location": "E3",
+    "failure_category_id": 9,
+    "failure_category_name": "9_execution_strategy_failure",
+    "failure_diagnosis": "执行策略错误：在 ScienceWorld 中对错误对象执行了 focus on 触发立即负分终止。",
+    "native_score": 0.0,
+    "best_score": 60.0,
+    "env_steps_executed": 31,
+    "replan_count": 2
+  },
+  {
+    "task_id": "scienceworld-use-thermometer-141",
+    "env_domain": "scienceworld",
+    "three_tier_status": {
+      "PLAN_VERIFIED": true,
+      "ENVIRONMENT_GROUNDED": true,
+      "TASK_EXECUTION_SUCCESS": false,
+      "plan_status_str": "PLAN_VERIFIED",
+      "env_grounding_str": "ENVIRONMENT_GROUNDED",
+      "execution_status_str": "TASK_EXECUTION_FAILED"
+    },
+    "failure_location": "E2",
+    "failure_category_id": 9,
+    "failure_category_name": "9_execution_strategy_failure",
+    "failure_diagnosis": "执行策略错误：在 ScienceWorld 中对错误对象执行了 focus on 触发立即负分终止。",
+    "native_score": 0.0,
+    "best_score": 9.0,
+    "env_steps_executed": 13,
+    "replan_count": 0
+  },
+  {
+    "task_id": "scienceworld-find-animal-0",
+    "env_domain": "scienceworld",
+    "three_tier_status": {
+      "PLAN_VERIFIED": true,
+      "ENVIRONMENT_GROUNDED": true,
+      "TASK_EXECUTION_SUCCESS": false,
+      "plan_status_str": "PLAN_VERIFIED",
+      "env_grounding_str": "ENVIRONMENT_GROUNDED",
+      "execution_status_str": "TASK_EXECUTION_FAILED"
+    },
+    "failure_location": "E2",
+    "failure_category_id": 9,
+    "failure_category_name": "9_execution_strategy_failure",
+    "failure_diagnosis": "执行策略未满足原生终止验收（得分 25.0，共 38 步，失败位置 E2）。",
+    "native_score": 25.0,
+    "best_score": 25.0,
+    "env_steps_executed": 38,
+    "replan_count": 0
+  },
+  {
+    "task_id": "scienceworld-lifespan-longest-lived-then-shortest-lived-52",
+    "env_domain": "scienceworld",
+    "three_tier_status": {
+      "PLAN_VERIFIED": true,
+      "ENVIRONMENT_GROUNDED": true,
+      "TASK_EXECUTION_SUCCESS": false,
+      "plan_status_str": "PLAN_VERIFIED",
+      "env_grounding_str": "ENVIRONMENT_GROUNDED",
+      "execution_status_str": "TASK_EXECUTION_FAILED"
+    },
+    "failure_location": "E2",
+    "failure_category_id": 9,
+    "failure_category_name": "9_execution_strategy_failure",
+    "failure_diagnosis": "执行策略错误：在 ScienceWorld 中对错误对象执行了 focus on 触发立即负分终止。",
+    "native_score": 0.0,
+    "best_score": 33.0,
+    "env_steps_executed": 21,
+    "replan_count": 1
+  },
+  {
+    "task_id": "appworld-302c169_3",
+    "env_domain": "appworld",
+    "three_tier_status": {
+      "PLAN_VERIFIED": false,
+      "ENVIRONMENT_GROUNDED": true,
+      "TASK_EXECUTION_SUCCESS": false,
+      "plan_status_str": "PLAN_UNVERIFIED",
+      "env_grounding_str": "ENVIRONMENT_GROUNDED",
+      "execution_status_str": "BLOCKED_UNVERIFIED"
+    },
+    "failure_location": "PRE_EXECUTION_GATE",
+    "failure_category_id": 2,
+    "failure_category_name": "2_necessary_event_omission",
+    "failure_diagnosis": "Module D 门禁阻断未验证计划进入真实环境执行: 必要任务事件遗漏或终局覆盖不足: Critical requirement R_det_2 ('disable the rest' -> action='disable') is NOT covered by any candidate event.",
+    "native_score": 0.0,
+    "best_score": 0.0,
+    "env_steps_executed": 0,
+    "replan_count": 0
+  },
+  {
+    "task_id": "appworld-60d0b5b_1",
+    "env_domain": "appworld",
+    "three_tier_status": {
+      "PLAN_VERIFIED": true,
+      "ENVIRONMENT_GROUNDED": true,
+      "TASK_EXECUTION_SUCCESS": false,
+      "plan_status_str": "PLAN_VERIFIED",
+      "env_grounding_str": "ENVIRONMENT_GROUNDED",
+      "execution_status_str": "TASK_EXECUTION_FAILED"
+    },
+    "failure_location": "E2",
+    "failure_category_id": 9,
+    "failure_category_name": "9_execution_strategy_failure",
+    "failure_diagnosis": "执行策略未满足原生终止验收（得分 14.3，共 26 步，失败位置 E2）。",
+    "native_score": 14.29,
+    "best_score": 14.29,
+    "env_steps_executed": 26,
+    "replan_count": 1
+  },
+  {
+    "task_id": "appworld-07b42fd_1",
+    "env_domain": "appworld",
+    "three_tier_status": {
+      "PLAN_VERIFIED": true,
+      "ENVIRONMENT_GROUNDED": true,
+      "TASK_EXECUTION_SUCCESS": false,
+      "plan_status_str": "PLAN_VERIFIED",
+      "env_grounding_str": "ENVIRONMENT_GROUNDED",
+      "execution_status_str": "TASK_EXECUTION_FAILED"
+    },
+    "failure_location": "E1",
+    "failure_category_id": 9,
+    "failure_category_name": "9_execution_strategy_failure",
+    "failure_diagnosis": "执行策略未满足原生终止验收（得分 40.0，共 5 步，失败位置 E1）。",
+    "native_score": 40.0,
+    "best_score": 40.0,
+    "env_steps_executed": 5,
+    "replan_count": 1
+  },
+  {
+    "task_id": "appworld-6104387_2",
+    "env_domain": "appworld",
+    "three_tier_status": {
+      "PLAN_VERIFIED": true,
+      "ENVIRONMENT_GROUNDED": true,
+      "TASK_EXECUTION_SUCCESS": false,
+      "plan_status_str": "PLAN_VERIFIED",
+      "env_grounding_str": "ENVIRONMENT_GROUNDED",
+      "execution_status_str": "TASK_EXECUTION_FAILED"
+    },
+    "failure_location": "E3",
+    "failure_category_id": 9,
+    "failure_category_name": "9_execution_strategy_failure",
+    "failure_diagnosis": "执行策略未满足原生终止验收（得分 0.0，共 35 步，失败位置 E3）。",
+    "native_score": 0.0,
+    "best_score": 0.0,
+    "env_steps_executed": 35,
+    "replan_count": 2
+  },
+  {
+    "task_id": "appworld-e3d6c94_3",
+    "env_domain": "appworld",
+    "three_tier_status": {
+      "PLAN_VERIFIED": true,
+      "ENVIRONMENT_GROUNDED": true,
+      "TASK_EXECUTION_SUCCESS": false,
+      "plan_status_str": "PLAN_VERIFIED",
+      "env_grounding_str": "ENVIRONMENT_GROUNDED",
+      "execution_status_str": "TASK_EXECUTION_FAILED"
+    },
+    "failure_location": "E3",
+    "failure_category_id": 9,
+    "failure_category_name": "9_execution_strategy_failure",
+    "failure_diagnosis": "执行策略探索效率不足：达到 35 步上限仍未通过全部环境验收（得分 11.1，最高 11.1，失败位置 E3）。",
+    "native_score": 11.11,
+    "best_score": 11.11,
+    "env_steps_executed": 35,
+    "replan_count": 1
+  }
+]

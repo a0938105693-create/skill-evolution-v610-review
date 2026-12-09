@@ -211,3 +211,68 @@ class Frozen9BClient:
             "total_tokens": call_p + call_c,
             "wall_sec": round(time.perf_counter() - t_start, 3),
         }
+
+    def chat_messages(
+        self,
+        messages: List[Dict[str, str]],
+        max_tokens: int = 800,
+        temperature: float = 0.0,
+        seed: int = 42,
+        retries: int = 2,
+    ) -> Tuple[str, Dict[str, Any]]:
+        """Phase 2A-R2: 同构冻结 9B 多轮对话接口（用于真实环境计划引导执行，不改动 chat_json 契约）。"""
+        raw_text = ""
+        call_p = 0
+        call_c = 0
+        t_start = time.perf_counter()
+        last_err = ""
+
+        for attempt in range(retries + 1):
+            payload: Dict[str, Any] = {
+                "model": self.model,
+                "messages": list(messages),
+                "max_tokens": int(max_tokens),
+                "temperature": float(temperature),
+                "seed": int(seed + attempt * 19),
+                "chat_template_kwargs": {"enable_thinking": self.enable_thinking},
+            }
+            req = urllib.request.Request(
+                self.url,
+                data=json.dumps(payload).encode("utf-8"),
+                headers={"Content-Type": "application/json"},
+            )
+            t0 = time.perf_counter()
+            try:
+                with urllib.request.urlopen(req, timeout=self.timeout) as resp:
+                    body = json.loads(resp.read().decode("utf-8"))
+                dt = time.perf_counter() - t0
+                choice = (body.get("choices") or [{}])[0]
+                raw_text = strip_think_tags(str((choice.get("message") or {}).get("content") or ""))
+                usg = body.get("usage") or {}
+                pt = int(usg.get("prompt_tokens") or 0)
+                ct = int(usg.get("completion_tokens") or 0)
+                self.usage.record(pt, ct, dt)
+                call_p += pt
+                call_c += ct
+                if raw_text:
+                    return raw_text, {
+                        "calls": attempt + 1,
+                        "prompt_tokens": call_p,
+                        "completion_tokens": call_c,
+                        "total_tokens": call_p + call_c,
+                        "wall_sec": round(time.perf_counter() - t_start, 3),
+                    }
+            except Exception as exc:
+                dt = time.perf_counter() - t0
+                last_err = f"[LLM_ERROR] {type(exc).__name__}: {exc}"
+                self.usage.record(0, 0, dt)
+                if attempt < retries:
+                    time.sleep(0.5 * (attempt + 1))
+
+        return raw_text or last_err, {
+            "calls": retries + 1,
+            "prompt_tokens": call_p,
+            "completion_tokens": call_c,
+            "total_tokens": call_p + call_c,
+            "wall_sec": round(time.perf_counter() - t_start, 3),
+        }

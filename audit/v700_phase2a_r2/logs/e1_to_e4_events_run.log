@@ -1,0 +1,22 @@
+Freeze integrity VERIFIED: {"frozen_at_utc": "2026-12-09T16:01:42Z", "code_files_verified": 20, "datasets_verified": {"audit/v700_phase1f/datasets/phase1f_a_independent_200.json": {"sha256": "4eb79456283efa46a85efc82a9cbadadc5a1136e29b4c11b236210d4aa8a3099", "verified": true}, "audit/v700_phase1f/datasets/phase1f_c_complex_tasks_30.json": {"sha256": "509082b1d25d83d106f994f8e03ec2ffb622fe1a99020c7d97502d2e8005f8a9", "verified": true}, "audit/v700_phase2a_r2/blind_datasets/blind_events_100.json": {"sha256": "fd49263114ffada3ec506b9aa2b145bb1ecc45a7c0189bb16ca61a7da8dcc911", "verified": true}, "audit/v700_phase2a_r2/blind_datasets/blind_tasks_20.json": {"sha256": "da79cf4f2b7bafc67527fe7fe4d23d7495c8598b850d315ff0e9cd4b246cfdf8", "verified": true}}}
+Reusing already saved frozen_30_tasks_e1_to_e6.json & blind_20_tasks_oneshot_e1_to_e6.json (strict ONE-SHOT preserved).
+
+[blind_100_events_oneshot] Running Event Benchmark (n=100) E1–E4 ...
+  [blind_100_events_oneshot] events progress: 25/100 (27.5s)
+  [blind_100_events_oneshot] events progress: 50/100 (55.0s)
+  [blind_100_events_oneshot] events progress: 75/100 (81.8s)
+  [blind_100_events_oneshot] events progress: 100/100 (114.3s)
+  [blind_100_events_oneshot] DONE (114.3s): E1 surf=5.0% | E4 surf_pred=68.0% sem_pred=68.0% sem_roleF1=76.12% constr=90.91% branchPos=95.0% surf_exact=21.0% sem_exact=30.0%
+
+[frozen_200_events_regression] Running Event Benchmark (n=200) E1–E4 ...
+  [frozen_200_events_regression] events progress: 25/200 (27.8s)
+  [frozen_200_events_regression] events progress: 50/200 (50.5s)
+  [frozen_200_events_regression] events progress: 75/200 (78.0s)
+  [frozen_200_events_regression] events progress: 100/200 (105.8s)
+  [frozen_200_events_regression] events progress: 125/200 (132.9s)
+  [frozen_200_events_regression] events progress: 150/200 (161.9s)
+  [frozen_200_events_regression] events progress: 175/200 (193.1s)
+  [frozen_200_events_regression] events progress: 200/200 (223.3s)
+  [frozen_200_events_regression] DONE (223.3s): E1 surf=10.0% | E4 surf_pred=76.5% sem_pred=78.0% sem_roleF1=83.89% constr=91.03% branchPos=100.0% surf_exact=40.0% sem_exact=49.0%
+
+ALL PHASE 2A-R2 E1–E6 + ONE-SHOT BLIND EXPERIMENTS COMPLETED in 337.7s!

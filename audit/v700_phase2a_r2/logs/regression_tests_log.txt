@@ -1,0 +1,142 @@
+=== [1] ScienceWorld Py3.10: Phase 2A-R2 (18 tests) ===
+test_r2_1_cycle_inducing_io_edge_rejected (v700_clean.tests.test_phase2a_r2_regression.TestPhase2AR2Regression)
+R2-1c: 若 I/O 回写边会引入 DAG 环，Kahn 无环检验必须严格拒绝该边（0 环）。 ... ok
+test_r2_1_generic_env_tokens_never_create_spurious_edges (v700_clean.tests.test_phase2a_r2_regression.TestPhase2AR2Regression)
+R2-1e: 泛环境初始词（env / kitchen）或歧义多生产者产物绝不凭空推断依赖边。 ... ok
+test_r2_1_grow_fruit_53_missing_edges_backpropagated_to_verified (v700_clean.tests.test_phase2a_r2_regression.TestPhase2AR2Regression)
+R2-1a: 真实复现 grow-fruit-53 缺 E1->E2 与 E2->E4 经确定性 I/O 回写后转为 PLAN_VERIFIED。 ... ok
+test_r2_1_independent_parallel_events_not_serialized (v700_clean.tests.test_phase2a_r2_regression.TestPhase2AR2Regression)
+R2-1b: 真正独立的并行事件（零共享 I/O）回写后绝不凭空加边或破坏并行组。 ... ok
+test_r2_1_parallel_group_splits_dependent_pair_keeps_independent (v700_clean.tests.test_phase2a_r2_regression.TestPhase2AR2Regression)
+R2-1d: 并行组 [E1, E2, E3] 中若回写证实 E1->E2 依赖，仅拆出 E2，保留独立对 [E1, E3]。 ... ok
+test_r2_2_aw_6104387_2_coarse_and_spurious_deactivate_rejected (v700_clean.tests.test_phase2a_r2_regression.TestPhase2AR2Regression)
+R2-2a: AppWorld 6104387_2 粗粒度压缩 song/album/playlist + 捏造 deactivate spotify 必须被 Gate T10 拦截。 ... ok
+test_r2_2_aw_6104387_2_expanded_atomic_plan_passes_100pct (v700_clean.tests.test_phase2a_r2_regression.TestPhase2AR2Regression)
+R2-2b: AppWorld 6104387_2 正确展开为 songs/albums/playlists 原子读取 + 写文件 + 验收，Gate T10 100% 通过。 ... ok
+test_r2_2_env_atomic_justified_composite_allowed (v700_clean.tests.test_phase2a_r2_regression.TestPhase2AR2Regression)
+R2-2d: 具备明确环境原生单步原子证明的 logical_composite 允许放行。 ... ok
+test_r2_2_legitimate_env_prereq_not_flagged_as_extra (v700_clean.tests.test_phase2a_r2_regression.TestPhase2AR2Regression)
+R2-2e: 环境合法前置步骤（如 AppWorld `login`、ScienceWorld `teleport`/`open`）不得被误判为无依据额外事件。 ... ok
+test_r2_2_unjustified_logical_composite_rejected (v700_clean.tests.test_phase2a_r2_regression.TestPhase2AR2Regression)
+R2-2c: 显式标注为 logical_composite 且无环境单步原子依据时，必须拒绝。 ... ok
+test_r2_3_bug_r2_zero_fallback_still_enforced (v700_clean.tests.test_phase2a_r2_regression.TestPhase2AR2Regression)
+R2-3b: Bug R2 零兜底不变量延续：缺失对应交付事件时绝不允许兜底映射到最后一个事件。 ... ok
+test_r2_3_five_dimension_final_criteria_evidence_populated (v700_clean.tests.test_phase2a_r2_regression.TestPhase2AR2Regression)
+R2-3a: 终局验收证据必须显式记录五维证据核验（必要操作、最终状态、文件产物、原生终止、分支结果）。 ... ok
+test_r2_3_unsupported_env_app_blocked_t9 (v700_clean.tests.test_phase2a_r2_regression.TestPhase2AR2Regression)
+R2-3c: AppWorld 中不存在的应用（如 Slack）必须返回 UNSUPPORTED_ENVIRONMENT，禁止擅自替换。 ... ok
+test_r2_4_aw_env_failures_key_scoring_no_inflation (v700_clean.tests.test_phase2a_r2_regression.TestPhase2AR2Regression)
+R2-4e: 回归修复 AppWorld TestTracker.to_dict()['failures'] 键名，绝不将部分通过虚报为 100.0。 ... ok
+test_r2_4_executor_blocks_unsupported_env_with_zero_steps (v700_clean.tests.test_phase2a_r2_regression.TestPhase2AR2Regression)
+R2-4b: UNSUPPORTED_ENVIRONMENT 计划必须被阻断（0 步，归因类别 7）。 ... ok
+test_r2_4_executor_blocks_unverified_plan_with_zero_steps (v700_clean.tests.test_phase2a_r2_regression.TestPhase2AR2Regression)
+R2-4a: 未通过验证的计划进入执行器必须立即被 Module D 阻断（0 步，不调用 reset/step）。 ... ok
+test_r2_4_executor_closed_loop_success_and_secret_redaction (v700_clean.tests.test_phase2a_r2_regression.TestPhase2AR2Regression)
+R2-4c: 通过验证计划闭环执行成功，原生 won=True -> TASK_EXECUTION_SUCCESS，且明文密码/JWT 100% 脱敏。 ... ok
+test_r2_4_executor_triggers_local_replan_and_distinguishes_failed_execution (v700_clean.tests.test_phase2a_r2_regression.TestPhase2AR2Regression)
+R2-4d: 计划验证通过但执行连续报错时，必须触发受限重规划并如实报告 PLAN_VERIFIED != TASK_EXECUTION_SUCCESS。 ... ok
+
+----------------------------------------------------------------------
+Ran 18 tests in 0.022s
+
+OK
+=== [2] AppWorld Py3.11: Phase 2A-R2 (18 tests) ===
+test_r2_1_cycle_inducing_io_edge_rejected (v700_clean.tests.test_phase2a_r2_regression.TestPhase2AR2Regression.test_r2_1_cycle_inducing_io_edge_rejected)
+R2-1c: 若 I/O 回写边会引入 DAG 环，Kahn 无环检验必须严格拒绝该边（0 环）。 ... ok
+test_r2_1_generic_env_tokens_never_create_spurious_edges (v700_clean.tests.test_phase2a_r2_regression.TestPhase2AR2Regression.test_r2_1_generic_env_tokens_never_create_spurious_edges)
+R2-1e: 泛环境初始词（env / kitchen）或歧义多生产者产物绝不凭空推断依赖边。 ... ok
+test_r2_1_grow_fruit_53_missing_edges_backpropagated_to_verified (v700_clean.tests.test_phase2a_r2_regression.TestPhase2AR2Regression.test_r2_1_grow_fruit_53_missing_edges_backpropagated_to_verified)
+R2-1a: 真实复现 grow-fruit-53 缺 E1->E2 与 E2->E4 经确定性 I/O 回写后转为 PLAN_VERIFIED。 ... ok
+test_r2_1_independent_parallel_events_not_serialized (v700_clean.tests.test_phase2a_r2_regression.TestPhase2AR2Regression.test_r2_1_independent_parallel_events_not_serialized)
+R2-1b: 真正独立的并行事件（零共享 I/O）回写后绝不凭空加边或破坏并行组。 ... ok
+test_r2_1_parallel_group_splits_dependent_pair_keeps_independent (v700_clean.tests.test_phase2a_r2_regression.TestPhase2AR2Regression.test_r2_1_parallel_group_splits_dependent_pair_keeps_independent)
+R2-1d: 并行组 [E1, E2, E3] 中若回写证实 E1->E2 依赖，仅拆出 E2，保留独立对 [E1, E3]。 ... ok
+test_r2_2_aw_6104387_2_coarse_and_spurious_deactivate_rejected (v700_clean.tests.test_phase2a_r2_regression.TestPhase2AR2Regression.test_r2_2_aw_6104387_2_coarse_and_spurious_deactivate_rejected)
+R2-2a: AppWorld 6104387_2 粗粒度压缩 song/album/playlist + 捏造 deactivate spotify 必须被 Gate T10 拦截。 ... ok
+test_r2_2_aw_6104387_2_expanded_atomic_plan_passes_100pct (v700_clean.tests.test_phase2a_r2_regression.TestPhase2AR2Regression.test_r2_2_aw_6104387_2_expanded_atomic_plan_passes_100pct)
+R2-2b: AppWorld 6104387_2 正确展开为 songs/albums/playlists 原子读取 + 写文件 + 验收，Gate T10 100% 通过。 ... ok
+test_r2_2_env_atomic_justified_composite_allowed (v700_clean.tests.test_phase2a_r2_regression.TestPhase2AR2Regression.test_r2_2_env_atomic_justified_composite_allowed)
+R2-2d: 具备明确环境原生单步原子证明的 logical_composite 允许放行。 ... ok
+test_r2_2_legitimate_env_prereq_not_flagged_as_extra (v700_clean.tests.test_phase2a_r2_regression.TestPhase2AR2Regression.test_r2_2_legitimate_env_prereq_not_flagged_as_extra)
+R2-2e: 环境合法前置步骤（如 AppWorld `login`、ScienceWorld `teleport`/`open`）不得被误判为无依据额外事件。 ... ok
+test_r2_2_unjustified_logical_composite_rejected (v700_clean.tests.test_phase2a_r2_regression.TestPhase2AR2Regression.test_r2_2_unjustified_logical_composite_rejected)
+R2-2c: 显式标注为 logical_composite 且无环境单步原子依据时，必须拒绝。 ... ok
+test_r2_3_bug_r2_zero_fallback_still_enforced (v700_clean.tests.test_phase2a_r2_regression.TestPhase2AR2Regression.test_r2_3_bug_r2_zero_fallback_still_enforced)
+R2-3b: Bug R2 零兜底不变量延续：缺失对应交付事件时绝不允许兜底映射到最后一个事件。 ... ok
+test_r2_3_five_dimension_final_criteria_evidence_populated (v700_clean.tests.test_phase2a_r2_regression.TestPhase2AR2Regression.test_r2_3_five_dimension_final_criteria_evidence_populated)
+R2-3a: 终局验收证据必须显式记录五维证据核验（必要操作、最终状态、文件产物、原生终止、分支结果）。 ... ok
+test_r2_3_unsupported_env_app_blocked_t9 (v700_clean.tests.test_phase2a_r2_regression.TestPhase2AR2Regression.test_r2_3_unsupported_env_app_blocked_t9)
+R2-3c: AppWorld 中不存在的应用（如 Slack）必须返回 UNSUPPORTED_ENVIRONMENT，禁止擅自替换。 ... ok
+test_r2_4_aw_env_failures_key_scoring_no_inflation (v700_clean.tests.test_phase2a_r2_regression.TestPhase2AR2Regression.test_r2_4_aw_env_failures_key_scoring_no_inflation)
+R2-4e: 回归修复 AppWorld TestTracker.to_dict()['failures'] 键名，绝不将部分通过虚报为 100.0。 ... ok
+test_r2_4_executor_blocks_unsupported_env_with_zero_steps (v700_clean.tests.test_phase2a_r2_regression.TestPhase2AR2Regression.test_r2_4_executor_blocks_unsupported_env_with_zero_steps)
+R2-4b: UNSUPPORTED_ENVIRONMENT 计划必须被阻断（0 步，归因类别 7）。 ... ok
+test_r2_4_executor_blocks_unverified_plan_with_zero_steps (v700_clean.tests.test_phase2a_r2_regression.TestPhase2AR2Regression.test_r2_4_executor_blocks_unverified_plan_with_zero_steps)
+R2-4a: 未通过验证的计划进入执行器必须立即被 Module D 阻断（0 步，不调用 reset/step）。 ... ok
+test_r2_4_executor_closed_loop_success_and_secret_redaction (v700_clean.tests.test_phase2a_r2_regression.TestPhase2AR2Regression.test_r2_4_executor_closed_loop_success_and_secret_redaction)
+R2-4c: 通过验证计划闭环执行成功，原生 won=True -> TASK_EXECUTION_SUCCESS，且明文密码/JWT 100% 脱敏。 ... ok
+test_r2_4_executor_triggers_local_replan_and_distinguishes_failed_execution (v700_clean.tests.test_phase2a_r2_regression.TestPhase2AR2Regression.test_r2_4_executor_triggers_local_replan_and_distinguishes_failed_execution)
+R2-4d: 计划验证通过但执行连续报错时，必须触发受限重规划并如实报告 PLAN_VERIFIED != TASK_EXECUTION_SUCCESS。 ... ok
+
+----------------------------------------------------------------------
+Ran 18 tests in 0.016s
+
+OK
+=== [3] Phase 2A-R (23) + Phase 2A (12) + Phase 1F-B (2400) + Phase 1A-1E ===
+  [PASS] BugR1_1_independent_zero_edge_queries_pass: True
+  [PASS] BugR1_2_independent_zero_edge_parallel_pass: True
+  [PASS] BugR1_3_missing_required_io_dependency_rejected: True
+  [PASS] BugR1_4_self_loop_rejected: True
+  [PASS] BugR1_5_cycle_rejected: True
+  [PASS] BugR2_1_missing_delivery_event_rejected_no_fallback: True
+  [PASS] BugR2_2_missing_verification_event_rejected: True
+  [PASS] BugR2_3_multi_event_joint_criterion_support_mapped: True
+  [PASS] BugR2_4_incidental_last_event_keywords_rejected: True
+  [PASS] R2_role1_identifying_vs_mutable_modifiers_clean: True
+  [PASS] R2_role2_ditransitive_recipient_and_quantity_decoupled: True
+  [PASS] R2_equiv1_move_vs_pour_conditioned_on_fluid_container: True
+  [PASS] R2_equiv2_locate_vs_retrieve_and_inspect_vs_measure_forbidden: True
+  [PASS] R2_equiv3_disable_vs_deactivate_digital_only_not_physical_stove: True
+  [PASS] R3_1_ct19_calendar_silent_substitution_blocked_as_unsupported: True
+  [PASS] R3_2_ct20_bank_silent_substitution_blocked_as_unsupported: True
+  [PASS] R3_3_ct10_litmus_paper_blocked_as_unsupported: True
+  [PASS] R3_4_three_tier_status_separation_verified: True
+  [PASS] R3_5_req_to_event_traceability_blocks_omitted_measure: True
+  [PASS] TS1_two_stage_merger_rejects_omitted_event_id: True
+  [PASS] TS2_ct25_two_stage_fixes_parallel_conflict_in_1_round: True
+  [PASS] TS3_ct28_two_stage_fixes_self_loop_in_1_round: True
+  [PASS] TS4_aw_6104387_2_batched_two_stage_zero_truncation_pass: True
+ALL PHASE 2A-R PERMANENT REGRESSION TESTS PASSED: 23/23
+  [PASS] U1_json_extract_and_think_strip: True
+  [PASS] U2_event_gates_reject_passive_and_dropped_negation: True
+  [PASS] U3_event_no_false_reject_spatial_under: True
+  [PASS] U4_event_feedback_loop_resolves_counterexamples: True
+  [PASS] U5_task_12_part_schema_and_grow_fruit_pass: True
+  [PASS] U6_grow_fruit_activate_beehive_rejected_and_fixed_to_open: True
+  [PASS] U7_dag_cycle_hard_rejected: True
+  [PASS] U8_parallel_transitive_conflict_rejected: True
+  [PASS] U9_appworld_unsupported_calendar_app_rejected: True
+  [PASS] U10_secret_rejected_and_field_diff_exact: True
+  [PASS] U11_event_gates_reject_from_as_dest_and_temporal_forall: True
+  [PASS] U12_gate_t6_no_false_reject_on_noun_plant: True
+ALL PHASE 2A UNIT TESTS PASSED: 12/12
+PHASE 1F-B PROPERTY SUITE: 2400/2400 (100.0%) | failed=0
+  P1_reflexivity                                 |  200/200  (100.00%) | fails=0
+  P2_antisymmetry_and_symmetry                   |  300/300  (100.00%) | fails=0
+  P3_transitivity                                |  400/400  (100.00%) | fails=0 (chains=135)
+  P4_direction_and_semantic_inclusion_soundness  |  200/200  (100.00%) | fails=0 (sub_pairs=126)
+  P5_exclusion_priority                          |  200/200  (100.00%) | fails=0
+  P6_unverified_member_rejection                 |  200/200  (100.00%) | fails=0
+  P7_variable_role_preservation                  |  150/150  (100.00%) | fails=0
+  P8_env_domain_isolation                        |  150/150  (100.00%) | fails=0
+  P9_interaction_and_pre_post_constraints        |  200/200  (100.00%) | fails=0
+  P10_bridge_postcond_and_joint_transitivity     |  400/400  (100.00%) | fails=0
+PASS test_1c_probe1_no_same_type_over_subsumption (Probe 1A & 1B FIXED)
+PASS test_1d_probe2_safe_parameterization (Probe 2 FIXED)
+PASS test_1d_probe3_strict_workflow_parser_no_silent_downgrade (Probe 3 FIXED)
+PASS test_1d_probe4_infoflow_and_infinite_loop_hard_reject (Probe 4 FIXED)
+PASS test_1d_probe5_range_hardcoding_and_matcher_integration (Probe 5 FIXED)
+PASS test_1c_probe6_bottom_up_l0_before_l1_and_legacy_blocked (Probe 6 FIXED)
+PASS test_1e_probe7_aw_ast_guard_and_strict_extract (Probe 7 FIXED)
+PASS test_1e_probe8_sw_error_detection_and_syntax_fix (Probe 8 FIXED)
+ALL 8 PERMANENT REGRESSION PROBES (Probe 1-8) PASSED (8/8)!

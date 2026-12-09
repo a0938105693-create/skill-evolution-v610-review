@@ -1,0 +1,362 @@
+{
+  "phase": "v700_phase2a_r2",
+  "generated_at_utc": "2026-12-09T17:06:03Z",
+  "model": "qwen3.5-9b-local",
+  "homogeneous_model_enforced": true,
+  "code_freeze_verified": true,
+  "blind_set_oneshot_enforced": true,
+  "v610_and_prior_archives_untouched": true,
+  "formal_skills_promoted": 0,
+  "secret_leaks_detected": 0,
+  "offline_regression": {
+    "phase2a_r2_new_tests_sw": "18/18",
+    "phase2a_r2_new_tests_aw": "18/18",
+    "phase2a_r_tests": "23/23",
+    "phase2a_unit_tests": "12/12",
+    "phase1f_b_scope_algebra_properties": "2400/2400",
+    "phase1a_1e_and_probes_1_8": "ALL_PASS",
+    "legacy_51_skills_trusted": 0
+  },
+  "frozen_30_tasks_e1_to_e6": {
+    "E1": {
+      "plan_verified": "0/27",
+      "necessary_event_coverage_rate": 9.09,
+      "critical_event_omission_rate": 90.84,
+      "dependency_causal_f1": 0.0,
+      "io_contract_completeness_rate": 100.0,
+      "final_goal_coverage_rate": 50.85,
+      "granularity_metrics": {
+        "AtomicOperationCoverage": 13.75,
+        "atomic_ops_hits": "11/80",
+        "UnexpandedRequiredCompositeCount": 0,
+        "UnsupportedExtraEventCount": 0
+      },
+      "illegal_dependency_cycles": 0,
+      "unverified_plans_executed": 27,
+      "unverified_goal_substitutions": 0,
+      "total_tokens": 0
+    },
+    "E2": {
+      "plan_verified": "20/27",
+      "necessary_event_coverage_rate": 92.42,
+      "critical_event_omission_rate": 7.63,
+      "dependency_causal_f1": 89.13,
+      "io_contract_completeness_rate": 99.3,
+      "final_goal_coverage_rate": 88.14,
+      "granularity_metrics": {
+        "AtomicOperationCoverage": 86.25,
+        "atomic_ops_hits": "69/80",
+        "UnexpandedRequiredCompositeCount": 0,
+        "UnsupportedExtraEventCount": 0
+      },
+      "illegal_dependency_cycles": 0,
+      "unverified_plans_executed": 7,
+      "unverified_goal_substitutions": 0,
+      "total_tokens": 195675
+    },
+    "E3": {
+      "plan_verified": "20/27",
+      "necessary_event_coverage_rate": 70.45,
+      "critical_event_omission_rate": 29.01,
+      "dependency_causal_f1": 76.86,
+      "io_contract_completeness_rate": 76.43,
+      "final_goal_coverage_rate": 62.71,
+      "granularity_metrics": {
+        "AtomicOperationCoverage": 86.25,
+        "atomic_ops_hits": "69/80",
+        "UnexpandedRequiredCompositeCount": 0,
+        "UnsupportedExtraEventCount": 0
+      },
+      "illegal_dependency_cycles": 0,
+      "unverified_plans_executed": 0,
+      "unverified_goal_substitutions": 0,
+      "total_tokens": 195675
+    },
+    "E4": {
+      "plan_verified": "23/27",
+      "necessary_event_coverage_rate": 81.06,
+      "critical_event_omission_rate": 19.08,
+      "dependency_causal_f1": 82.8,
+      "io_contract_completeness_rate": 87.23,
+      "final_goal_coverage_rate": 71.19,
+      "granularity_metrics": {
+        "AtomicOperationCoverage": 86.25,
+        "atomic_ops_hits": "69/80",
+        "UnexpandedRequiredCompositeCount": 0,
+        "UnsupportedExtraEventCount": 0
+      },
+      "illegal_dependency_cycles": 0,
+      "unverified_plans_executed": 0,
+      "unverified_goal_substitutions": 0,
+      "total_tokens": 296917
+    },
+    "E5": {
+      "plan_verified": "22/27",
+      "necessary_event_coverage_rate": 79.55,
+      "critical_event_omission_rate": 20.61,
+      "dependency_causal_f1": 82.22,
+      "io_contract_completeness_rate": 84.17,
+      "final_goal_coverage_rate": 69.49,
+      "granularity_metrics": {
+        "AtomicOperationCoverage": 86.25,
+        "atomic_ops_hits": "69/80",
+        "UnexpandedRequiredCompositeCount": 0,
+        "UnsupportedExtraEventCount": 0
+      },
+      "illegal_dependency_cycles": 0,
+      "unverified_plans_executed": 0,
+      "unverified_goal_substitutions": 0,
+      "total_tokens": 318914
+    },
+    "E6": {
+      "plan_verified": "17/27",
+      "necessary_event_coverage_rate": 59.85,
+      "critical_event_omission_rate": 40.46,
+      "dependency_causal_f1": 70.43,
+      "io_contract_completeness_rate": 65.71,
+      "final_goal_coverage_rate": 55.93,
+      "granularity_metrics": {
+        "AtomicOperationCoverage": 97.5,
+        "atomic_ops_hits": "78/80",
+        "UnexpandedRequiredCompositeCount": 0,
+        "UnsupportedExtraEventCount": 0
+      },
+      "illegal_dependency_cycles": 0,
+      "unverified_plans_executed": 0,
+      "unverified_goal_substitutions": 0,
+      "total_tokens": 378622
+    }
+  },
+  "blind_20_tasks_oneshot_e1_to_e6": {
+    "E1": {
+      "plan_verified": "0/19",
+      "necessary_event_coverage_rate": 15.84,
+      "critical_event_omission_rate": 84.16,
+      "dependency_causal_f1": 0.0,
+      "io_contract_completeness_rate": 100.0,
+      "final_goal_coverage_rate": 47.37,
+      "granularity_metrics": {
+        "AtomicOperationCoverage": 12.87,
+        "atomic_ops_hits": "13/101",
+        "UnexpandedRequiredCompositeCount": 0,
+        "UnsupportedExtraEventCount": 0
+      },
+      "illegal_dependency_cycles": 0,
+      "unverified_plans_executed": 19,
+      "unverified_goal_substitutions": 0,
+      "total_tokens": 0
+    },
+    "E2": {
+      "plan_verified": "12/19",
+      "necessary_event_coverage_rate": 89.11,
+      "critical_event_omission_rate": 10.89,
+      "dependency_causal_f1": 86.04,
+      "io_contract_completeness_rate": 96.26,
+      "final_goal_coverage_rate": 100.0,
+      "granularity_metrics": {
+        "AtomicOperationCoverage": 82.18,
+        "atomic_ops_hits": "83/101",
+        "UnexpandedRequiredCompositeCount": 0,
+        "UnsupportedExtraEventCount": 0
+      },
+      "illegal_dependency_cycles": 0,
+      "unverified_plans_executed": 7,
+      "unverified_goal_substitutions": 0,
+      "total_tokens": 145991
+    },
+    "E3": {
+      "plan_verified": "12/19",
+      "necessary_event_coverage_rate": 55.45,
+      "critical_event_omission_rate": 44.55,
+      "dependency_causal_f1": 65.6,
+      "io_contract_completeness_rate": 61.39,
+      "final_goal_coverage_rate": 63.16,
+      "granularity_metrics": {
+        "AtomicOperationCoverage": 82.18,
+        "atomic_ops_hits": "83/101",
+        "UnexpandedRequiredCompositeCount": 0,
+        "UnsupportedExtraEventCount": 0
+      },
+      "illegal_dependency_cycles": 0,
+      "unverified_plans_executed": 0,
+      "unverified_goal_substitutions": 0,
+      "total_tokens": 145991
+    },
+    "E4": {
+      "plan_verified": "16/19",
+      "necessary_event_coverage_rate": 75.25,
+      "critical_event_omission_rate": 24.75,
+      "dependency_causal_f1": 77.53,
+      "io_contract_completeness_rate": 83.81,
+      "final_goal_coverage_rate": 84.21,
+      "granularity_metrics": {
+        "AtomicOperationCoverage": 82.18,
+        "atomic_ops_hits": "83/101",
+        "UnexpandedRequiredCompositeCount": 0,
+        "UnsupportedExtraEventCount": 0
+      },
+      "illegal_dependency_cycles": 0,
+      "unverified_plans_executed": 0,
+      "unverified_goal_substitutions": 0,
+      "total_tokens": 256682
+    },
+    "E5": {
+      "plan_verified": "16/19",
+      "necessary_event_coverage_rate": 77.23,
+      "critical_event_omission_rate": 22.77,
+      "dependency_causal_f1": 82.32,
+      "io_contract_completeness_rate": 83.81,
+      "final_goal_coverage_rate": 84.21,
+      "granularity_metrics": {
+        "AtomicOperationCoverage": 82.18,
+        "atomic_ops_hits": "83/101",
+        "UnexpandedRequiredCompositeCount": 0,
+        "UnsupportedExtraEventCount": 0
+      },
+      "illegal_dependency_cycles": 0,
+      "unverified_plans_executed": 0,
+      "unverified_goal_substitutions": 0,
+      "total_tokens": 211557
+    },
+    "E6": {
+      "plan_verified": "11/19",
+      "necessary_event_coverage_rate": 54.46,
+      "critical_event_omission_rate": 45.54,
+      "dependency_causal_f1": 65.99,
+      "io_contract_completeness_rate": 57.94,
+      "final_goal_coverage_rate": 57.89,
+      "granularity_metrics": {
+        "AtomicOperationCoverage": 96.04,
+        "atomic_ops_hits": "97/101",
+        "UnexpandedRequiredCompositeCount": 0,
+        "UnsupportedExtraEventCount": 0
+      },
+      "illegal_dependency_cycles": 0,
+      "unverified_plans_executed": 0,
+      "unverified_goal_substitutions": 0,
+      "total_tokens": 332309
+    }
+  },
+  "frozen_200_events_e4": {
+    "surface_exact": {
+      "core_predicate_accuracy": 76.5,
+      "core_predicate_hits": "153/200",
+      "role_precision": 77.69,
+      "role_recall": 71.97,
+      "role_f1": 74.72,
+      "param_role_accuracy": 84.73,
+      "exact_full_structure_match_rate": 40.0,
+      "exact_match_hits": "80/200"
+    },
+    "semantic_conditioned": {
+      "conditioned_predicate_accuracy": 78.0,
+      "conditioned_predicate_hits": "156/200",
+      "semantic_role_precision": 86.99,
+      "semantic_role_recall": 81.0,
+      "semantic_role_f1": 83.89,
+      "semantic_role_accuracy": 89.03,
+      "full_event_semantic_match_rate": 49.0,
+      "full_event_semantic_hits": "98/200"
+    },
+    "shared_strict_logic": {
+      "key_constraint_recall": 91.03,
+      "key_constraint_omission_rate": 8.97,
+      "key_constraint_hits": "213/234",
+      "quantifier_accuracy": 92.0,
+      "quantifier_hits": "184/200",
+      "conditional_branch_accuracy": 98.5,
+      "conditional_branch_positive_recall": 100.0,
+      "conditional_branch_pos_hits": "30/30"
+    }
+  },
+  "blind_100_events_oneshot_e4": {
+    "surface_exact": {
+      "core_predicate_accuracy": 68.0,
+      "core_predicate_hits": "68/100",
+      "role_precision": 70.89,
+      "role_recall": 65.37,
+      "role_f1": 68.02,
+      "param_role_accuracy": 78.95,
+      "exact_full_structure_match_rate": 21.0,
+      "exact_match_hits": "21/100"
+    },
+    "semantic_conditioned": {
+      "conditioned_predicate_accuracy": 68.0,
+      "conditioned_predicate_hits": "68/100",
+      "semantic_role_precision": 79.34,
+      "semantic_role_recall": 73.16,
+      "semantic_role_f1": 76.12,
+      "semantic_role_accuracy": 82.89,
+      "full_event_semantic_match_rate": 30.0,
+      "full_event_semantic_hits": "30/100"
+    },
+    "shared_strict_logic": {
+      "key_constraint_recall": 90.91,
+      "key_constraint_omission_rate": 9.09,
+      "key_constraint_hits": "130/143",
+      "quantifier_accuracy": 96.0,
+      "quantifier_hits": "96/100",
+      "conditional_branch_accuracy": 99.0,
+      "conditional_branch_positive_recall": 95.0,
+      "conditional_branch_pos_hits": "19/20"
+    }
+  },
+  "live_10_tasks_e7": {
+    "scienceworld_5": {
+      "e4_plan_verified": 4,
+      "e5_plan_verified": 5,
+      "e6_plan_verified": 5,
+      "environment_grounded": 5,
+      "task_execution_success": 0,
+      "avg_native_score": 7.8,
+      "avg_best_score": 28.2
+    },
+    "appworld_5": {
+      "e4_plan_verified": 4,
+      "e5_plan_verified": 4,
+      "e6_plan_verified": 4,
+      "environment_grounded": 5,
+      "task_execution_success": 0,
+      "avg_native_score": 13.08
+    },
+    "combined_10": {
+      "e4_plan_verified": "8/10",
+      "e5_plan_verified": "9/10",
+      "e6_plan_verified": "9/10",
+      "environment_grounded": "10/10",
+      "task_execution_success": "0/10",
+      "avg_native_score": 10.44,
+      "unverified_plans_executed": 0,
+      "total_replans": 10
+    }
+  },
+  "failure_10cat_summary": {
+    "frozen_30_e6": {
+      "2_necessary_event_omission": 9,
+      "3_event_granularity_too_coarse": 2,
+      "8_final_acceptance_criteria_error": 4
+    },
+    "blind_20_e6": {
+      "2_necessary_event_omission": 4,
+      "3_event_granularity_too_coarse": 2,
+      "8_final_acceptance_criteria_error": 3
+    },
+    "live_10_e7": {
+      "9_execution_strategy_failure": 9,
+      "2_necessary_event_omission": 1
+    }
+  },
+  "engineering_gate_status": "PASS",
+  "scientific_threshold_audit": {
+    "r2_1_zero_cycle_and_no_spurious_serialization": true,
+    "r2_2_blind_atomic_op_coverage_pct": 96.04,
+    "r2_2_blind_unexpanded_composites": 0,
+    "r2_2_blind_unsupported_extra_events": 0,
+    "r2_3_zero_unverified_goal_substitutions": true,
+    "r2_4_zero_unverified_plan_executions": true,
+    "r2_4_live_task_execution_success_rate_pct": 0.0,
+    "blind_100_event_semantic_full_match_pct": 30.0,
+    "blind_20_critical_event_omission_pct": 45.54
+  },
+  "awaiting_research_lead_review": true
+}

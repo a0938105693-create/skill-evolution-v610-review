@@ -1,0 +1,18 @@
+================ [PHASE 2A-R2 E7 LIVE EXECUTION: 5 SCIENCEWORLD TASKS (max_steps=40)] ================
+
+[SW 1/5] scienceworld-grow-fruit-53 | instr=Your task is to grow a banana. This will require growing several plants, and them being crosspollinated to pro...
+  => E4=PLAN_UNVERIFIED | E5=PLAN_VERIFIED (bp_edges=4) | E6=PLAN_VERIFIED | EXEC=TASK_EXECUTION_FAILED won=False score=14.0 best=14.0 steps=38/40 replans=2 fail_cat=9_execution_strategy_failure (551.474s)
+
+[SW 2/5] scienceworld-test-conductivity-of-unknown-substances-262 | instr=Your task is to determine if unknown substance M is electrically conductive. The unknown substance M is locate...
+  => E4=PLAN_VERIFIED | E5=PLAN_VERIFIED (bp_edges=0) | E6=PLAN_VERIFIED | EXEC=TASK_EXECUTION_FAILED won=False score=0.0 best=60.0 steps=31/40 replans=2 fail_cat=9_execution_strategy_failure (177.148s)
+
+[SW 3/5] scienceworld-use-thermometer-141 | instr=Your task is to measure the temperature of unknown substance B, which is located around the living room. First...
+  => E4=PLAN_VERIFIED | E5=PLAN_VERIFIED (bp_edges=0) | E6=PLAN_VERIFIED | EXEC=TASK_EXECUTION_FAILED won=False score=0.0 best=9.0 steps=13/40 replans=0 fail_cat=9_execution_strategy_failure (143.645s)
+
+[SW 4/5] scienceworld-find-animal-0 | instr=Your task is to find a(n) animal. First, focus on the thing. Then, move it to the red box in the kitchen....
+  => E4=PLAN_VERIFIED | E5=PLAN_VERIFIED (bp_edges=0) | E6=PLAN_VERIFIED | EXEC=TASK_EXECUTION_FAILED won=False score=25.0 best=25.0 steps=38/40 replans=0 fail_cat=9_execution_strategy_failure (146.038s)
+
+[SW 5/5] scienceworld-lifespan-longest-lived-then-shortest-lived-52 | instr=Your task is to find the animal with the longest life span, then the shortest life span. First, focus on the a...
+  => E4=PLAN_VERIFIED | E5=PLAN_VERIFIED (bp_edges=0) | E6=PLAN_VERIFIED | EXEC=TASK_EXECUTION_FAILED won=False score=0.0 best=33.0 steps=21/40 replans=1 fail_cat=9_execution_strategy_failure (163.255s)
+
+Saved /media/jph/dddfd381-f301-4b03-8307-54916e94bc03/Applications/ResearchWorkbench/projects/skill-evolution/skill_evolution_review_repo/audit/v700_phase2a_r2/logs/live_sw_5_tasks_e7.json (secret_leaks=0, wall=1181.56s)

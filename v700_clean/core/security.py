@@ -45,11 +45,11 @@ _SECRET_PATTERNS: List[Tuple[str, re.Pattern[str], str]] = [
         re.compile(r"(?i)\bBearer\s+[A-Za-z0-9._~+/=-]{12,}"),
         "Bearer [REDACTED_TOKEN]",
     ),
-    # 4. 代码/JSON 中的凭据键值赋值 (password='...', access_token="...", api_key="...")
+    # 4. 代码/JSON 中的凭据键值赋值 (password='...', "password": "...", access_token="...", api_key="...")
     (
         "credential_assignment",
         re.compile(
-            r"""(?i)(\b(?:password|passwd|passcode|access_token|refresh_token|api_key|secret_key|auth_token|client_secret)\b\s*[:=]\s*['"])((?!\$var\.|\[REDACTED)[^'"]{3,})(['"])"""
+            r"""(?i)(\b(?:password|passwd|passcode|access_token|refresh_token|api_key|secret_key|auth_token|client_secret)\b['"]?\s*[:=]\s*['"])((?!\$var\.|\[REDACTED)[^'"]{3,})(['"])"""
         ),
         r"\1[REDACTED_SECRET]\3",
     ),

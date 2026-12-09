@@ -218,6 +218,8 @@ class CompletenessEvidence:
     io_producer_map: Dict[str, str] = field(default_factory=dict)
     env_affordance_checks: List[str] = field(default_factory=list)
     unsupported_env_conflicts: List[str] = field(default_factory=list)
+    io_backprop_trace: Dict[str, Any] = field(default_factory=dict)
+    granularity_audit: Dict[str, Any] = field(default_factory=dict)
 
     def to_dict(self) -> Dict[str, Any]:
         return {
@@ -229,6 +231,8 @@ class CompletenessEvidence:
             "io_producer_map": dict(self.io_producer_map),
             "env_affordance_checks": list(self.env_affordance_checks),
             "unsupported_env_conflicts": list(self.unsupported_env_conflicts),
+            "io_backprop_trace": copy.deepcopy(self.io_backprop_trace),
+            "granularity_audit": copy.deepcopy(self.granularity_audit),
         }
 
 

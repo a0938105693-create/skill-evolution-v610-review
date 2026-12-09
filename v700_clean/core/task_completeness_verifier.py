@@ -100,7 +100,8 @@ _CRITERION_ACTION_STEMS: Tuple[Tuple[re.Pattern[str], str, frozenset[str]], ...]
     (re.compile(r"\bverif(?:ied|y|ication)\b|\bvalidat(?:ed|e)\b|\bsmoke\s+pass", re.I), "verify", frozenset({"verify", "inspect", "examine", "test", "replay", "query"})),
     (re.compile(r"\bfocus(?:ed|ing)?\b", re.I), "focus_on", frozenset({"focus_on"})),
     (re.compile(r"\bpollinat(?:ed|ion)\b", re.I), "open_pollinate", frozenset({"open", "pollinate", "wait"})),
-    (re.compile(r"\bgrown\b|\bgrowth\b", re.I), "grow", frozenset({"wait", "plant", "water", "grow"})),
+    (re.compile(r"\bgrow(?:n|ing|th)?\b", re.I), "grow", frozenset({"wait", "plant", "water", "grow"})),
+    (re.compile(r"\bwater(?:ed|ing)\b", re.I), "water", frozenset({"water", "pour"})),
     (re.compile(r"\bboil(?:ed|ing)?\b", re.I), "boil", frozenset({"boil", "heat", "activate", "measure"})),
     (re.compile(r"\bmelt(?:ed|ing)?\b", re.I), "melt", frozenset({"melt", "heat", "activate", "wait"})),
     (re.compile(r"\bmix(?:ed|ing)?\b", re.I), "mix", frozenset({"mix", "pour"})),
@@ -386,7 +387,7 @@ def _verify_final_acceptance_criterion_support(
                      "saved", "disabled", "deactivated", "shifted", "cancelled", "canceled", "deleted", "removed",
                      "cleared", "followed", "added", "placed", "moved", "published", "deployed", "promoted",
                      "committed", "merged", "redacted", "quarantined", "loaded", "migrated", "rotated", "archived",
-                     "decrypted", "encrypted", "planted", "replayed", "tested", "completed", "triggered")
+                     "decrypted", "encrypted", "planted", "watered", "grow", "growing", "replayed", "tested", "completed", "triggered")
     ]
 
     # 若存在条件分支，收集每个事件关联的分支条件文本（仅在事件已匹配动作线索时作为上下文辅助，绝不绕过动作核验！）
@@ -402,9 +403,11 @@ def _verify_final_acceptance_criterion_support(
 
     for ev in events:
         ev_pred = canonicalize_verb_minimal(ev.frame.slot3_predicate.canonical_value)
+        ev_io_str = " ".join(list(ev.io_contract.inputs) + list(ev.io_contract.outputs))
         ev_text = norm_token(
             f"{ev.title} {ev_pred} {ev.frame.slot5_object.canonical_value} "
             f"{ev.frame.slot6_complement.target_or_destination.canonical_value} "
+            f"{ev_io_str} "
             f"{ev.precondition} {ev.postcondition} {ev.intermediate_state} {branch_ctx_by_eid.get(ev.event_id, '')}"
         ).replace("_", " ").replace("-", " ")
         ev_word_set = {
@@ -461,6 +464,25 @@ def _verify_final_acceptance_criterion_support(
             reasons.append("no_supporting_event_found")
         missing_reason = "; ".join(reasons)
 
+    # R2-3: 五维显式终局证据分项核验（必要操作 / 最终状态 / 文件或数据产物 / 环境原生终止条件 / 条件分支结果）
+    artifact_hits: List[str] = []
+    native_term_hits: List[str] = []
+    final_state_hits: List[str] = []
+    for ev in events:
+        if ev.event_id in matched_event_ids:
+            ep = canonicalize_verb_minimal(ev.frame.slot3_predicate.canonical_value)
+            if ev.postcondition or ev.intermediate_state:
+                final_state_hits.append(f"{ev.event_id}:{ev.postcondition or ev.intermediate_state}")
+            if ev.io_contract.outputs:
+                artifact_hits.extend(f"{ev.event_id}:{o}" for o in ev.io_contract.outputs)
+            if ep in ("focus_on", "complete", "submit"):
+                native_term_hits.append(f"{ev.event_id}:{ep}")
+    branch_hits = [
+        f"{b.condition}=>{b.true_event}|{b.false_event}"
+        for b in cond_branches
+        if any(eid in matched_event_ids for eid in b.branch_event_ids) or any(t in norm_token(f"{b.condition} {b.true_event} {b.false_event}") for t in pure_entity_tokens[:2])
+    ]
+
     return {
         "criterion": fc,
         "supported": supported,
@@ -469,6 +491,13 @@ def _verify_final_acceptance_criterion_support(
         "action_cues_matched": sorted(matched_action_labels),
         "entity_tokens_required": pure_entity_tokens,
         "entity_tokens_matched": sorted(matched_entity_tokens),
+        "evidence_dimensions": {
+            "necessary_operation": list(matched_event_ids),
+            "final_state": final_state_hits[:4],
+            "file_or_data_artifact": artifact_hits[:6],
+            "env_native_termination": native_term_hits,
+            "conditional_branch_outcome": branch_hits[:3],
+        },
         "missing_reason": missing_reason,
     }
 
@@ -527,8 +556,10 @@ def compile_and_verify_task_candidate(
     initial_obs: str = "",
     strict_env_affordance: bool = True,
     enforce_instruction_grounding: bool = True,
+    enable_granularity_gate: bool = False,
+    annotated_atomic_ops: Optional[Sequence[Dict[str, Any]]] = None,
 ) -> CompiledTaskStructure:
-    """将 9B 任务结构候选编译为完整 12 要素 `CompiledTaskStructure` 并执行 9 项确定性硬门禁（T1–T9）。"""
+    """将 9B 任务结构候选编译为完整 12 要素 `CompiledTaskStructure` 并执行确定性硬门禁（T1–T9，开启粒度门禁时为 T1–T10）。"""
     errors: List[ValidationCounterexample] = []
     warnings: List[str] = []
     gates: Dict[str, bool] = {
@@ -542,6 +573,8 @@ def compile_and_verify_task_candidate(
         "T8_security_and_clean_args": True,
         "T9_no_unverified_goal_substitution": True,
     }
+    if enable_granularity_gate:
+        gates["T10_event_granularity_verified"] = True
 
     # ---- Step 0 (R3): 先核验原始指令的环境可达性！绝不允许通过替换用户目标伪装 PLAN_VERIFIED ----
     env_status, instr_env_conflicts = (
@@ -1035,6 +1068,23 @@ def compile_and_verify_task_candidate(
                     )
             affordance_notes.append(f"checked_aw_official_apps:{len(OFFICIAL_APPWORLD_APPS)}")
 
+    # ---- Gate T10 (R2-2): 三类事件粒度验证与复合展开门禁 ----
+    granularity_dict: Dict[str, Any] = {}
+    if enable_granularity_gate and events and not instr_env_conflicts:
+        from v700_clean.core.event_granularity import verify_event_granularity
+
+        g_rep = verify_event_granularity(
+            instruction=instruction,
+            env_domain=env_domain,
+            events=events,
+            raw_events=raw_events if isinstance(raw_events, list) else None,
+            annotated_atomic_ops=annotated_atomic_ops,
+        )
+        granularity_dict = g_rep.to_dict()
+        if not g_rep.passed:
+            gates["T10_event_granularity_verified"] = False
+            errors.extend(g_rep.counterexamples)
+
     # 汇总三态（PLAN_VERIFIED / PLAN_UNVERIFIED / UNSUPPORTED_ENVIRONMENT）
     if instr_env_conflicts or env_status == EnvGroundingStatus.UNSUPPORTED_ENVIRONMENT:
         final_status = PlanStatus.UNSUPPORTED_ENVIRONMENT
@@ -1063,6 +1113,7 @@ def compile_and_verify_task_candidate(
         io_producer_map=producer_map,
         env_affordance_checks=affordance_notes,
         unsupported_env_conflicts=instr_env_conflicts,
+        granularity_audit=granularity_dict,
     )
     return CompiledTaskStructure(
         task_contract=contract,

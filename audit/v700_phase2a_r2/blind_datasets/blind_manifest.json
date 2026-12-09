@@ -1,0 +1,16 @@
+{
+  "frozen_at_utc": "2026-12-09T15:48:58.966653+00:00",
+  "protocol": "Built and SHA-256 locked BEFORE Phase 2A-R2 code/prompt finalization; evaluated strictly ONE-SHOT after code freeze with zero tuning on blind failures.",
+  "files": {
+    "blind_events_100.json": {
+      "count": 100,
+      "sha256": "fd49263114ffada3ec506b9aa2b145bb1ecc45a7c0189bb16ca61a7da8dcc911",
+      "overlap_with_prior_296_items": 0
+    },
+    "blind_tasks_20.json": {
+      "count": 20,
+      "sha256": "da79cf4f2b7bafc67527fe7fe4d23d7495c8598b850d315ff0e9cd4b246cfdf8",
+      "overlap_with_prior_296_items": 0
+    }
+  }
+}

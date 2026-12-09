@@ -1,0 +1,54 @@
+Freeze integrity VERIFIED: {"frozen_at_utc": "2026-12-09T16:01:42Z", "code_files_verified": 20, "datasets_verified": {"audit/v700_phase1f/datasets/phase1f_a_independent_200.json": {"sha256": "4eb79456283efa46a85efc82a9cbadadc5a1136e29b4c11b236210d4aa8a3099", "verified": true}, "audit/v700_phase1f/datasets/phase1f_c_complex_tasks_30.json": {"sha256": "509082b1d25d83d106f994f8e03ec2ffb622fe1a99020c7d97502d2e8005f8a9", "verified": true}, "audit/v700_phase2a_r2/blind_datasets/blind_events_100.json": {"sha256": "fd49263114ffada3ec506b9aa2b145bb1ecc45a7c0189bb16ca61a7da8dcc911", "verified": true}, "audit/v700_phase2a_r2/blind_datasets/blind_tasks_20.json": {"sha256": "da79cf4f2b7bafc67527fe7fe4d23d7495c8598b850d315ff0e9cd4b246cfdf8", "verified": true}}}
+
+[frozen_30_tasks] Running Task Ablation E1–E6 (n=30, unsupported_probes=['CT10', 'CT19', 'CT20']) ...
+  [frozen_30_tasks] Starting E4_two_stage_baseline (backprop=False, gran=False) ...
+  [frozen_30_tasks] Finished E4_two_stage_baseline in 286.7s
+  [frozen_30_tasks] Starting E5_two_stage_plus_io_backprop (backprop=True, gran=False) ...
+  [frozen_30_tasks] Finished E5_two_stage_plus_io_backprop in 304.2s
+  [frozen_30_tasks] Starting E6_two_stage_plus_backprop_plus_granularity (backprop=True, gran=True) ...
+  [frozen_30_tasks] Finished E6_two_stage_plus_backprop_plus_granularity in 369.5s
+  [frozen_30_tasks] SUMMARY (Grounded n=27):
+    E1: req_cov=9.09% crit_omit=90.84% depF1=0.0%
+    E2: req_cov=92.42% crit_omit=7.63% depF1=89.13%
+    E3: verified=20/27 req_cov=70.45% crit_omit=29.01%
+    E4: verified=23/27 req_cov=81.06% crit_omit=19.08% depF1=82.8% aop_cov=86.25%
+    E5: verified=22/27 req_cov=79.55% crit_omit=20.61% depF1=82.22% bp_edges=2 aop_cov=86.25%
+    E6: verified=17/27 req_cov=59.85% crit_omit=40.46% depF1=70.43% aop_cov=97.5% unexp=0 extra=0 unsup_subst=0
+
+[blind_20_tasks_oneshot] Running Task Ablation E1–E6 (n=20, unsupported_probes=['BT20']) ...
+  [blind_20_tasks_oneshot] Starting E4_two_stage_baseline (backprop=False, gran=False) ...
+  [blind_20_tasks_oneshot] Finished E4_two_stage_baseline in 316.7s
+  [blind_20_tasks_oneshot] Starting E5_two_stage_plus_io_backprop (backprop=True, gran=False) ...
+  [blind_20_tasks_oneshot] Finished E5_two_stage_plus_io_backprop in 269.7s
+  [blind_20_tasks_oneshot] Starting E6_two_stage_plus_backprop_plus_granularity (backprop=True, gran=True) ...
+  [blind_20_tasks_oneshot] Finished E6_two_stage_plus_backprop_plus_granularity in 309.3s
+  [blind_20_tasks_oneshot] SUMMARY (Grounded n=19):
+    E1: req_cov=15.84% crit_omit=84.16% depF1=0.0%
+    E2: req_cov=89.11% crit_omit=10.89% depF1=86.04%
+    E3: verified=12/19 req_cov=55.45% crit_omit=44.55%
+    E4: verified=16/19 req_cov=75.25% crit_omit=24.75% depF1=77.53% aop_cov=82.18%
+    E5: verified=16/19 req_cov=77.23% crit_omit=22.77% depF1=82.32% bp_edges=4 aop_cov=82.18%
+    E6: verified=11/19 req_cov=54.46% crit_omit=45.54% depF1=65.99% aop_cov=96.04% unexp=0 extra=0 unsup_subst=0
+
+[blind_100_events_oneshot] Running Event Benchmark (n=100) E1–E4 ...
+Traceback (most recent call last):
+  File "/media/jph/dddfd381-f301-4b03-8307-54916e94bc03/Applications/ResearchWorkbench/projects/skill-evolution/skill_evolution_review_repo/audit/v700_phase2a_r2/run_phase2a_r2_experiments.py", line 586, in <module>
+    main()
+  File "/media/jph/dddfd381-f301-4b03-8307-54916e94bc03/Applications/ResearchWorkbench/projects/skill-evolution/skill_evolution_review_repo/audit/v700_phase2a_r2/run_phase2a_r2_experiments.py", line 556, in main
+    res_b100 = run_event_benchmark(b100, "blind_100_events_oneshot", max_workers=6)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/media/jph/dddfd381-f301-4b03-8307-54916e94bc03/Applications/ResearchWorkbench/projects/skill-evolution/skill_evolution_review_repo/audit/v700_phase2a_r2/run_phase2a_r2_experiments.py", line 125, in run_event_benchmark
+    idx, out = fut.result()
+               ^^^^^^^^^^^^
+  File "/media/jph/dddfd381-f301-4b03-8307-54916e94bc03/anaconda3/envs/appworld/lib/python3.11/concurrent/futures/_base.py", line 449, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/media/jph/dddfd381-f301-4b03-8307-54916e94bc03/anaconda3/envs/appworld/lib/python3.11/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "/media/jph/dddfd381-f301-4b03-8307-54916e94bc03/anaconda3/envs/appworld/lib/python3.11/concurrent/futures/thread.py", line 58, in run
+    result = self.fn(*self.args, **self.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/media/jph/dddfd381-f301-4b03-8307-54916e94bc03/Applications/ResearchWorkbench/projects/skill-evolution/skill_evolution_review_repo/audit/v700_phase2a_r2/run_phase2a_r2_experiments.py", line 111, in _worker
+    out = compile_event_with_feedback(
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: compile_event_with_feedback() got an unexpected keyword argument 'max_revisions'

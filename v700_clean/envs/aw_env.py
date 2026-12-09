@@ -208,16 +208,32 @@ class AppWorldEnvAdapterV7(BaseEnvAdapter):
                 self._stopped = True
                 ev = self._world.evaluate(suppress_errors=True)
                 ev_d = ev.to_dict() if hasattr(ev, "to_dict") else {}
-                self._final_won = bool(getattr(ev, "success", False))
+                self._final_won = bool(getattr(ev, "success", ev_d.get("success", False)))
                 passes = len(ev_d.get("passes") or [])
-                fails = len(ev_d.get("fails") or [])
+                # Phase 2A-R2 修复：AppWorld TestTracker.to_dict() 的失败列表键名为 "failures"（旧版误写 "fails" 导致部分通过虚报 100.0！）
+                raw_failures = ev_d.get("failures") if "failures" in ev_d else (ev_d.get("fails") or [])
+                fails = len(raw_failures or [])
                 total = passes + fails
-                self._final_score = 100.0 if self._final_won else (round(passes / total * 100.0, 2) if total > 0 else 0.0)
+                if self._final_won:
+                    self._final_score = 100.0
+                elif total > 0:
+                    self._final_score = round(passes / total * 100.0, 2)
+                elif hasattr(ev, "pass_percentage") and ev.pass_percentage is not None:
+                    self._final_score = round(float(ev.pass_percentage), 2)
+                else:
+                    self._final_score = 0.0
+                self._last_eval_detail = {
+                    "pass_count": passes,
+                    "fail_count": fails,
+                    "total_count": total,
+                    "failure_previews": [str(f)[:200] for f in (raw_failures or [])[:5]],
+                }
             return out, {
                 "task_id": self.task_id,
                 "done": done,
                 "won": self._final_won,
                 "score": self._final_score,
+                "eval_detail": getattr(self, "_last_eval_detail", None),
             }
 
     def close(self) -> None:

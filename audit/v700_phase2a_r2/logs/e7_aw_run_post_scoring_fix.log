@@ -1,0 +1,18 @@
+================ [PHASE 2A-R2 E7 LIVE EXECUTION: 5 APPWORLD TASKS (max_steps=35)] ================
+
+[AW 1/5] appworld-302c169_3 | instr=I am going on a vacation. Move my go-to-sleep phone alarm to 20 minutes later and disable the rest....
+  => E4=PLAN_UNVERIFIED | E5=PLAN_UNVERIFIED | E6=PLAN_UNVERIFIED (aop=100.0% unexp=0 extra=0) | EXEC=BLOCKED_UNVERIFIED won=False score=0.0 steps=0/35 replans=0 fail_cat=2_necessary_event_omission (202.467s)
+
+[AW 2/5] appworld-60d0b5b_1 | instr=The last Venmo payment request I sent to Robert was an accident and they approved it. Send them the money back...
+  => E4=PLAN_VERIFIED | E5=PLAN_VERIFIED | E6=PLAN_VERIFIED (aop=100.0% unexp=0 extra=0) | EXEC=TASK_EXECUTION_FAILED won=False score=14.29 steps=26/35 replans=1 fail_cat=9_execution_strategy_failure (172.094s)
+
+[AW 3/5] appworld-07b42fd_1 | instr=Follow all the classical artists on Spotify that have at least 22 followers....
+  => E4=PLAN_VERIFIED | E5=PLAN_VERIFIED | E6=PLAN_VERIFIED (aop=100.0% unexp=0 extra=0) | EXEC=TASK_EXECUTION_FAILED won=False score=40.0 steps=5/35 replans=1 fail_cat=9_execution_strategy_failure (136.984s)
+
+[AW 4/5] appworld-6104387_2 | instr=Export a unique list of all the songs in my song and album library and all playlists in my Spotify account int...
+  => E4=PLAN_VERIFIED | E5=PLAN_VERIFIED | E6=PLAN_VERIFIED (aop=100.0% unexp=0 extra=0) | EXEC=TASK_EXECUTION_FAILED won=False score=0.0 steps=35/35 replans=2 fail_cat=9_execution_strategy_failure (554.061s)
+
+[AW 5/5] appworld-e3d6c94_3 | instr=Add all spotify-recommended R&B songs released in this year to a new "R&B Recommendation" playlist....
+  => E4=PLAN_VERIFIED | E5=PLAN_VERIFIED | E6=PLAN_VERIFIED (aop=100.0% unexp=0 extra=0) | EXEC=TASK_EXECUTION_FAILED won=False score=11.11 steps=35/35 replans=1 fail_cat=9_execution_strategy_failure (218.056s)
+
+Saved /media/jph/dddfd381-f301-4b03-8307-54916e94bc03/Applications/ResearchWorkbench/projects/skill-evolution/skill_evolution_review_repo/audit/v700_phase2a_r2/logs/live_aw_5_tasks_e7.json (secret_leaks=0, wall=1283.662s)

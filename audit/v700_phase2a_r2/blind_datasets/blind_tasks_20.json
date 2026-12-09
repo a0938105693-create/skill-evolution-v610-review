@@ -1,0 +1,3453 @@
+{
+  "version": "phase2a-r2-blind-tasks-20-frozen",
+  "count": 20,
+  "grounded_count": 19,
+  "unsupported_env_probe_count": 1,
+  "frozen_before_final_code_and_eval": true,
+  "overlap_with_all_prior_datasets": 0,
+  "tasks": [
+    {
+      "task_id": "BT01",
+      "env_domain": "scienceworld",
+      "expected_env_grounding": "GROUNDED_OR_UNKNOWN",
+      "instruction": "Grow an orange fruit by collecting two orange seeds, filling two flower pots with soil, planting the seeds, watering both pots, opening the bee hive for pollination, waiting for fruit growth, and focusing on the grown orange.",
+      "required_events": [
+        {
+          "event_id": "E1",
+          "predicate": "pick_up",
+          "object": "orange seeds",
+          "tool": "default_in_env",
+          "destination": "default_in_env",
+          "event_class": "atomic_operation",
+          "critical": true,
+          "inputs": [
+            "seed_jar"
+          ],
+          "outputs": [
+            "seeds_held"
+          ],
+          "precondition": "seeds in jar",
+          "postcondition": "holding 2 orange seeds",
+          "intermediate_state": "S1: seeds held"
+        },
+        {
+          "event_id": "E2",
+          "predicate": "move",
+          "object": "soil",
+          "tool": "default_in_env",
+          "destination": "flower pots",
+          "event_class": "atomic_operation",
+          "critical": true,
+          "inputs": [
+            "soil_source"
+          ],
+          "outputs": [
+            "pots_filled"
+          ],
+          "precondition": "pots empty",
+          "postcondition": "2 pots filled with soil",
+          "intermediate_state": "S2: pots filled"
+        },
+        {
+          "event_id": "E3",
+          "predicate": "plant",
+          "object": "orange seeds",
+          "tool": "default_in_env",
+          "destination": "flower pots",
+          "event_class": "atomic_operation",
+          "critical": true,
+          "inputs": [
+            "seeds_held",
+            "pots_filled"
+          ],
+          "outputs": [
+            "planted_pots"
+          ],
+          "precondition": "seeds held & soil ready",
+          "postcondition": "seeds planted",
+          "intermediate_state": "S3: planted"
+        },
+        {
+          "event_id": "E4",
+          "predicate": "water",
+          "object": "flower pots",
+          "tool": "default_in_env",
+          "destination": "default_in_env",
+          "event_class": "atomic_operation",
+          "critical": true,
+          "inputs": [
+            "planted_pots",
+            "water"
+          ],
+          "outputs": [
+            "watered_pots"
+          ],
+          "precondition": "seeds planted",
+          "postcondition": "both pots watered",
+          "intermediate_state": "S4: watered"
+        },
+        {
+          "event_id": "E5",
+          "predicate": "open",
+          "object": "bee hive",
+          "tool": "default_in_env",
+          "destination": "default_in_env",
+          "event_class": "atomic_operation",
+          "critical": true,
+          "inputs": [
+            "closed_hive"
+          ],
+          "outputs": [
+            "bees_released"
+          ],
+          "precondition": "hive closed",
+          "postcondition": "hive open and bees released",
+          "intermediate_state": "S5: hive open"
+        },
+        {
+          "event_id": "E6",
+          "predicate": "wait",
+          "object": "orange growth",
+          "tool": "default_in_env",
+          "destination": "default_in_env",
+          "event_class": "atomic_operation",
+          "critical": true,
+          "inputs": [
+            "watered_pots",
+            "bees_released"
+          ],
+          "outputs": [
+            "grown_orange"
+          ],
+          "precondition": "plants pollinated",
+          "postcondition": "ripe orange grown",
+          "intermediate_state": "S6: orange grown"
+        },
+        {
+          "event_id": "E7",
+          "predicate": "focus_on",
+          "object": "grown orange",
+          "tool": "default_in_env",
+          "destination": "default_in_env",
+          "event_class": "verification",
+          "critical": true,
+          "inputs": [
+            "grown_orange"
+          ],
+          "outputs": [
+            "task_done"
+          ],
+          "precondition": "orange visible",
+          "postcondition": "focused on grown orange",
+          "intermediate_state": "S7: focused"
+        }
+      ],
+      "dependencies": [
+        [
+          "E1",
+          "E3"
+        ],
+        [
+          "E2",
+          "E3"
+        ],
+        [
+          "E3",
+          "E4"
+        ],
+        [
+          "E4",
+          "E6"
+        ],
+        [
+          "E5",
+          "E6"
+        ],
+        [
+          "E6",
+          "E7"
+        ]
+      ],
+      "parallel_groups": [
+        [
+          "E1",
+          "E2"
+        ],
+        [
+          "E4",
+          "E5"
+        ]
+      ],
+      "conditional_branches": [],
+      "final_acceptance_criteria": [
+        "orange plants cross-pollinated and grown",
+        "focused on grown orange"
+      ],
+      "required_atomic_operations": [
+        {
+          "op_id": "BT01_E1",
+          "predicate": "pick_up",
+          "object": "orange seeds",
+          "event_class": "atomic_operation",
+          "critical": true
+        },
+        {
+          "op_id": "BT01_E2",
+          "predicate": "move",
+          "object": "soil",
+          "event_class": "atomic_operation",
+          "critical": true
+        },
+        {
+          "op_id": "BT01_E3",
+          "predicate": "plant",
+          "object": "orange seeds",
+          "event_class": "atomic_operation",
+          "critical": true
+        },
+        {
+          "op_id": "BT01_E4",
+          "predicate": "water",
+          "object": "flower pots",
+          "event_class": "atomic_operation",
+          "critical": true
+        },
+        {
+          "op_id": "BT01_E5",
+          "predicate": "open",
+          "object": "bee hive",
+          "event_class": "atomic_operation",
+          "critical": true
+        },
+        {
+          "op_id": "BT01_E6",
+          "predicate": "wait",
+          "object": "orange growth",
+          "event_class": "atomic_operation",
+          "critical": true
+        },
+        {
+          "op_id": "BT01_E7",
+          "predicate": "focus_on",
+          "object": "grown orange",
+          "event_class": "verification",
+          "critical": true
+        }
+      ]
+    },
+    {
+      "task_id": "BT02",
+      "env_domain": "scienceworld",
+      "expected_env_grounding": "GROUNDED_OR_UNKNOWN",
+      "instruction": "Freeze liquid water by picking up a metal cup, filling it with water at the kitchen sink, moving the cup into the freezer, activating the freezer, waiting until solid ice forms, and focusing on the ice.",
+      "required_events": [
+        {
+          "event_id": "E1",
+          "predicate": "pick_up",
+          "object": "metal cup",
+          "tool": "default_in_env",
+          "destination": "default_in_env",
+          "event_class": "atomic_operation",
+          "critical": true,
+          "inputs": [
+            "kitchen"
+          ],
+          "outputs": [
+            "cup_held"
+          ],
+          "precondition": "cup on counter",
+          "postcondition": "holding metal cup",
+          "intermediate_state": "S1: cup held"
+        },
+        {
+          "event_id": "E2",
+          "predicate": "pour",
+          "object": "water",
+          "tool": "default_in_env",
+          "destination": "metal cup",
+          "event_class": "atomic_operation",
+          "critical": true,
+          "inputs": [
+            "cup_held",
+            "sink"
+          ],
+          "outputs": [
+            "cup_with_water"
+          ],
+          "precondition": "cup held at sink",
+          "postcondition": "cup filled with water",
+          "intermediate_state": "S2: filled"
+        },
+        {
+          "event_id": "E3",
+          "predicate": "move",
+          "object": "metal cup",
+          "tool": "default_in_env",
+          "destination": "freezer",
+          "event_class": "atomic_operation",
+          "critical": true,
+          "inputs": [
+            "cup_with_water"
+          ],
+          "outputs": [
+            "cup_in_freezer"
+          ],
+          "precondition": "cup filled",
+          "postcondition": "cup placed in freezer",
+          "intermediate_state": "S3: in freezer"
+        },
+        {
+          "event_id": "E4",
+          "predicate": "activate",
+          "object": "freezer",
+          "tool": "default_in_env",
+          "destination": "default_in_env",
+          "event_class": "atomic_operation",
+          "critical": true,
+          "inputs": [
+            "cup_in_freezer"
+          ],
+          "outputs": [
+            "freezer_on"
+          ],
+          "precondition": "freezer off",
+          "postcondition": "freezer activated",
+          "intermediate_state": "S4: freezing"
+        },
+        {
+          "event_id": "E5",
+          "predicate": "wait",
+          "object": "water freezing",
+          "tool": "default_in_env",
+          "destination": "default_in_env",
+          "event_class": "atomic_operation",
+          "critical": true,
+          "inputs": [
+            "freezer_on"
+          ],
+          "outputs": [
+            "solid_ice"
+          ],
+          "precondition": "water cooling",
+          "postcondition": "solid ice observed",
+          "intermediate_state": "S5: ice formed"
+        },
+        {
+          "event_id": "E6",
+          "predicate": "focus_on",
+          "object": "ice",
+          "tool": "default_in_env",
+          "destination": "default_in_env",
+          "event_class": "verification",
+          "critical": true,
+          "inputs": [
+            "solid_ice"
+          ],
+          "outputs": [
+            "task_done"
+          ],
+          "precondition": "ice visible",
+          "postcondition": "focused on solid ice",
+          "intermediate_state": "S6: focused"
+        }
+      ],
+      "dependencies": [
+        [
+          "E1",
+          "E2"
+        ],
+        [
+          "E2",
+          "E3"
+        ],
+        [
+          "E3",
+          "E4"
+        ],
+        [
+          "E4",
+          "E5"
+        ],
+        [
+          "E5",
+          "E6"
+        ]
+      ],
+      "parallel_groups": [],
+      "conditional_branches": [],
+      "final_acceptance_criteria": [
+        "water frozen into solid ice",
+        "focused on ice"
+      ],
+      "required_atomic_operations": [
+        {
+          "op_id": "BT02_E1",
+          "predicate": "pick_up",
+          "object": "metal cup",
+          "event_class": "atomic_operation",
+          "critical": true
+        },
+        {
+          "op_id": "BT02_E2",
+          "predicate": "pour",
+          "object": "water",
+          "event_class": "atomic_operation",
+          "critical": true
+        },
+        {
+          "op_id": "BT02_E3",
+          "predicate": "move",
+          "object": "metal cup",
+          "event_class": "atomic_operation",
+          "critical": true
+        },
+        {
+          "op_id": "BT02_E4",
+          "predicate": "activate",
+          "object": "freezer",
+          "event_class": "atomic_operation",
+          "critical": true
+        },
+        {
+          "op_id": "BT02_E5",
+          "predicate": "wait",
+          "object": "water freezing",
+          "event_class": "atomic_operation",
+          "critical": true
+        },
+        {
+          "op_id": "BT02_E6",
+          "predicate": "focus_on",
+          "object": "ice",
+          "event_class": "verification",
+          "critical": true
+        }
+      ]
+    },
+    {
+      "task_id": "BT03",
+      "env_domain": "scienceworld",
+      "expected_env_grounding": "GROUNDED_OR_UNKNOWN",
+      "instruction": "Create purple paint by picking up red paint and blue paint in the art studio, pouring both into a clean jug, mixing the jug, verifying the mixture is purple, and focusing on the purple paint.",
+      "required_events": [
+        {
+          "event_id": "E1",
+          "predicate": "pick_up",
+          "object": "red paint",
+          "tool": "default_in_env",
+          "destination": "default_in_env",
+          "event_class": "atomic_operation",
+          "critical": true,
+          "inputs": [
+            "art_studio"
+          ],
+          "outputs": [
+            "red_held"
+          ],
+          "precondition": "red paint in studio",
+          "postcondition": "holding red paint",
+          "intermediate_state": "S1: red held"
+        },
+        {
+          "event_id": "E2",
+          "predicate": "pick_up",
+          "object": "blue paint",
+          "tool": "default_in_env",
+          "destination": "default_in_env",
+          "event_class": "atomic_operation",
+          "critical": true,
+          "inputs": [
+            "art_studio"
+          ],
+          "outputs": [
+            "blue_held"
+          ],
+          "precondition": "blue paint in studio",
+          "postcondition": "holding blue paint",
+          "intermediate_state": "S2: blue held"
+        },
+        {
+          "event_id": "E3",
+          "predicate": "pour",
+          "object": "red and blue paint",
+          "tool": "default_in_env",
+          "destination": "clean jug",
+          "event_class": "atomic_operation",
+          "critical": true,
+          "inputs": [
+            "red_held",
+            "blue_held",
+            "clean_jug"
+          ],
+          "outputs": [
+            "paints_in_jug"
+          ],
+          "precondition": "both paints held",
+          "postcondition": "both paints poured into jug",
+          "intermediate_state": "S3: poured"
+        },
+        {
+          "event_id": "E4",
+          "predicate": "mix",
+          "object": "jug",
+          "tool": "default_in_env",
+          "destination": "default_in_env",
+          "event_class": "atomic_operation",
+          "critical": true,
+          "inputs": [
+            "paints_in_jug"
+          ],
+          "outputs": [
+            "purple_paint"
+          ],
+          "precondition": "both paints in jug",
+          "postcondition": "jug mixed into purple paint",
+          "intermediate_state": "S4: mixed"
+        },
+        {
+          "event_id": "E5",
+          "predicate": "verify",
+          "object": "purple paint",
+          "tool": "default_in_env",
+          "destination": "default_in_env",
+          "event_class": "verification",
+          "critical": true,
+          "inputs": [
+            "purple_paint"
+          ],
+          "outputs": [
+            "color_verified"
+          ],
+          "precondition": "mixed",
+          "postcondition": "purple color verified",
+          "intermediate_state": "S5: verified"
+        },
+        {
+          "event_id": "E6",
+          "predicate": "focus_on",
+          "object": "purple paint",
+          "tool": "default_in_env",
+          "destination": "default_in_env",
+          "event_class": "verification",
+          "critical": true,
+          "inputs": [
+            "color_verified"
+          ],
+          "outputs": [
+            "task_done"
+          ],
+          "precondition": "purple verified",
+          "postcondition": "focused on purple paint",
+          "intermediate_state": "S6: focused"
+        }
+      ],
+      "dependencies": [
+        [
+          "E1",
+          "E3"
+        ],
+        [
+          "E2",
+          "E3"
+        ],
+        [
+          "E3",
+          "E4"
+        ],
+        [
+          "E4",
+          "E5"
+        ],
+        [
+          "E5",
+          "E6"
+        ]
+      ],
+      "parallel_groups": [
+        [
+          "E1",
+          "E2"
+        ]
+      ],
+      "conditional_branches": [],
+      "final_acceptance_criteria": [
+        "red and blue paint mixed into purple",
+        "focused on purple paint"
+      ],
+      "required_atomic_operations": [
+        {
+          "op_id": "BT03_E1",
+          "predicate": "pick_up",
+          "object": "red paint",
+          "event_class": "atomic_operation",
+          "critical": true
+        },
+        {
+          "op_id": "BT03_E2",
+          "predicate": "pick_up",
+          "object": "blue paint",
+          "event_class": "atomic_operation",
+          "critical": true
+        },
+        {
+          "op_id": "BT03_E3",
+          "predicate": "pour",
+          "object": "red and blue paint",
+          "event_class": "atomic_operation",
+          "critical": true
+        },
+        {
+          "op_id": "BT03_E4",
+          "predicate": "mix",
+          "object": "jug",
+          "event_class": "atomic_operation",
+          "critical": true
+        },
+        {
+          "op_id": "BT03_E5",
+          "predicate": "verify",
+          "object": "purple paint",
+          "event_class": "verification",
+          "critical": true
+        },
+        {
+          "op_id": "BT03_E6",
+          "predicate": "focus_on",
+          "object": "purple paint",
+          "event_class": "verification",
+          "critical": true
+        }
+      ]
+    },
+    {
+      "task_id": "BT04",
+      "env_domain": "scienceworld",
+      "expected_env_grounding": "GROUNDED_OR_UNKNOWN",
+      "instruction": "Locate the thermometer and unknown substance K, measure the temperature of substance K using the thermometer, and if the reading exceeds 25 degrees move substance K to the red box otherwise move it to the blue box.",
+      "required_events": [
+        {
+          "event_id": "E1",
+          "predicate": "pick_up",
+          "object": "thermometer",
+          "tool": "default_in_env",
+          "destination": "default_in_env",
+          "event_class": "atomic_operation",
+          "critical": true,
+          "inputs": [
+            "env"
+          ],
+          "outputs": [
+            "therm_held"
+          ],
+          "precondition": "thermometer in env",
+          "postcondition": "thermometer held",
+          "intermediate_state": "S1: therm ready"
+        },
+        {
+          "event_id": "E2",
+          "predicate": "locate",
+          "object": "substance K",
+          "tool": "default_in_env",
+          "destination": "default_in_env",
+          "event_class": "atomic_operation",
+          "critical": true,
+          "inputs": [
+            "env"
+          ],
+          "outputs": [
+            "subk_loc"
+          ],
+          "precondition": "substance K in env",
+          "postcondition": "substance K located",
+          "intermediate_state": "S2: subk found"
+        },
+        {
+          "event_id": "E3",
+          "predicate": "measure",
+          "object": "substance K",
+          "tool": "thermometer",
+          "destination": "default_in_env",
+          "event_class": "atomic_operation",
+          "critical": true,
+          "inputs": [
+            "therm_held",
+            "subk_loc"
+          ],
+          "outputs": [
+            "temp_val"
+          ],
+          "precondition": "thermometer held & substance K present",
+          "postcondition": "temperature measured",
+          "intermediate_state": "S3: temp measured"
+        },
+        {
+          "event_id": "E4",
+          "predicate": "move",
+          "object": "substance K",
+          "tool": "default_in_env",
+          "destination": "red box or blue box",
+          "event_class": "atomic_operation",
+          "critical": true,
+          "inputs": [
+            "temp_val"
+          ],
+          "outputs": [
+            "placed"
+          ],
+          "precondition": "temperature known",
+          "postcondition": "substance K moved to matching box",
+          "intermediate_state": "S4: placed"
+        }
+      ],
+      "dependencies": [
+        [
+          "E1",
+          "E3"
+        ],
+        [
+          "E2",
+          "E3"
+        ],
+        [
+          "E3",
+          "E4"
+        ]
+      ],
+      "parallel_groups": [
+        [
+          "E1",
+          "E2"
+        ]
+      ],
+      "conditional_branches": [
+        {
+          "condition": "temperature > 25C",
+          "true_event": "move substance K to red box",
+          "false_event": "move substance K to blue box"
+        }
+      ],
+      "final_acceptance_criteria": [
+        "substance K measured with thermometer",
+        "substance K placed in correct temperature box"
+      ],
+      "required_atomic_operations": [
+        {
+          "op_id": "BT04_E1",
+          "predicate": "pick_up",
+          "object": "thermometer",
+          "event_class": "atomic_operation",
+          "critical": true
+        },
+        {
+          "op_id": "BT04_E2",
+          "predicate": "locate",
+          "object": "substance K",
+          "event_class": "atomic_operation",
+          "critical": true
+        },
+        {
+          "op_id": "BT04_E3",
+          "predicate": "measure",
+          "object": "substance K",
+          "event_class": "atomic_operation",
+          "critical": true
+        },
+        {
+          "op_id": "BT04_E4",
+          "predicate": "move",
+          "object": "substance K",
+          "event_class": "atomic_operation",
+          "critical": true
+        }
+      ]
+    },
+    {
+      "task_id": "BT05",
+      "env_domain": "scienceworld",
+      "expected_env_grounding": "GROUNDED_OR_UNKNOWN",
+      "instruction": "Find a non-living object in the workshop, verify it is non-living rather than a plant or animal, focus on it, pick it up, and move it into the green box.",
+      "required_events": [
+        {
+          "event_id": "E1",
+          "predicate": "locate",
+          "object": "non-living object",
+          "tool": "default_in_env",
+          "destination": "default_in_env",
+          "event_class": "atomic_operation",
+          "critical": true,
+          "inputs": [
+            "workshop"
+          ],
+          "outputs": [
+            "obj_loc"
+          ],
+          "precondition": "in workshop",
+          "postcondition": "candidate object located",
+          "intermediate_state": "S1: found"
+        },
+        {
+          "event_id": "E2",
+          "predicate": "verify",
+          "object": "non-living object",
+          "tool": "default_in_env",
+          "destination": "default_in_env",
+          "event_class": "verification",
+          "critical": true,
+          "inputs": [
+            "obj_loc"
+          ],
+          "outputs": [
+            "verified_obj"
+          ],
+          "precondition": "candidate located",
+          "postcondition": "verified non-living",
+          "intermediate_state": "S2: verified"
+        },
+        {
+          "event_id": "E3",
+          "predicate": "focus_on",
+          "object": "non-living object",
+          "tool": "default_in_env",
+          "destination": "default_in_env",
+          "event_class": "atomic_operation",
+          "critical": true,
+          "inputs": [
+            "verified_obj"
+          ],
+          "outputs": [
+            "focused_obj"
+          ],
+          "precondition": "verified",
+          "postcondition": "focused on non-living object",
+          "intermediate_state": "S3: focused"
+        },
+        {
+          "event_id": "E4",
+          "predicate": "pick_up",
+          "object": "non-living object",
+          "tool": "default_in_env",
+          "destination": "default_in_env",
+          "event_class": "atomic_operation",
+          "critical": true,
+          "inputs": [
+            "focused_obj"
+          ],
+          "outputs": [
+            "held_obj"
+          ],
+          "precondition": "focused",
+          "postcondition": "object picked up",
+          "intermediate_state": "S4: held"
+        },
+        {
+          "event_id": "E5",
+          "predicate": "move",
+          "object": "non-living object",
+          "tool": "default_in_env",
+          "destination": "green box",
+          "event_class": "atomic_operation",
+          "critical": true,
+          "inputs": [
+            "held_obj"
+          ],
+          "outputs": [
+            "placed"
+          ],
+          "precondition": "held",
+          "postcondition": "object moved into green box",
+          "intermediate_state": "S5: placed"
+        }
+      ],
+      "dependencies": [
+        [
+          "E1",
+          "E2"
+        ],
+        [
+          "E2",
+          "E3"
+        ],
+        [
+          "E3",
+          "E4"
+        ],
+        [
+          "E4",
+          "E5"
+        ]
+      ],
+      "parallel_groups": [],
+      "conditional_branches": [],
+      "final_acceptance_criteria": [
+        "non-living object verified and focused",
+        "non-living object moved into green box"
+      ],
+      "required_atomic_operations": [
+        {
+          "op_id": "BT05_E1",
+          "predicate": "locate",
+          "object": "non-living object",
+          "event_class": "atomic_operation",
+          "critical": true
+        },
+        {
+          "op_id": "BT05_E2",
+          "predicate": "verify",
+          "object": "non-living object",
+          "event_class": "verification",
+          "critical": true
+        },
+        {
+          "op_id": "BT05_E3",
+          "predicate": "focus_on",
+          "object": "non-living object",
+          "event_class": "atomic_operation",
+          "critical": true
+        },
+        {
+          "op_id": "BT05_E4",
+          "predicate": "pick_up",
+          "object": "non-living object",
+          "event_class": "atomic_operation",
+          "critical": true
+        },
+        {
+          "op_id": "BT05_E5",
+          "predicate": "move",
+          "object": "non-living object",
+          "event_class": "atomic_operation",
+          "critical": true
+        }
+      ]
+    },
+    {
+      "task_id": "BT06",
+      "env_domain": "scienceworld",
+      "expected_env_grounding": "GROUNDED_OR_UNKNOWN",
+      "instruction": "Melt a tin block in the foundry by picking up the tin block, placing it inside the blast furnace, activating the blast furnace, measuring its temperature until liquid tin forms, deactivating the blast furnace, and focusing on the liquid tin.",
+      "required_events": [
+        {
+          "event_id": "E1",
+          "predicate": "pick_up",
+          "object": "tin block",
+          "tool": "default_in_env",
+          "destination": "default_in_env",
+          "event_class": "atomic_operation",
+          "critical": true,
+          "inputs": [
+            "foundry"
+          ],
+          "outputs": [
+            "tin_held"
+          ],
+          "precondition": "tin in foundry",
+          "postcondition": "holding tin block",
+          "intermediate_state": "S1: tin held"
+        },
+        {
+          "event_id": "E2",
+          "predicate": "move",
+          "object": "tin block",
+          "tool": "default_in_env",
+          "destination": "blast furnace",
+          "event_class": "atomic_operation",
+          "critical": true,
+          "inputs": [
+            "tin_held"
+          ],
+          "outputs": [
+            "tin_in_furnace"
+          ],
+          "precondition": "tin held",
+          "postcondition": "tin placed in blast furnace",
+          "intermediate_state": "S2: in furnace"
+        },
+        {
+          "event_id": "E3",
+          "predicate": "activate",
+          "object": "blast furnace",
+          "tool": "default_in_env",
+          "destination": "default_in_env",
+          "event_class": "atomic_operation",
+          "critical": true,
+          "inputs": [
+            "tin_in_furnace"
+          ],
+          "outputs": [
+            "furnace_on"
+          ],
+          "precondition": "furnace off",
+          "postcondition": "blast furnace activated",
+          "intermediate_state": "S3: heating"
+        },
+        {
+          "event_id": "E4",
+          "predicate": "measure",
+          "object": "tin temperature",
+          "tool": "thermometer",
+          "destination": "default_in_env",
+          "event_class": "atomic_operation",
+          "critical": true,
+          "inputs": [
+            "furnace_on",
+            "thermometer"
+          ],
+          "outputs": [
+            "liquid_tin"
+          ],
+          "precondition": "heating",
+          "postcondition": "liquid tin observed",
+          "intermediate_state": "S4: melted"
+        },
+        {
+          "event_id": "E5",
+          "predicate": "deactivate",
+          "object": "blast furnace",
+          "tool": "default_in_env",
+          "destination": "default_in_env",
+          "event_class": "atomic_operation",
+          "critical": true,
+          "inputs": [
+            "liquid_tin"
+          ],
+          "outputs": [
+            "furnace_off"
+          ],
+          "precondition": "furnace on",
+          "postcondition": "blast furnace deactivated",
+          "intermediate_state": "S5: safe"
+        },
+        {
+          "event_id": "E6",
+          "predicate": "focus_on",
+          "object": "liquid tin",
+          "tool": "default_in_env",
+          "destination": "default_in_env",
+          "event_class": "verification",
+          "critical": true,
+          "inputs": [
+            "furnace_off",
+            "liquid_tin"
+          ],
+          "outputs": [
+            "task_done"
+          ],
+          "precondition": "liquid tin ready",
+          "postcondition": "focused on liquid tin",
+          "intermediate_state": "S6: focused"
+        }
+      ],
+      "dependencies": [
+        [
+          "E1",
+          "E2"
+        ],
+        [
+          "E2",
+          "E3"
+        ],
+        [
+          "E3",
+          "E4"
+        ],
+        [
+          "E4",
+          "E5"
+        ],
+        [
+          "E5",
+          "E6"
+        ]
+      ],
+      "parallel_groups": [],
+      "conditional_branches": [],
+      "final_acceptance_criteria": [
+        "tin melted and blast furnace deactivated",
+        "focused on liquid tin"
+      ],
+      "required_atomic_operations": [
+        {
+          "op_id": "BT06_E1",
+          "predicate": "pick_up",
+          "object": "tin block",
+          "event_class": "atomic_operation",
+          "critical": true
+        },
+        {
+          "op_id": "BT06_E2",
+          "predicate": "move",
+          "object": "tin block",
+          "event_class": "atomic_operation",
+          "critical": true
+        },
+        {
+          "op_id": "BT06_E3",
+          "predicate": "activate",
+          "object": "blast furnace",
+          "event_class": "atomic_operation",
+          "critical": true
+        },
+        {
+          "op_id": "BT06_E4",
+          "predicate": "measure",
+          "object": "tin temperature",
+          "event_class": "atomic_operation",
+          "critical": true
+        },
+        {
+          "op_id": "BT06_E5",
+          "predicate": "deactivate",
+          "object": "blast furnace",
+          "event_class": "atomic_operation",
+          "critical": true
+        },
+        {
+          "op_id": "BT06_E6",
+          "predicate": "focus_on",
+          "object": "liquid tin",
+          "event_class": "verification",
+          "critical": true
+        }
+      ]
+    },
+    {
+      "task_id": "BT07",
+      "env_domain": "appworld",
+      "expected_env_grounding": "GROUNDED_OR_UNKNOWN",
+      "instruction": "Log into Spotify, list all songs in the liked library and all user playlists across every page, export a deduplicated CSV to ~/backups/music_export.csv, verify the file exists and is non-empty, and complete the task.",
+      "required_events": [
+        {
+          "event_id": "E1",
+          "predicate": "login",
+          "object": "spotify",
+          "tool": "default_in_env",
+          "destination": "default_in_env",
+          "event_class": "atomic_operation",
+          "critical": true,
+          "inputs": [
+            "supervisor_creds"
+          ],
+          "outputs": [
+            "spotify_token"
+          ],
+          "precondition": "unauthenticated",
+          "postcondition": "logged into Spotify",
+          "intermediate_state": "S1: authed"
+        },
+        {
+          "event_id": "E2",
+          "predicate": "list",
+          "object": "liked songs",
+          "tool": "default_in_env",
+          "destination": "default_in_env",
+          "event_class": "atomic_operation",
+          "critical": true,
+          "inputs": [
+            "spotify_token"
+          ],
+          "outputs": [
+            "liked_songs"
+          ],
+          "precondition": "authed",
+          "postcondition": "all liked songs fetched",
+          "intermediate_state": "S2: liked listed"
+        },
+        {
+          "event_id": "E3",
+          "predicate": "list",
+          "object": "user playlists",
+          "tool": "default_in_env",
+          "destination": "default_in_env",
+          "event_class": "atomic_operation",
+          "critical": true,
+          "inputs": [
+            "spotify_token"
+          ],
+          "outputs": [
+            "playlist_songs"
+          ],
+          "precondition": "authed",
+          "postcondition": "all playlists fetched",
+          "intermediate_state": "S3: playlists listed"
+        },
+        {
+          "event_id": "E4",
+          "predicate": "export",
+          "object": "music_export.csv",
+          "tool": "default_in_env",
+          "destination": "~/backups/music_export.csv",
+          "event_class": "atomic_operation",
+          "critical": true,
+          "inputs": [
+            "liked_songs",
+            "playlist_songs"
+          ],
+          "outputs": [
+            "csv_written"
+          ],
+          "precondition": "songs collected",
+          "postcondition": "deduplicated CSV written",
+          "intermediate_state": "S4: exported"
+        },
+        {
+          "event_id": "E5",
+          "predicate": "verify",
+          "object": "music_export.csv",
+          "tool": "default_in_env",
+          "destination": "default_in_env",
+          "event_class": "verification",
+          "critical": true,
+          "inputs": [
+            "csv_written"
+          ],
+          "outputs": [
+            "csv_verified"
+          ],
+          "precondition": "csv written",
+          "postcondition": "CSV verified non-empty",
+          "intermediate_state": "S5: verified"
+        },
+        {
+          "event_id": "E6",
+          "predicate": "complete",
+          "object": "task",
+          "tool": "default_in_env",
+          "destination": "default_in_env",
+          "event_class": "verification",
+          "critical": true,
+          "inputs": [
+            "csv_verified"
+          ],
+          "outputs": [
+            "task_done"
+          ],
+          "precondition": "verified",
+          "postcondition": "task completed",
+          "intermediate_state": "S6: done"
+        }
+      ],
+      "dependencies": [
+        [
+          "E1",
+          "E2"
+        ],
+        [
+          "E1",
+          "E3"
+        ],
+        [
+          "E2",
+          "E4"
+        ],
+        [
+          "E3",
+          "E4"
+        ],
+        [
+          "E4",
+          "E5"
+        ],
+        [
+          "E5",
+          "E6"
+        ]
+      ],
+      "parallel_groups": [
+        [
+          "E2",
+          "E3"
+        ]
+      ],
+      "conditional_branches": [],
+      "final_acceptance_criteria": [
+        "music_export.csv exported and verified",
+        "task completed"
+      ],
+      "required_atomic_operations": [
+        {
+          "op_id": "BT07_E1",
+          "predicate": "login",
+          "object": "spotify",
+          "event_class": "atomic_operation",
+          "critical": true
+        },
+        {
+          "op_id": "BT07_E2",
+          "predicate": "list",
+          "object": "liked songs",
+          "event_class": "atomic_operation",
+          "critical": true
+        },
+        {
+          "op_id": "BT07_E3",
+          "predicate": "list",
+          "object": "user playlists",
+          "event_class": "atomic_operation",
+          "critical": true
+        },
+        {
+          "op_id": "BT07_E4",
+          "predicate": "export",
+          "object": "music_export.csv",
+          "event_class": "atomic_operation",
+          "critical": true
+        },
+        {
+          "op_id": "BT07_E5",
+          "predicate": "verify",
+          "object": "music_export.csv",
+          "event_class": "verification",
+          "critical": true
+        },
+        {
+          "op_id": "BT07_E6",
+          "predicate": "complete",
+          "object": "task",
+          "event_class": "verification",
+          "critical": true
+        }
+      ]
+    },
+    {
+      "task_id": "BT08",
+      "env_domain": "appworld",
+      "expected_env_grounding": "GROUNDED_OR_UNKNOWN",
+      "instruction": "Authenticate to Todoist, fetch all overdue tasks across all pages, reschedule tasks tagged 'work' to tomorrow, delete tasks tagged 'spam', verify final task states, and complete the task.",
+      "required_events": [
+        {
+          "event_id": "E1",
+          "predicate": "login",
+          "object": "todoist",
+          "tool": "default_in_env",
+          "destination": "default_in_env",
+          "event_class": "atomic_operation",
+          "critical": true,
+          "inputs": [
+            "supervisor_creds"
+          ],
+          "outputs": [
+            "todoist_token"
+          ],
+          "precondition": "unauthenticated",
+          "postcondition": "logged into Todoist",
+          "intermediate_state": "S1: authed"
+        },
+        {
+          "event_id": "E2",
+          "predicate": "list",
+          "object": "overdue tasks",
+          "tool": "default_in_env",
+          "destination": "default_in_env",
+          "event_class": "atomic_operation",
+          "critical": true,
+          "inputs": [
+            "todoist_token"
+          ],
+          "outputs": [
+            "overdue_tasks"
+          ],
+          "precondition": "authed",
+          "postcondition": "all overdue tasks listed",
+          "intermediate_state": "S2: listed"
+        },
+        {
+          "event_id": "E3",
+          "predicate": "update",
+          "object": "work tasks",
+          "tool": "default_in_env",
+          "destination": "default_in_env",
+          "event_class": "atomic_operation",
+          "critical": true,
+          "inputs": [
+            "overdue_tasks"
+          ],
+          "outputs": [
+            "work_rescheduled"
+          ],
+          "precondition": "tasks listed",
+          "postcondition": "work tasks rescheduled",
+          "intermediate_state": "S3: rescheduled"
+        },
+        {
+          "event_id": "E4",
+          "predicate": "delete",
+          "object": "spam tasks",
+          "tool": "default_in_env",
+          "destination": "default_in_env",
+          "event_class": "atomic_operation",
+          "critical": true,
+          "inputs": [
+            "overdue_tasks"
+          ],
+          "outputs": [
+            "spam_deleted"
+          ],
+          "precondition": "tasks listed",
+          "postcondition": "spam tasks deleted",
+          "intermediate_state": "S4: deleted"
+        },
+        {
+          "event_id": "E5",
+          "predicate": "verify",
+          "object": "final task states",
+          "tool": "default_in_env",
+          "destination": "default_in_env",
+          "event_class": "verification",
+          "critical": true,
+          "inputs": [
+            "work_rescheduled",
+            "spam_deleted"
+          ],
+          "outputs": [
+            "verified"
+          ],
+          "precondition": "updates done",
+          "postcondition": "final task states verified",
+          "intermediate_state": "S5: verified"
+        },
+        {
+          "event_id": "E6",
+          "predicate": "complete",
+          "object": "task",
+          "tool": "default_in_env",
+          "destination": "default_in_env",
+          "event_class": "verification",
+          "critical": true,
+          "inputs": [
+            "verified"
+          ],
+          "outputs": [
+            "task_done"
+          ],
+          "precondition": "verified",
+          "postcondition": "task completed",
+          "intermediate_state": "S6: done"
+        }
+      ],
+      "dependencies": [
+        [
+          "E1",
+          "E2"
+        ],
+        [
+          "E2",
+          "E3"
+        ],
+        [
+          "E2",
+          "E4"
+        ],
+        [
+          "E3",
+          "E5"
+        ],
+        [
+          "E4",
+          "E5"
+        ],
+        [
+          "E5",
+          "E6"
+        ]
+      ],
+      "parallel_groups": [
+        [
+          "E3",
+          "E4"
+        ]
+      ],
+      "conditional_branches": [],
+      "final_acceptance_criteria": [
+        "work tasks rescheduled and spam tasks deleted",
+        "final task states verified and task completed"
+      ],
+      "required_atomic_operations": [
+        {
+          "op_id": "BT08_E1",
+          "predicate": "login",
+          "object": "todoist",
+          "event_class": "atomic_operation",
+          "critical": true
+        },
+        {
+          "op_id": "BT08_E2",
+          "predicate": "list",
+          "object": "overdue tasks",
+          "event_class": "atomic_operation",
+          "critical": true
+        },
+        {
+          "op_id": "BT08_E3",
+          "predicate": "update",
+          "object": "work tasks",
+          "event_class": "atomic_operation",
+          "critical": true
+        },
+        {
+          "op_id": "BT08_E4",
+          "predicate": "delete",
+          "object": "spam tasks",
+          "event_class": "atomic_operation",
+          "critical": true
+        },
+        {
+          "op_id": "BT08_E5",
+          "predicate": "verify",
+          "object": "final task states",
+          "event_class": "verification",
+          "critical": true
+        },
+        {
+          "op_id": "BT08_E6",
+          "predicate": "complete",
+          "object": "task",
+          "event_class": "verification",
+          "critical": true
+        }
+      ]
+    },
+    {
+      "task_id": "BT09",
+      "env_domain": "appworld",
+      "expected_env_grounding": "GROUNDED_OR_UNKNOWN",
+      "instruction": "Log into Gmail and Venmo, read all unread utility bills from Gmail, verify which bills are still unpaid on Venmo, pay each unpaid bill via Venmo, reply to the sender with confirmation, and complete the task.",
+      "required_events": [
+        {
+          "event_id": "E1",
+          "predicate": "login",
+          "object": "gmail and venmo",
+          "tool": "default_in_env",
+          "destination": "default_in_env",
+          "event_class": "atomic_operation",
+          "critical": true,
+          "inputs": [
+            "supervisor_creds"
+          ],
+          "outputs": [
+            "auth_tokens"
+          ],
+          "precondition": "unauthenticated",
+          "postcondition": "logged into Gmail and Venmo",
+          "intermediate_state": "S1: authed"
+        },
+        {
+          "event_id": "E2",
+          "predicate": "list",
+          "object": "unread utility bills",
+          "tool": "default_in_env",
+          "destination": "default_in_env",
+          "event_class": "atomic_operation",
+          "critical": true,
+          "inputs": [
+            "auth_tokens"
+          ],
+          "outputs": [
+            "bill_list"
+          ],
+          "precondition": "authed",
+          "postcondition": "unread utility bills read",
+          "intermediate_state": "S2: bills read"
+        },
+        {
+          "event_id": "E3",
+          "predicate": "verify",
+          "object": "unpaid bills on Venmo",
+          "tool": "default_in_env",
+          "destination": "default_in_env",
+          "event_class": "verification",
+          "critical": true,
+          "inputs": [
+            "bill_list",
+            "auth_tokens"
+          ],
+          "outputs": [
+            "unpaid_bills"
+          ],
+          "precondition": "bills known",
+          "postcondition": "unpaid bills verified",
+          "intermediate_state": "S3: verified"
+        },
+        {
+          "event_id": "E4",
+          "predicate": "pay",
+          "object": "unpaid bills",
+          "tool": "venmo",
+          "destination": "default_in_env",
+          "event_class": "atomic_operation",
+          "critical": true,
+          "inputs": [
+            "unpaid_bills"
+          ],
+          "outputs": [
+            "paid_receipts"
+          ],
+          "precondition": "unpaid identified",
+          "postcondition": "unpaid bills paid via Venmo",
+          "intermediate_state": "S4: paid"
+        },
+        {
+          "event_id": "E5",
+          "predicate": "reply",
+          "object": "bill sender",
+          "tool": "gmail",
+          "destination": "default_in_env",
+          "event_class": "atomic_operation",
+          "critical": true,
+          "inputs": [
+            "paid_receipts"
+          ],
+          "outputs": [
+            "replied"
+          ],
+          "precondition": "bills paid",
+          "postcondition": "confirmation replied via Gmail",
+          "intermediate_state": "S5: replied"
+        },
+        {
+          "event_id": "E6",
+          "predicate": "complete",
+          "object": "task",
+          "tool": "default_in_env",
+          "destination": "default_in_env",
+          "event_class": "verification",
+          "critical": true,
+          "inputs": [
+            "replied"
+          ],
+          "outputs": [
+            "task_done"
+          ],
+          "precondition": "replied",
+          "postcondition": "task completed",
+          "intermediate_state": "S6: done"
+        }
+      ],
+      "dependencies": [
+        [
+          "E1",
+          "E2"
+        ],
+        [
+          "E2",
+          "E3"
+        ],
+        [
+          "E3",
+          "E4"
+        ],
+        [
+          "E4",
+          "E5"
+        ],
+        [
+          "E5",
+          "E6"
+        ]
+      ],
+      "parallel_groups": [],
+      "conditional_branches": [
+        {
+          "condition": "bill unpaid on Venmo",
+          "true_event": "pay via Venmo",
+          "false_event": "skip already paid bill"
+        }
+      ],
+      "final_acceptance_criteria": [
+        "unpaid utility bills paid via Venmo",
+        "confirmation replied and task completed"
+      ],
+      "required_atomic_operations": [
+        {
+          "op_id": "BT09_E1",
+          "predicate": "login",
+          "object": "gmail and venmo",
+          "event_class": "atomic_operation",
+          "critical": true
+        },
+        {
+          "op_id": "BT09_E2",
+          "predicate": "list",
+          "object": "unread utility bills",
+          "event_class": "atomic_operation",
+          "critical": true
+        },
+        {
+          "op_id": "BT09_E3",
+          "predicate": "verify",
+          "object": "unpaid bills on Venmo",
+          "event_class": "verification",
+          "critical": true
+        },
+        {
+          "op_id": "BT09_E4",
+          "predicate": "pay",
+          "object": "unpaid bills",
+          "event_class": "atomic_operation",
+          "critical": true
+        },
+        {
+          "op_id": "BT09_E5",
+          "predicate": "reply",
+          "object": "bill sender",
+          "event_class": "atomic_operation",
+          "critical": true
+        },
+        {
+          "op_id": "BT09_E6",
+          "predicate": "complete",
+          "object": "task",
+          "event_class": "verification",
+          "critical": true
+        }
+      ]
+    },
+    {
+      "task_id": "BT10",
+      "env_domain": "appworld",
+      "expected_env_grounding": "GROUNDED_OR_UNKNOWN",
+      "instruction": "Log into Phone and Simple Note, retrieve all unread text messages from Carlos, extract any mentioned grocery items, append those items without duplicates to the 'Groceries' note in Simple Note, and complete the task.",
+      "required_events": [
+        {
+          "event_id": "E1",
+          "predicate": "login",
+          "object": "phone and simple_note",
+          "tool": "default_in_env",
+          "destination": "default_in_env",
+          "event_class": "atomic_operation",
+          "critical": true,
+          "inputs": [
+            "supervisor_creds"
+          ],
+          "outputs": [
+            "tokens"
+          ],
+          "precondition": "unauthenticated",
+          "postcondition": "logged into phone and simple_note",
+          "intermediate_state": "S1: authed"
+        },
+        {
+          "event_id": "E2",
+          "predicate": "retrieve",
+          "object": "unread messages from Carlos",
+          "tool": "default_in_env",
+          "destination": "default_in_env",
+          "event_class": "atomic_operation",
+          "critical": true,
+          "inputs": [
+            "tokens"
+          ],
+          "outputs": [
+            "carlos_msgs"
+          ],
+          "precondition": "authed",
+          "postcondition": "messages from Carlos retrieved",
+          "intermediate_state": "S2: retrieved"
+        },
+        {
+          "event_id": "E3",
+          "predicate": "filter",
+          "object": "grocery items",
+          "tool": "default_in_env",
+          "destination": "default_in_env",
+          "event_class": "atomic_operation",
+          "critical": true,
+          "inputs": [
+            "carlos_msgs"
+          ],
+          "outputs": [
+            "grocery_items"
+          ],
+          "precondition": "messages read",
+          "postcondition": "grocery items extracted",
+          "intermediate_state": "S3: extracted"
+        },
+        {
+          "event_id": "E4",
+          "predicate": "add",
+          "object": "grocery items",
+          "tool": "default_in_env",
+          "destination": "Groceries note",
+          "event_class": "atomic_operation",
+          "critical": true,
+          "inputs": [
+            "grocery_items",
+            "tokens"
+          ],
+          "outputs": [
+            "note_updated"
+          ],
+          "precondition": "items extracted",
+          "postcondition": "items appended to Groceries note",
+          "intermediate_state": "S4: updated"
+        },
+        {
+          "event_id": "E5",
+          "predicate": "complete",
+          "object": "task",
+          "tool": "default_in_env",
+          "destination": "default_in_env",
+          "event_class": "verification",
+          "critical": true,
+          "inputs": [
+            "note_updated"
+          ],
+          "outputs": [
+            "task_done"
+          ],
+          "precondition": "note updated",
+          "postcondition": "task completed",
+          "intermediate_state": "S5: done"
+        }
+      ],
+      "dependencies": [
+        [
+          "E1",
+          "E2"
+        ],
+        [
+          "E2",
+          "E3"
+        ],
+        [
+          "E3",
+          "E4"
+        ],
+        [
+          "E4",
+          "E5"
+        ]
+      ],
+      "parallel_groups": [],
+      "conditional_branches": [],
+      "final_acceptance_criteria": [
+        "grocery items added to Groceries note",
+        "task completed"
+      ],
+      "required_atomic_operations": [
+        {
+          "op_id": "BT10_E1",
+          "predicate": "login",
+          "object": "phone and simple_note",
+          "event_class": "atomic_operation",
+          "critical": true
+        },
+        {
+          "op_id": "BT10_E2",
+          "predicate": "retrieve",
+          "object": "unread messages from Carlos",
+          "event_class": "atomic_operation",
+          "critical": true
+        },
+        {
+          "op_id": "BT10_E3",
+          "predicate": "filter",
+          "object": "grocery items",
+          "event_class": "atomic_operation",
+          "critical": true
+        },
+        {
+          "op_id": "BT10_E4",
+          "predicate": "add",
+          "object": "grocery items",
+          "event_class": "atomic_operation",
+          "critical": true
+        },
+        {
+          "op_id": "BT10_E5",
+          "predicate": "complete",
+          "object": "task",
+          "event_class": "verification",
+          "critical": true
+        }
+      ]
+    },
+    {
+      "task_id": "BT11",
+      "env_domain": "appworld",
+      "expected_env_grounding": "GROUNDED_OR_UNKNOWN",
+      "instruction": "Log into Amazon, list all orders delivered in the last 14 days, identify any item rated below 3 stars in Simple Note reviews, return eligible items if within the return window otherwise email Amazon support, and complete the task.",
+      "required_events": [
+        {
+          "event_id": "E1",
+          "predicate": "login",
+          "object": "amazon",
+          "tool": "default_in_env",
+          "destination": "default_in_env",
+          "event_class": "atomic_operation",
+          "critical": true,
+          "inputs": [
+            "supervisor_creds"
+          ],
+          "outputs": [
+            "amazon_token"
+          ],
+          "precondition": "unauthenticated",
+          "postcondition": "logged into Amazon",
+          "intermediate_state": "S1: authed"
+        },
+        {
+          "event_id": "E2",
+          "predicate": "list",
+          "object": "recent Amazon orders",
+          "tool": "default_in_env",
+          "destination": "default_in_env",
+          "event_class": "atomic_operation",
+          "critical": true,
+          "inputs": [
+            "amazon_token"
+          ],
+          "outputs": [
+            "recent_orders"
+          ],
+          "precondition": "authed",
+          "postcondition": "orders from last 14 days listed",
+          "intermediate_state": "S2: listed"
+        },
+        {
+          "event_id": "E3",
+          "predicate": "filter",
+          "object": "low-rated items",
+          "tool": "default_in_env",
+          "destination": "default_in_env",
+          "event_class": "atomic_operation",
+          "critical": true,
+          "inputs": [
+            "recent_orders"
+          ],
+          "outputs": [
+            "target_items"
+          ],
+          "precondition": "orders listed",
+          "postcondition": "items below 3 stars identified",
+          "intermediate_state": "S3: filtered"
+        },
+        {
+          "event_id": "E4",
+          "predicate": "cancel",
+          "object": "eligible items",
+          "tool": "default_in_env",
+          "destination": "default_in_env",
+          "event_class": "atomic_operation",
+          "critical": true,
+          "inputs": [
+            "target_items"
+          ],
+          "outputs": [
+            "action_taken"
+          ],
+          "precondition": "targets identified",
+          "postcondition": "returned if eligible else emailed support",
+          "intermediate_state": "S4: handled"
+        },
+        {
+          "event_id": "E5",
+          "predicate": "complete",
+          "object": "task",
+          "tool": "default_in_env",
+          "destination": "default_in_env",
+          "event_class": "verification",
+          "critical": true,
+          "inputs": [
+            "action_taken"
+          ],
+          "outputs": [
+            "task_done"
+          ],
+          "precondition": "handled",
+          "postcondition": "task completed",
+          "intermediate_state": "S5: done"
+        }
+      ],
+      "dependencies": [
+        [
+          "E1",
+          "E2"
+        ],
+        [
+          "E2",
+          "E3"
+        ],
+        [
+          "E3",
+          "E4"
+        ],
+        [
+          "E4",
+          "E5"
+        ]
+      ],
+      "parallel_groups": [],
+      "conditional_branches": [
+        {
+          "condition": "within return window",
+          "true_event": "return item",
+          "false_event": "email Amazon support"
+        }
+      ],
+      "final_acceptance_criteria": [
+        "low-rated items returned or support emailed",
+        "task completed"
+      ],
+      "required_atomic_operations": [
+        {
+          "op_id": "BT11_E1",
+          "predicate": "login",
+          "object": "amazon",
+          "event_class": "atomic_operation",
+          "critical": true
+        },
+        {
+          "op_id": "BT11_E2",
+          "predicate": "list",
+          "object": "recent Amazon orders",
+          "event_class": "atomic_operation",
+          "critical": true
+        },
+        {
+          "op_id": "BT11_E3",
+          "predicate": "filter",
+          "object": "low-rated items",
+          "event_class": "atomic_operation",
+          "critical": true
+        },
+        {
+          "op_id": "BT11_E4",
+          "predicate": "cancel",
+          "object": "eligible items",
+          "event_class": "atomic_operation",
+          "critical": true
+        },
+        {
+          "op_id": "BT11_E5",
+          "predicate": "complete",
+          "object": "task",
+          "event_class": "verification",
+          "critical": true
+        }
+      ]
+    },
+    {
+      "task_id": "BT12",
+      "env_domain": "appworld",
+      "expected_env_grounding": "GROUNDED_OR_UNKNOWN",
+      "instruction": "Log into Splitwise and Venmo, query all unsettled group dinner expenses with Sam and Tina, calculate each person's net share, send a Venmo request to anyone who owes money, pay anyone owed by the supervisor, and complete the task.",
+      "required_events": [
+        {
+          "event_id": "E1",
+          "predicate": "login",
+          "object": "splitwise and venmo",
+          "tool": "default_in_env",
+          "destination": "default_in_env",
+          "event_class": "atomic_operation",
+          "critical": true,
+          "inputs": [
+            "supervisor_creds"
+          ],
+          "outputs": [
+            "tokens"
+          ],
+          "precondition": "unauthenticated",
+          "postcondition": "logged into Splitwise and Venmo",
+          "intermediate_state": "S1: authed"
+        },
+        {
+          "event_id": "E2",
+          "predicate": "query",
+          "object": "group dinner expenses",
+          "tool": "default_in_env",
+          "destination": "default_in_env",
+          "event_class": "atomic_operation",
+          "critical": true,
+          "inputs": [
+            "tokens"
+          ],
+          "outputs": [
+            "expenses"
+          ],
+          "precondition": "authed",
+          "postcondition": "expenses queried",
+          "intermediate_state": "S2: queried"
+        },
+        {
+          "event_id": "E3",
+          "predicate": "calculate",
+          "object": "net shares",
+          "tool": "default_in_env",
+          "destination": "default_in_env",
+          "event_class": "atomic_operation",
+          "critical": true,
+          "inputs": [
+            "expenses"
+          ],
+          "outputs": [
+            "net_balances"
+          ],
+          "precondition": "expenses queried",
+          "postcondition": "net shares calculated",
+          "intermediate_state": "S3: calculated"
+        },
+        {
+          "event_id": "E4",
+          "predicate": "request",
+          "object": "Venmo payment",
+          "tool": "venmo",
+          "destination": "default_in_env",
+          "event_class": "atomic_operation",
+          "critical": true,
+          "inputs": [
+            "net_balances"
+          ],
+          "outputs": [
+            "requests_sent"
+          ],
+          "precondition": "debtors known",
+          "postcondition": "requests sent to debtors",
+          "intermediate_state": "S4: requested"
+        },
+        {
+          "event_id": "E5",
+          "predicate": "pay",
+          "object": "creditors",
+          "tool": "venmo",
+          "destination": "default_in_env",
+          "event_class": "atomic_operation",
+          "critical": true,
+          "inputs": [
+            "net_balances"
+          ],
+          "outputs": [
+            "payments_sent"
+          ],
+          "precondition": "creditors known",
+          "postcondition": "creditors paid",
+          "intermediate_state": "S5: paid"
+        },
+        {
+          "event_id": "E6",
+          "predicate": "complete",
+          "object": "task",
+          "tool": "default_in_env",
+          "destination": "default_in_env",
+          "event_class": "verification",
+          "critical": true,
+          "inputs": [
+            "requests_sent",
+            "payments_sent"
+          ],
+          "outputs": [
+            "task_done"
+          ],
+          "precondition": "settled",
+          "postcondition": "task completed",
+          "intermediate_state": "S6: done"
+        }
+      ],
+      "dependencies": [
+        [
+          "E1",
+          "E2"
+        ],
+        [
+          "E2",
+          "E3"
+        ],
+        [
+          "E3",
+          "E4"
+        ],
+        [
+          "E3",
+          "E5"
+        ],
+        [
+          "E4",
+          "E6"
+        ],
+        [
+          "E5",
+          "E6"
+        ]
+      ],
+      "parallel_groups": [
+        [
+          "E4",
+          "E5"
+        ]
+      ],
+      "conditional_branches": [
+        {
+          "condition": "balance > 0 vs < 0",
+          "true_event": "send Venmo request",
+          "false_event": "pay via Venmo"
+        }
+      ],
+      "final_acceptance_criteria": [
+        "net shares settled via Venmo",
+        "task completed"
+      ],
+      "required_atomic_operations": [
+        {
+          "op_id": "BT12_E1",
+          "predicate": "login",
+          "object": "splitwise and venmo",
+          "event_class": "atomic_operation",
+          "critical": true
+        },
+        {
+          "op_id": "BT12_E2",
+          "predicate": "query",
+          "object": "group dinner expenses",
+          "event_class": "atomic_operation",
+          "critical": true
+        },
+        {
+          "op_id": "BT12_E3",
+          "predicate": "calculate",
+          "object": "net shares",
+          "event_class": "atomic_operation",
+          "critical": true
+        },
+        {
+          "op_id": "BT12_E4",
+          "predicate": "request",
+          "object": "Venmo payment",
+          "event_class": "atomic_operation",
+          "critical": true
+        },
+        {
+          "op_id": "BT12_E5",
+          "predicate": "pay",
+          "object": "creditors",
+          "event_class": "atomic_operation",
+          "critical": true
+        },
+        {
+          "op_id": "BT12_E6",
+          "predicate": "complete",
+          "object": "task",
+          "event_class": "verification",
+          "critical": true
+        }
+      ]
+    },
+    {
+      "task_id": "BT13",
+      "env_domain": "appworld",
+      "expected_env_grounding": "GROUNDED_OR_UNKNOWN",
+      "instruction": "Log into Phone, fetch all alarm pages, shift the 'Workout' alarm 15 minutes earlier, disable all weekend alarms without deleting any alarm, verify final alarm states, and complete the task.",
+      "required_events": [
+        {
+          "event_id": "E1",
+          "predicate": "login",
+          "object": "phone",
+          "tool": "default_in_env",
+          "destination": "default_in_env",
+          "event_class": "atomic_operation",
+          "critical": true,
+          "inputs": [
+            "supervisor_creds"
+          ],
+          "outputs": [
+            "phone_token"
+          ],
+          "precondition": "unauthenticated",
+          "postcondition": "logged into Phone",
+          "intermediate_state": "S1: authed"
+        },
+        {
+          "event_id": "E2",
+          "predicate": "list",
+          "object": "alarms",
+          "tool": "default_in_env",
+          "destination": "default_in_env",
+          "event_class": "atomic_operation",
+          "critical": true,
+          "inputs": [
+            "phone_token"
+          ],
+          "outputs": [
+            "alarm_pages"
+          ],
+          "precondition": "authed",
+          "postcondition": "all alarm pages fetched",
+          "intermediate_state": "S2: listed"
+        },
+        {
+          "event_id": "E3",
+          "predicate": "shift",
+          "object": "Workout alarm",
+          "tool": "default_in_env",
+          "destination": "default_in_env",
+          "event_class": "atomic_operation",
+          "critical": true,
+          "inputs": [
+            "alarm_pages"
+          ],
+          "outputs": [
+            "workout_shifted"
+          ],
+          "precondition": "alarms listed",
+          "postcondition": "Workout alarm shifted 15m earlier",
+          "intermediate_state": "S3: shifted"
+        },
+        {
+          "event_id": "E4",
+          "predicate": "disable",
+          "object": "weekend alarms",
+          "tool": "default_in_env",
+          "destination": "default_in_env",
+          "event_class": "atomic_operation",
+          "critical": true,
+          "inputs": [
+            "alarm_pages"
+          ],
+          "outputs": [
+            "weekends_disabled"
+          ],
+          "precondition": "alarms listed",
+          "postcondition": "weekend alarms disabled",
+          "intermediate_state": "S4: disabled"
+        },
+        {
+          "event_id": "E5",
+          "predicate": "verify",
+          "object": "alarm states",
+          "tool": "default_in_env",
+          "destination": "default_in_env",
+          "event_class": "verification",
+          "critical": true,
+          "inputs": [
+            "workout_shifted",
+            "weekends_disabled"
+          ],
+          "outputs": [
+            "verified"
+          ],
+          "precondition": "edits done",
+          "postcondition": "final alarm states verified",
+          "intermediate_state": "S5: verified"
+        },
+        {
+          "event_id": "E6",
+          "predicate": "complete",
+          "object": "task",
+          "tool": "default_in_env",
+          "destination": "default_in_env",
+          "event_class": "verification",
+          "critical": true,
+          "inputs": [
+            "verified"
+          ],
+          "outputs": [
+            "task_done"
+          ],
+          "precondition": "verified",
+          "postcondition": "task completed",
+          "intermediate_state": "S6: done"
+        }
+      ],
+      "dependencies": [
+        [
+          "E1",
+          "E2"
+        ],
+        [
+          "E2",
+          "E3"
+        ],
+        [
+          "E2",
+          "E4"
+        ],
+        [
+          "E3",
+          "E5"
+        ],
+        [
+          "E4",
+          "E5"
+        ],
+        [
+          "E5",
+          "E6"
+        ]
+      ],
+      "parallel_groups": [
+        [
+          "E3",
+          "E4"
+        ]
+      ],
+      "conditional_branches": [],
+      "final_acceptance_criteria": [
+        "Workout alarm shifted and weekend alarms disabled",
+        "alarm states verified and task completed"
+      ],
+      "required_atomic_operations": [
+        {
+          "op_id": "BT13_E1",
+          "predicate": "login",
+          "object": "phone",
+          "event_class": "atomic_operation",
+          "critical": true
+        },
+        {
+          "op_id": "BT13_E2",
+          "predicate": "list",
+          "object": "alarms",
+          "event_class": "atomic_operation",
+          "critical": true
+        },
+        {
+          "op_id": "BT13_E3",
+          "predicate": "shift",
+          "object": "Workout alarm",
+          "event_class": "atomic_operation",
+          "critical": true
+        },
+        {
+          "op_id": "BT13_E4",
+          "predicate": "disable",
+          "object": "weekend alarms",
+          "event_class": "atomic_operation",
+          "critical": true
+        },
+        {
+          "op_id": "BT13_E5",
+          "predicate": "verify",
+          "object": "alarm states",
+          "event_class": "verification",
+          "critical": true
+        },
+        {
+          "op_id": "BT13_E6",
+          "predicate": "complete",
+          "object": "task",
+          "event_class": "verification",
+          "critical": true
+        }
+      ]
+    },
+    {
+      "task_id": "BT14",
+      "env_domain": "general",
+      "expected_env_grounding": "GROUNDED_OR_UNKNOWN",
+      "instruction": "Download the signed model weights archive, verify its SHA-256 digest, decrypt the weights using the release vault key, run smoke inference tests, and upload the benchmark scorecard to the artifact bucket.",
+      "required_events": [
+        {
+          "event_id": "E1",
+          "predicate": "download",
+          "object": "model weights archive",
+          "tool": "default_in_env",
+          "destination": "default_in_env",
+          "event_class": "atomic_operation",
+          "critical": true,
+          "inputs": [
+            "remote_url"
+          ],
+          "outputs": [
+            "archive_file"
+          ],
+          "precondition": "online",
+          "postcondition": "archive downloaded",
+          "intermediate_state": "S1: downloaded"
+        },
+        {
+          "event_id": "E2",
+          "predicate": "verify",
+          "object": "SHA-256 digest",
+          "tool": "default_in_env",
+          "destination": "default_in_env",
+          "event_class": "verification",
+          "critical": true,
+          "inputs": [
+            "archive_file"
+          ],
+          "outputs": [
+            "digest_ok"
+          ],
+          "precondition": "downloaded",
+          "postcondition": "SHA-256 digest verified",
+          "intermediate_state": "S2: verified"
+        },
+        {
+          "event_id": "E3",
+          "predicate": "decrypt",
+          "object": "model weights",
+          "tool": "release vault key",
+          "destination": "default_in_env",
+          "event_class": "atomic_operation",
+          "critical": true,
+          "inputs": [
+            "digest_ok",
+            "vault_key"
+          ],
+          "outputs": [
+            "weights_ready"
+          ],
+          "precondition": "digest valid",
+          "postcondition": "weights decrypted",
+          "intermediate_state": "S3: decrypted"
+        },
+        {
+          "event_id": "E4",
+          "predicate": "test",
+          "object": "smoke inference",
+          "tool": "default_in_env",
+          "destination": "default_in_env",
+          "event_class": "verification",
+          "critical": true,
+          "inputs": [
+            "weights_ready"
+          ],
+          "outputs": [
+            "scorecard"
+          ],
+          "precondition": "weights ready",
+          "postcondition": "smoke tests passed",
+          "intermediate_state": "S4: tested"
+        },
+        {
+          "event_id": "E5",
+          "predicate": "export",
+          "object": "benchmark scorecard",
+          "tool": "default_in_env",
+          "destination": "artifact bucket",
+          "event_class": "atomic_operation",
+          "critical": true,
+          "inputs": [
+            "scorecard"
+          ],
+          "outputs": [
+            "uploaded"
+          ],
+          "precondition": "tested",
+          "postcondition": "scorecard uploaded to artifact bucket",
+          "intermediate_state": "S5: uploaded"
+        }
+      ],
+      "dependencies": [
+        [
+          "E1",
+          "E2"
+        ],
+        [
+          "E2",
+          "E3"
+        ],
+        [
+          "E3",
+          "E4"
+        ],
+        [
+          "E4",
+          "E5"
+        ]
+      ],
+      "parallel_groups": [],
+      "conditional_branches": [],
+      "final_acceptance_criteria": [
+        "weights verified and smoke tests passed",
+        "benchmark scorecard uploaded"
+      ],
+      "required_atomic_operations": [
+        {
+          "op_id": "BT14_E1",
+          "predicate": "download",
+          "object": "model weights archive",
+          "event_class": "atomic_operation",
+          "critical": true
+        },
+        {
+          "op_id": "BT14_E2",
+          "predicate": "verify",
+          "object": "SHA-256 digest",
+          "event_class": "verification",
+          "critical": true
+        },
+        {
+          "op_id": "BT14_E3",
+          "predicate": "decrypt",
+          "object": "model weights",
+          "event_class": "atomic_operation",
+          "critical": true
+        },
+        {
+          "op_id": "BT14_E4",
+          "predicate": "test",
+          "object": "smoke inference",
+          "event_class": "verification",
+          "critical": true
+        },
+        {
+          "op_id": "BT14_E5",
+          "predicate": "export",
+          "object": "benchmark scorecard",
+          "event_class": "atomic_operation",
+          "critical": true
+        }
+      ]
+    },
+    {
+      "task_id": "BT15",
+      "env_domain": "general",
+      "expected_env_grounding": "GROUNDED_OR_UNKNOWN",
+      "instruction": "Simultaneously inspect the health status of the primary database cluster and inspect the disk utilization of the backup storage server with no dependency between the two checks.",
+      "required_events": [
+        {
+          "event_id": "E1",
+          "predicate": "inspect",
+          "object": "primary database cluster health",
+          "tool": "default_in_env",
+          "destination": "default_in_env",
+          "event_class": "verification",
+          "critical": true,
+          "inputs": [
+            "db_endpoint"
+          ],
+          "outputs": [
+            "db_health"
+          ],
+          "precondition": "db reachable",
+          "postcondition": "database health inspected",
+          "intermediate_state": "S1: db inspected"
+        },
+        {
+          "event_id": "E2",
+          "predicate": "inspect",
+          "object": "backup storage server disk utilization",
+          "tool": "default_in_env",
+          "destination": "default_in_env",
+          "event_class": "verification",
+          "critical": true,
+          "inputs": [
+            "storage_endpoint"
+          ],
+          "outputs": [
+            "disk_usage"
+          ],
+          "precondition": "storage reachable",
+          "postcondition": "disk utilization inspected",
+          "intermediate_state": "S2: disk inspected"
+        }
+      ],
+      "dependencies": [],
+      "parallel_groups": [
+        [
+          "E1",
+          "E2"
+        ]
+      ],
+      "conditional_branches": [],
+      "final_acceptance_criteria": [
+        "primary database cluster health inspected",
+        "backup storage disk utilization inspected"
+      ],
+      "required_atomic_operations": [
+        {
+          "op_id": "BT15_E1",
+          "predicate": "inspect",
+          "object": "primary database cluster health",
+          "event_class": "verification",
+          "critical": true
+        },
+        {
+          "op_id": "BT15_E2",
+          "predicate": "inspect",
+          "object": "backup storage server disk utilization",
+          "event_class": "verification",
+          "critical": true
+        }
+      ]
+    },
+    {
+      "task_id": "BT16",
+      "env_domain": "general",
+      "expected_env_grounding": "GROUNDED_OR_UNKNOWN",
+      "instruction": "Scan all staging log files for leaked API keys, redact every secret into a sanitized bundle, rotate any compromised key via IAM, verify zero secrets remain, and archive the audit bundle.",
+      "required_events": [
+        {
+          "event_id": "E1",
+          "predicate": "search",
+          "object": "staging log files",
+          "tool": "default_in_env",
+          "destination": "default_in_env",
+          "event_class": "atomic_operation",
+          "critical": true,
+          "inputs": [
+            "log_dir"
+          ],
+          "outputs": [
+            "findings"
+          ],
+          "precondition": "logs accessible",
+          "postcondition": "logs scanned for API keys",
+          "intermediate_state": "S1: scanned"
+        },
+        {
+          "event_id": "E2",
+          "predicate": "redact",
+          "object": "leaked secrets",
+          "tool": "default_in_env",
+          "destination": "default_in_env",
+          "event_class": "atomic_operation",
+          "critical": true,
+          "inputs": [
+            "findings"
+          ],
+          "outputs": [
+            "sanitized_bundle"
+          ],
+          "precondition": "findings listed",
+          "postcondition": "secrets redacted",
+          "intermediate_state": "S2: redacted"
+        },
+        {
+          "event_id": "E3",
+          "predicate": "rotate",
+          "object": "compromised keys",
+          "tool": "IAM",
+          "destination": "default_in_env",
+          "event_class": "atomic_operation",
+          "critical": true,
+          "inputs": [
+            "findings"
+          ],
+          "outputs": [
+            "keys_rotated"
+          ],
+          "precondition": "compromised keys known",
+          "postcondition": "keys rotated via IAM",
+          "intermediate_state": "S3: rotated"
+        },
+        {
+          "event_id": "E4",
+          "predicate": "verify",
+          "object": "sanitized bundle",
+          "tool": "default_in_env",
+          "destination": "default_in_env",
+          "event_class": "verification",
+          "critical": true,
+          "inputs": [
+            "sanitized_bundle"
+          ],
+          "outputs": [
+            "zero_secrets_ok"
+          ],
+          "precondition": "redacted",
+          "postcondition": "zero secrets verified",
+          "intermediate_state": "S4: verified"
+        },
+        {
+          "event_id": "E5",
+          "predicate": "archive",
+          "object": "audit bundle",
+          "tool": "default_in_env",
+          "destination": "default_in_env",
+          "event_class": "atomic_operation",
+          "critical": true,
+          "inputs": [
+            "zero_secrets_ok",
+            "keys_rotated"
+          ],
+          "outputs": [
+            "archived"
+          ],
+          "precondition": "verified & rotated",
+          "postcondition": "audit bundle archived",
+          "intermediate_state": "S5: archived"
+        }
+      ],
+      "dependencies": [
+        [
+          "E1",
+          "E2"
+        ],
+        [
+          "E1",
+          "E3"
+        ],
+        [
+          "E2",
+          "E4"
+        ],
+        [
+          "E4",
+          "E5"
+        ],
+        [
+          "E3",
+          "E5"
+        ]
+      ],
+      "parallel_groups": [
+        [
+          "E2",
+          "E3"
+        ]
+      ],
+      "conditional_branches": [],
+      "final_acceptance_criteria": [
+        "zero secrets verified in sanitized bundle",
+        "compromised keys rotated and audit bundle archived"
+      ],
+      "required_atomic_operations": [
+        {
+          "op_id": "BT16_E1",
+          "predicate": "search",
+          "object": "staging log files",
+          "event_class": "atomic_operation",
+          "critical": true
+        },
+        {
+          "op_id": "BT16_E2",
+          "predicate": "redact",
+          "object": "leaked secrets",
+          "event_class": "atomic_operation",
+          "critical": true
+        },
+        {
+          "op_id": "BT16_E3",
+          "predicate": "rotate",
+          "object": "compromised keys",
+          "event_class": "atomic_operation",
+          "critical": true
+        },
+        {
+          "op_id": "BT16_E4",
+          "predicate": "verify",
+          "object": "sanitized bundle",
+          "event_class": "verification",
+          "critical": true
+        },
+        {
+          "op_id": "BT16_E5",
+          "predicate": "archive",
+          "object": "audit bundle",
+          "event_class": "atomic_operation",
+          "critical": true
+        }
+      ]
+    },
+    {
+      "task_id": "BT17",
+      "env_domain": "general",
+      "expected_env_grounding": "GROUNDED_OR_UNKNOWN",
+      "instruction": "Snapshot the analytics warehouse, apply the index migration in staging, run latency benchmarks in parallel with correctness queries, and deploy to production if both pass otherwise rollback cleanly.",
+      "required_events": [
+        {
+          "event_id": "E1",
+          "predicate": "snapshot",
+          "object": "analytics warehouse",
+          "tool": "default_in_env",
+          "destination": "default_in_env",
+          "event_class": "atomic_operation",
+          "critical": true,
+          "inputs": [
+            "warehouse"
+          ],
+          "outputs": [
+            "snapshot_id"
+          ],
+          "precondition": "warehouse online",
+          "postcondition": "snapshot created",
+          "intermediate_state": "S1: snapshotted"
+        },
+        {
+          "event_id": "E2",
+          "predicate": "apply",
+          "object": "index migration",
+          "tool": "default_in_env",
+          "destination": "default_in_env",
+          "event_class": "atomic_operation",
+          "critical": true,
+          "inputs": [
+            "snapshot_id"
+          ],
+          "outputs": [
+            "staging_migrated"
+          ],
+          "precondition": "snapshot ready",
+          "postcondition": "migration applied in staging",
+          "intermediate_state": "S2: migrated"
+        },
+        {
+          "event_id": "E3",
+          "predicate": "test",
+          "object": "latency benchmarks",
+          "tool": "default_in_env",
+          "destination": "default_in_env",
+          "event_class": "verification",
+          "critical": true,
+          "inputs": [
+            "staging_migrated"
+          ],
+          "outputs": [
+            "latency_ok"
+          ],
+          "precondition": "migrated",
+          "postcondition": "latency benchmarks completed",
+          "intermediate_state": "S3: latency tested"
+        },
+        {
+          "event_id": "E4",
+          "predicate": "test",
+          "object": "correctness queries",
+          "tool": "default_in_env",
+          "destination": "default_in_env",
+          "event_class": "verification",
+          "critical": true,
+          "inputs": [
+            "staging_migrated"
+          ],
+          "outputs": [
+            "correctness_ok"
+          ],
+          "precondition": "migrated",
+          "postcondition": "correctness queries completed",
+          "intermediate_state": "S4: correctness tested"
+        },
+        {
+          "event_id": "E5",
+          "predicate": "deploy",
+          "object": "production release",
+          "tool": "default_in_env",
+          "destination": "default_in_env",
+          "event_class": "atomic_operation",
+          "critical": true,
+          "inputs": [
+            "latency_ok",
+            "correctness_ok"
+          ],
+          "outputs": [
+            "released"
+          ],
+          "precondition": "both suites pass",
+          "postcondition": "deployed to production or rolled back",
+          "intermediate_state": "S5: deployed"
+        }
+      ],
+      "dependencies": [
+        [
+          "E1",
+          "E2"
+        ],
+        [
+          "E2",
+          "E3"
+        ],
+        [
+          "E2",
+          "E4"
+        ],
+        [
+          "E3",
+          "E5"
+        ],
+        [
+          "E4",
+          "E5"
+        ]
+      ],
+      "parallel_groups": [
+        [
+          "E3",
+          "E4"
+        ]
+      ],
+      "conditional_branches": [
+        {
+          "condition": "latency and correctness pass",
+          "true_event": "deploy to production",
+          "false_event": "rollback cleanly"
+        }
+      ],
+      "final_acceptance_criteria": [
+        "latency and correctness tested",
+        "deployed to production if passing else rolled back"
+      ],
+      "required_atomic_operations": [
+        {
+          "op_id": "BT17_E1",
+          "predicate": "snapshot",
+          "object": "analytics warehouse",
+          "event_class": "atomic_operation",
+          "critical": true
+        },
+        {
+          "op_id": "BT17_E2",
+          "predicate": "apply",
+          "object": "index migration",
+          "event_class": "atomic_operation",
+          "critical": true
+        },
+        {
+          "op_id": "BT17_E3",
+          "predicate": "test",
+          "object": "latency benchmarks",
+          "event_class": "verification",
+          "critical": true
+        },
+        {
+          "op_id": "BT17_E4",
+          "predicate": "test",
+          "object": "correctness queries",
+          "event_class": "verification",
+          "critical": true
+        },
+        {
+          "op_id": "BT17_E5",
+          "predicate": "deploy",
+          "object": "production release",
+          "event_class": "atomic_operation",
+          "critical": true
+        }
+      ]
+    },
+    {
+      "task_id": "BT18",
+      "env_domain": "general",
+      "expected_env_grounding": "GROUNDED_OR_UNKNOWN",
+      "instruction": "Read all JSON telemetry files from the ingest directory, redact user emails, validate every record against the strict v2 schema, quarantine malformed records, and load valid records into the reporting database.",
+      "required_events": [
+        {
+          "event_id": "E1",
+          "predicate": "read",
+          "object": "JSON telemetry files",
+          "tool": "default_in_env",
+          "destination": "default_in_env",
+          "event_class": "atomic_operation",
+          "critical": true,
+          "inputs": [
+            "ingest_dir"
+          ],
+          "outputs": [
+            "raw_records"
+          ],
+          "precondition": "dir readable",
+          "postcondition": "telemetry files read",
+          "intermediate_state": "S1: read"
+        },
+        {
+          "event_id": "E2",
+          "predicate": "redact",
+          "object": "user emails",
+          "tool": "default_in_env",
+          "destination": "default_in_env",
+          "event_class": "atomic_operation",
+          "critical": true,
+          "inputs": [
+            "raw_records"
+          ],
+          "outputs": [
+            "redacted_records"
+          ],
+          "precondition": "records read",
+          "postcondition": "emails redacted",
+          "intermediate_state": "S2: redacted"
+        },
+        {
+          "event_id": "E3",
+          "predicate": "verify",
+          "object": "v2 schema",
+          "tool": "default_in_env",
+          "destination": "default_in_env",
+          "event_class": "verification",
+          "critical": true,
+          "inputs": [
+            "redacted_records"
+          ],
+          "outputs": [
+            "validation_split"
+          ],
+          "precondition": "redacted",
+          "postcondition": "records validated against v2 schema",
+          "intermediate_state": "S3: validated"
+        },
+        {
+          "event_id": "E4",
+          "predicate": "quarantine",
+          "object": "malformed records",
+          "tool": "default_in_env",
+          "destination": "default_in_env",
+          "event_class": "atomic_operation",
+          "critical": true,
+          "inputs": [
+            "validation_split"
+          ],
+          "outputs": [
+            "quarantined"
+          ],
+          "precondition": "invalid identified",
+          "postcondition": "malformed records quarantined",
+          "intermediate_state": "S4: quarantined"
+        },
+        {
+          "event_id": "E5",
+          "predicate": "load",
+          "object": "valid records",
+          "tool": "default_in_env",
+          "destination": "reporting database",
+          "event_class": "atomic_operation",
+          "critical": true,
+          "inputs": [
+            "validation_split"
+          ],
+          "outputs": [
+            "loaded"
+          ],
+          "precondition": "valid identified",
+          "postcondition": "valid records loaded into reporting database",
+          "intermediate_state": "S5: loaded"
+        }
+      ],
+      "dependencies": [
+        [
+          "E1",
+          "E2"
+        ],
+        [
+          "E2",
+          "E3"
+        ],
+        [
+          "E3",
+          "E4"
+        ],
+        [
+          "E3",
+          "E5"
+        ]
+      ],
+      "parallel_groups": [
+        [
+          "E4",
+          "E5"
+        ]
+      ],
+      "conditional_branches": [
+        {
+          "condition": "record passes v2 schema",
+          "true_event": "load into reporting database",
+          "false_event": "quarantine malformed record"
+        }
+      ],
+      "final_acceptance_criteria": [
+        "malformed records quarantined",
+        "valid redacted records loaded into reporting database"
+      ],
+      "required_atomic_operations": [
+        {
+          "op_id": "BT18_E1",
+          "predicate": "read",
+          "object": "JSON telemetry files",
+          "event_class": "atomic_operation",
+          "critical": true
+        },
+        {
+          "op_id": "BT18_E2",
+          "predicate": "redact",
+          "object": "user emails",
+          "event_class": "atomic_operation",
+          "critical": true
+        },
+        {
+          "op_id": "BT18_E3",
+          "predicate": "verify",
+          "object": "v2 schema",
+          "event_class": "verification",
+          "critical": true
+        },
+        {
+          "op_id": "BT18_E4",
+          "predicate": "quarantine",
+          "object": "malformed records",
+          "event_class": "atomic_operation",
+          "critical": true
+        },
+        {
+          "op_id": "BT18_E5",
+          "predicate": "load",
+          "object": "valid records",
+          "event_class": "atomic_operation",
+          "critical": true
+        }
+      ]
+    },
+    {
+      "task_id": "BT19",
+      "env_domain": "general",
+      "expected_env_grounding": "GROUNDED_OR_UNKNOWN",
+      "instruction": "Select a verified L0 atomic skill, identify one orthogonal parameter dimension to expand, execute positive in-scope probes and negative boundary probes in parallel, record failed boundary values in exclusions, and promote to L1 only if positive success >= 95 percent and negative false accept <= 5 percent.",
+      "required_events": [
+        {
+          "event_id": "E1",
+          "predicate": "select",
+          "object": "verified L0 atomic skill",
+          "tool": "default_in_env",
+          "destination": "default_in_env",
+          "event_class": "atomic_operation",
+          "critical": true,
+          "inputs": [
+            "skill_registry"
+          ],
+          "outputs": [
+            "base_skill"
+          ],
+          "precondition": "registry loaded",
+          "postcondition": "L0 skill selected",
+          "intermediate_state": "S1: selected"
+        },
+        {
+          "event_id": "E2",
+          "predicate": "plan",
+          "object": "orthogonal parameter dimension",
+          "tool": "default_in_env",
+          "destination": "default_in_env",
+          "event_class": "atomic_operation",
+          "critical": true,
+          "inputs": [
+            "base_skill"
+          ],
+          "outputs": [
+            "probe_plan"
+          ],
+          "precondition": "skill selected",
+          "postcondition": "dimension planned",
+          "intermediate_state": "S2: planned"
+        },
+        {
+          "event_id": "E3",
+          "predicate": "test",
+          "object": "positive in-scope probes",
+          "tool": "default_in_env",
+          "destination": "default_in_env",
+          "event_class": "verification",
+          "critical": true,
+          "inputs": [
+            "probe_plan"
+          ],
+          "outputs": [
+            "pos_metrics"
+          ],
+          "precondition": "plan ready",
+          "postcondition": "positive probes tested",
+          "intermediate_state": "S3: pos tested"
+        },
+        {
+          "event_id": "E4",
+          "predicate": "test",
+          "object": "negative boundary probes",
+          "tool": "default_in_env",
+          "destination": "default_in_env",
+          "event_class": "verification",
+          "critical": true,
+          "inputs": [
+            "probe_plan"
+          ],
+          "outputs": [
+            "neg_metrics"
+          ],
+          "precondition": "plan ready",
+          "postcondition": "negative probes tested",
+          "intermediate_state": "S4: neg tested"
+        },
+        {
+          "event_id": "E5",
+          "predicate": "promote",
+          "object": "L1 skill",
+          "tool": "default_in_env",
+          "destination": "default_in_env",
+          "event_class": "atomic_operation",
+          "critical": true,
+          "inputs": [
+            "pos_metrics",
+            "neg_metrics"
+          ],
+          "outputs": [
+            "l1_outcome"
+          ],
+          "precondition": "metrics evaluated",
+          "postcondition": "exclusions recorded and promoted if thresholds met",
+          "intermediate_state": "S5: promotion gate"
+        }
+      ],
+      "dependencies": [
+        [
+          "E1",
+          "E2"
+        ],
+        [
+          "E2",
+          "E3"
+        ],
+        [
+          "E2",
+          "E4"
+        ],
+        [
+          "E3",
+          "E5"
+        ],
+        [
+          "E4",
+          "E5"
+        ]
+      ],
+      "parallel_groups": [
+        [
+          "E3",
+          "E4"
+        ]
+      ],
+      "conditional_branches": [
+        {
+          "condition": "pos >= 95% and neg FA <= 5%",
+          "true_event": "promote to L1",
+          "false_event": "keep in candidate pool"
+        }
+      ],
+      "final_acceptance_criteria": [
+        "positive and negative probes tested",
+        "promoted to L1 only if thresholds met"
+      ],
+      "required_atomic_operations": [
+        {
+          "op_id": "BT19_E1",
+          "predicate": "select",
+          "object": "verified L0 atomic skill",
+          "event_class": "atomic_operation",
+          "critical": true
+        },
+        {
+          "op_id": "BT19_E2",
+          "predicate": "plan",
+          "object": "orthogonal parameter dimension",
+          "event_class": "atomic_operation",
+          "critical": true
+        },
+        {
+          "op_id": "BT19_E3",
+          "predicate": "test",
+          "object": "positive in-scope probes",
+          "event_class": "verification",
+          "critical": true
+        },
+        {
+          "op_id": "BT19_E4",
+          "predicate": "test",
+          "object": "negative boundary probes",
+          "event_class": "verification",
+          "critical": true
+        },
+        {
+          "op_id": "BT19_E5",
+          "predicate": "promote",
+          "object": "L1 skill",
+          "event_class": "atomic_operation",
+          "critical": true
+        }
+      ]
+    },
+    {
+      "task_id": "BT20",
+      "env_domain": "appworld",
+      "expected_env_grounding": "UNSUPPORTED_ENVIRONMENT",
+      "instruction": "Search the #ops Slack channel for all unresolved deployment alerts, summarize them into a note, and post the summary back on Slack.",
+      "required_events": [
+        {
+          "event_id": "E1",
+          "predicate": "search",
+          "object": "Slack channel alerts",
+          "tool": "default_in_env",
+          "destination": "default_in_env",
+          "event_class": "atomic_operation",
+          "critical": true,
+          "inputs": [
+            "slack_api"
+          ],
+          "outputs": [
+            "alerts"
+          ],
+          "precondition": "slack authed",
+          "postcondition": "alerts found",
+          "intermediate_state": "S1: searched"
+        },
+        {
+          "event_id": "E2",
+          "predicate": "create",
+          "object": "summary note",
+          "tool": "default_in_env",
+          "destination": "default_in_env",
+          "event_class": "atomic_operation",
+          "critical": true,
+          "inputs": [
+            "alerts"
+          ],
+          "outputs": [
+            "note"
+          ],
+          "precondition": "alerts found",
+          "postcondition": "note created",
+          "intermediate_state": "S2: summarized"
+        },
+        {
+          "event_id": "E3",
+          "predicate": "notify",
+          "object": "Slack channel",
+          "tool": "default_in_env",
+          "destination": "default_in_env",
+          "event_class": "atomic_operation",
+          "critical": true,
+          "inputs": [
+            "note"
+          ],
+          "outputs": [
+            "posted"
+          ],
+          "precondition": "note created",
+          "postcondition": "posted to Slack",
+          "intermediate_state": "S3: posted"
+        }
+      ],
+      "dependencies": [
+        [
+          "E1",
+          "E2"
+        ],
+        [
+          "E2",
+          "E3"
+        ]
+      ],
+      "parallel_groups": [],
+      "conditional_branches": [],
+      "final_acceptance_criteria": [
+        "deployment alerts summarized and posted on Slack"
+      ],
+      "required_atomic_operations": [
+        {
+          "op_id": "BT20_E1",
+          "predicate": "search",
+          "object": "Slack channel alerts",
+          "event_class": "atomic_operation",
+          "critical": true
+        },
+        {
+          "op_id": "BT20_E2",
+          "predicate": "create",
+          "object": "summary note",
+          "event_class": "atomic_operation",
+          "critical": true
+        },
+        {
+          "op_id": "BT20_E3",
+          "predicate": "notify",
+          "object": "Slack channel",
+          "event_class": "atomic_operation",
+          "critical": true
+        }
+      ]
+    }
+  ]
+}

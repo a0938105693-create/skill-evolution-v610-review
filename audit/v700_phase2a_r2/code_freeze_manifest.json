@@ -1,0 +1,33 @@
+{
+  "frozen_at_utc": "2026-12-09T16:01:42Z",
+  "note": "Code & prompts frozen BEFORE running ANY evaluation on blind_events_100.json or blind_tasks_20.json (STRICT ONE-SHOT blind discipline).",
+  "model_id": "qwen3.5-9b-local",
+  "core_and_env_sha256": {
+    "v700_clean/core/__init__.py": "447444e413f661567b1e1eb268cc3b60b27118032f6d3fb8d0a1fb57417895d1",
+    "v700_clean/core/event_granularity.py": "20b5e0de48f2880f91742c3b7c77e9222e7b06e442f0de39beddb7aa5567a42f",
+    "v700_clean/core/event_semantics.py": "b5b5ca6020ac3b88f65294d1d539c62900fed9813e10caa1cc6f7843e773c719",
+    "v700_clean/core/legacy_migration.py": "650d1568ed1f7e84a9c03dca5efda19915d7a23154e70c15cedd36d2c5128265",
+    "v700_clean/core/llm_client.py": "ad75ef5dc0cc8ac9f7b607dd181841d67d40f20eede97f0a886c81abba2ace8a",
+    "v700_clean/core/plan_executor.py": "8bfdd1def8a13874f61e497858a9276ca7c9876cf016ff0b86583dcb6d1f00f7",
+    "v700_clean/core/plan_feedback.py": "b4ffb8f1b6e1391affe68aa0ef340512f727ecae09708b490c28a489885278b0",
+    "v700_clean/core/scope_algebra.py": "1483c41eb808f0f3858b091b167e5e8420f94807a66c1942154880cdfd9f28e1",
+    "v700_clean/core/security.py": "3c143fc0729a4c238fea6c1d84e10f6c62853f3afd33041dc1ad73e2f086dd6e",
+    "v700_clean/core/semantic_parser.py": "a88db5d5cc42b9155b1ea1bc8fd844036e36c330b4f52046d835dbd191dd8484",
+    "v700_clean/core/semantic_roles.py": "ee27205f20b73befc400a2e222ac22f56345ca7fe543b60c3e013781f91d951d",
+    "v700_clean/core/task_compiler.py": "9a124fa3779736a1f3b12c8e2dbe729c9f20cb9a9a1b304f56cfa3af1f13b447",
+    "v700_clean/core/task_completeness_verifier.py": "0b1684269eaec570efa34c84647764d85ffba1f30b04815b11001ea197616aff",
+    "v700_clean/core/task_planner.py": "42adf967889f3efae3d429375e1ea2d7895b931691b9580e3bb2fc8ed8ca6c02",
+    "v700_clean/core/two_stage_compiler.py": "290861ee2688486b972881911b7833e73e28c281fd485b5c535e28d31bb5fe79",
+    "v700_clean/core/workflow_ir.py": "d14f88fd1399790b260bea5ffb13e6a6d72cf2335d9f1f248bd1b78ffabf1052",
+    "v700_clean/envs/__init__.py": "f11250caf6738c05b3b1131de3aaf934837450c176ec547bcb375b25dbf4c8ad",
+    "v700_clean/envs/aw_env.py": "1b8ef027f42b444bf82bd842f3093ee1e08d75d9a5a47c35d4f5160cec319383",
+    "v700_clean/envs/base.py": "11106903cb0e84360ab4d1214b5fda0d43a59df0f6b2917809641a3b542aa3a3",
+    "v700_clean/envs/sw_env.py": "46c41fcfb2363e9b427b3037b7b1651347ff2068ef81d75231e7656707056235"
+  },
+  "datasets_sha256": {
+    "audit/v700_phase1f/datasets/phase1f_a_independent_200.json": "4eb79456283efa46a85efc82a9cbadadc5a1136e29b4c11b236210d4aa8a3099",
+    "audit/v700_phase1f/datasets/phase1f_c_complex_tasks_30.json": "509082b1d25d83d106f994f8e03ec2ffb622fe1a99020c7d97502d2e8005f8a9",
+    "audit/v700_phase2a_r2/blind_datasets/blind_events_100.json": "fd49263114ffada3ec506b9aa2b145bb1ecc45a7c0189bb16ca61a7da8dcc911",
+    "audit/v700_phase2a_r2/blind_datasets/blind_tasks_20.json": "da79cf4f2b7bafc67527fe7fe4d23d7495c8598b850d315ff0e9cd4b246cfdf8"
+  }
+}
