@@ -25,8 +25,9 @@
 | 优先级 | 路径 | 内容说明 |
 | :---: | :--- | :--- |
 | **1** | `docs/00_user_original_prompts_verbatim.md` | **研究者原始全部 48 条方法提示词与迭代批评（逐字提取，最核心的原始意图真源）** |
-| **2** | `docs/01_method_theory_and_system_framework.md` | 原始方法论完整典藏版（方法一~四的理论体系与数学定义） |
-| **2** | `docs/02_four_methods_core_mechanisms.md` | 四大核心方法高性能机理与实施总纲 |
+| **1** | `method_originals/01_original_paper_full_text.txt` | **方法原文全文（50 页原始论文/PPT 推导稿：统一建模、四大局限性机理、方法一~四数学证明与破局设计）** |
+| **2** | `method_originals/02_method_walkthrough_and_details_20261121.md` ~ `17_early_findings.md` | **全部原始补充材料**：例子推演与细节补全、方法一/二 V8 与 20 题完整规范伪代码、多智能体分工约束蓝图、V6 双轨泛化、V9.3/V9.4 可规划泛化闭环规范、方法三/四机理蓝图、全 11 节硬约束重审与预注册协议（共 19 份） |
+| **2** | `docs/01_method_theory_and_system_framework.md` & `02_four_methods_core_mechanisms.md` | 方法论完整典藏版与四大核心方法实施总纲 |
 | **3** | `docs/05_comprehensive_audit_v500.md` & `docs/06_complete_spec_and_acceptance_v510.md` | 此前全面代码审查、v500/v510 重构方案与各模块契约验收标准 |
 | **3** | `docs/03_method1_method2_oral_report.md` & `docs/04_skill_writing_and_evolution_diagnosis.md` | 方法一/方法二深度实证报告与技能撰写链路诊断 |
 | **4** | `code/v200_clean/meta_skills/01_*.md ~ 07_*.md` | **7 个核心智能体角色的系统提示词**（规划器、规划核验器、方法二四角色、阶段核验器、技能审校器、向上抽象器、检索适用性门禁） |
